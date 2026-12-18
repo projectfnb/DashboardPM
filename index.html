@@ -7,7 +7,7 @@
 <meta http-equiv="Expires" content="0">
 <!-- build:20260601222825 -->
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PM Dashboard — FnB 2026</title>
+<title>PM Dashboard — FnB</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
@@ -640,7 +640,7 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
   <div class="hdr-row1">
     <div class="logo">PM</div>
     <div class="htitle">
-      <h1>PM Dashboard — FnB 2026</h1>
+      <h1>PM Dashboard — FnB <span id="yrLbl"></span></h1>
       <span>Anotechhub · Real-time Monitor</span>
     </div>
     <div class="hdiv"></div>
@@ -1003,7 +1003,8 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
       <div class="mtitle" style="margin-bottom:0">📁 Arsip Project Selesai</div>
       <button class="btn btn-g" style="padding:5px 10px" onclick="closeArsip()">✕ Tutup</button>
     </div>
-    <div class="mdesc">Semua project yang statusnya sudah Selesai — tetap bisa dicari & dilihat report opening-nya kapan saja, tidak terbatas waktu.</div>
+    <div class="mdesc">Project yang sudah Selesai (atau Batal) dikelompokkan per tahun opening — tetap bisa dicari & dilihat report opening-nya kapan saja.</div>
+    <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><label for="arsipTahunSel" style="font-size:9px;color:var(--t3)">Tahun opening</label><select id="arsipTahunSel" class="minput" style="width:auto;margin:0" onchange="setArsipTahun(this.value)"></select></div>
     <input type="text" class="minput" id="arsipSearchInput" placeholder="Cari nama project / PM / SM / kontraktor…" oninput="arsipSearch=this.value;rArsip()">
     <div class="cbadge" id="arsipCount" style="margin-bottom:8px;display:inline-block">—</div>
     <div id="arsipList" style="max-height:60vh;overflow-y:auto"></div>
@@ -1019,6 +1020,8 @@ var DEFAULT_GAS='https://script.google.com/macros/s/AKfycbzP0ejKcJOBhVcXwLKRe2Hn
 let fBrand='ALL', fWeek='ALL', fSM='ALL', fPM='ALL', fKtr='ALL', fTipe='ALL', fSearch='';
 let expandedIdx=null;
 let expandedOpeningKey=null, expandedArsipKey=null, arsipSearch='';
+/* [v37] Arsip per tahun opening: arsipYears dari GAS, arsipExtra = cache baris file arsip per tahun */
+let arsipYears=[], arsipTahun='', arsipExtra={}, arsipLoading={};
 
 const BCLS={'Chatime':'bt-c','Gindaco':'bt-g','Go Go Curry':'bt-gg','88Seoul':'bt-s','Molly Tea':'bt-m'};
 const BCOL={'Chatime':'#ff6961','Gindaco':'#60a5fa','Go Go Curry':'#fbbf24','88Seoul':'#c084fc','Molly Tea':'#2dd4bf'};
@@ -1149,6 +1152,7 @@ function demoData(){return[
 
 /* ─── INIT ─── */
 window.addEventListener('DOMContentLoaded',()=>{
+  try{ var _y=new Date().getFullYear(); var _yl=document.getElementById('yrLbl'); if(_yl) _yl.textContent=_y; document.title='PM Dashboard — FnB '+_y; }catch(e){} /* [v37] label tahun dinamis */
   initTheme();
   function setHdrHeight(){
     var hdr=document.querySelector('.hdr');
@@ -1183,6 +1187,7 @@ function fetchGAS(){
     /* GAS return: { ok:true, data:[...] } */
     var rows = d.data || d.projects || d.rows || [];
     if(!Array.isArray(rows)) rows=[];
+    arsipYears = Array.isArray(d.arsipYears) ? d.arsipYears.map(String) : [];  /* [v37] */
     raw = rows.filter(function(r){ return r; }).map(normalizeRow);
 
     if(!raw.length){
@@ -1486,7 +1491,8 @@ function applyF() {
   //    [FIX v28] Jika aktualOpening sudah diisi dan sudah lewat → auto-set 'Selesai'
   //              supaya shouldHide bisa catch-nya, walau PM lupa update status di GSheet.
   fil.forEach(function(d){
-    if((d.status||'').toLowerCase() === 'selesai') return; // jangan override project selesai
+    var _s0=(d.status||'').toLowerCase();
+    if(_s0 === 'selesai' || _s0 === 'batal') return; // jangan override project selesai / batal [v37]
     // [FIX v28] auto-Selesai via aktualOpening
     // [v33] dicek SEBELUM guard spkEnd — project tanpa SPK Selesai tetap ikut auto-Selesai
     var aOpRaw = d.aktualOpening;
@@ -1508,7 +1514,7 @@ function applyF() {
 
   // Snapshot sebelum exclude proyek selesai — dipakai untuk widget Progress per Brand
   // agar brand yang seluruh proyeknya sudah selesai/100% tetap tampil (bukan hilang)
-  filAll = fil.slice();
+  filAll = fil.filter(function(d){ return (d.status||'').toLowerCase()!=='batal'; }); // [v37] Batal tidak ikut widget brand
 
   // [v31] Project berstatus 'Selesai' dikeluarkan dari tabel aktif dan dipindah ke:
   //  - filArsip: SEMUA project Selesai, permanen, bisa dicari kapan saja lewat modal Arsip.
@@ -1527,7 +1533,9 @@ function applyF() {
   filArsip = [];
   filOpeningMingguIni = [];
   fil = fil.filter(function(d){
-    var statusSelesai = (d.status||'').toLowerCase() === 'selesai';
+    var _st=(d.status||'').toLowerCase();
+    if(_st==='batal'){ filArsip.push(d); return false; } // [v37] project Batal → arsip, bukan tabel aktif
+    var statusSelesai = _st === 'selesai';
     if(!statusSelesai) return true; // bukan project selesai -> tetap di tabel aktif
 
     // [v32] 'Selesai' SAJA tidak cukup — wajib Aktual Opening terisi (<= hari ini).
@@ -3015,17 +3023,91 @@ function showSettings(){g('gurl').value=GAS;g('modal').style.display='flex';}
 function closeM(){g('modal').style.display='none';}
 
 /* ─── [v31] ARSIP PROJECT SELESAI ─── */
-function showArsip(){ g('modalArsip').style.display='flex'; rArsip(); }
+function showArsip(){ g('modalArsip').style.display='flex'; buildArsipYearSel(); rArsip(); }
 function closeArsip(){ g('modalArsip').style.display='none'; }
 function toggleArsipRow(key){
   expandedArsipKey=(expandedArsipKey===key)?null:key;
   rArsip();
 }
+/* ══ [v37] ARSIP PER TAHUN OPENING ══
+   Sumber: filArsip (data live) + file arsip tahunan di GAS (?action=getArchive&tahun=YYYY).
+   Tahun project = tahun Aktual Opening (project Site HO 2026 yang opening Jan 2027 → masuk 2027). */
+function arsipYearOf(d){
+  var s=String(d.aktualOpening||'').slice(0,4);
+  if(/^\d{4}$/.test(s)) return s;
+  var t=(typeof parseTimestamp==='function')?parseTimestamp(d.timestamp):null;
+  return (t&&!isNaN(t.getTime()))?String(t.getFullYear()):'';
+}
+function arsipYearOptions(){
+  var set={}; set[String(new Date().getFullYear())]=1;
+  filArsip.forEach(function(d){ var y=arsipYearOf(d); if(y) set[y]=1; });
+  (arsipYears||[]).forEach(function(y){ set[String(y)]=1; });
+  return Object.keys(set).sort().reverse();
+}
+function buildArsipYearSel(){
+  var el=g('arsipTahunSel'); if(!el) return;
+  var opts=arsipYearOptions();
+  if(!arsipTahun || opts.indexOf(arsipTahun)<0) arsipTahun=String(new Date().getFullYear());
+  el.innerHTML=opts.map(function(y){ return '<option value="'+y+'"'+(y===arsipTahun?' selected':'')+'>'+y+'</option>'; }).join('');
+  if((arsipYears||[]).indexOf(arsipTahun)>=0 && !arsipExtra[arsipTahun]) loadArsipYear(arsipTahun);
+}
+function arsipBase(){
+  var y=arsipTahun||String(new Date().getFullYear());
+  var nk=function(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); };
+  var live=filArsip.filter(function(d){ return arsipYearOf(d)===y; });
+  var ex=arsipExtra[y]||[];
+  if(!ex.length) return live;
+  var seen={}; live.forEach(function(d){ seen[nk(d.namaProject)]=1; });
+  return live.concat(ex.filter(function(d){ return !seen[nk(d.namaProject)]; }));
+}
+function setArsipTahun(v){
+  arsipTahun=String(v); expandedArsipKey=null;
+  if((arsipYears||[]).indexOf(arsipTahun)>=0 && !arsipExtra[arsipTahun]) loadArsipYear(arsipTahun);
+  else rArsip();
+}
+function loadArsipYear(y){
+  if(!GAS || arsipLoading[y]) return;
+  arsipLoading[y]=true;
+  var el=g('arsipList'); if(el) el.innerHTML='<div class="empty" style="padding:20px 0">Memuat arsip '+y+'…</div>';
+  fetch(GAS+(GAS.indexOf('?')>=0?'&':'?')+'action=getArchive&tahun='+encodeURIComponent(y))
+    .then(function(r){ return r.json(); })
+    .then(function(j){ arsipExtra[y]=buildArsipFromRows((j&&j.data)||[]); })
+    .catch(function(){ arsipExtra[y]=[]; })
+    .finally(function(){ arsipLoading[y]=false; rArsip(); });
+}
+function buildArsipFromRows(rows){
+  var nk=function(s){ return (s||'').toLowerCase().replace(/[^a-z0-9]/g,''); };
+  var hariIni=new Date(); hariIni.setHours(0,0,0,0);
+  var rr=rows.filter(function(r){ return r; }).map(normalizeRow);
+  var latest={}, lastFile={};
+  rr.forEach(function(d){
+    var k=nk(d.namaProject); if(!k) return;
+    if(!latest[k] || Number(d.mingguKe)>Number(latest[k].mingguKe)) latest[k]=d;
+    if(d.fileUrl && d.fileUrl.indexOf('http')===0){
+      var lf=lastFile[k];
+      if(!lf || Number(d.mingguKe)>=lf.week) lastFile[k]={url:d.fileUrl,week:Number(d.mingguKe)};
+    }
+  });
+  var out=[];
+  Object.keys(latest).forEach(function(k){
+    var d=latest[k], st=(d.status||'').toLowerCase();
+    var ao=d.aktualOpening?new Date(d.aktualOpening):null; if(ao) ao.setHours(0,0,0,0);
+    var done=!!(ao && !isNaN(ao.getTime()) && ao<=hariIni);
+    if(!done && st!=='batal') return;
+    if(done && st!=='batal') d.status='Selesai';
+    var own=(d.fileUrl&&d.fileUrl.indexOf('http')===0)?{url:d.fileUrl,week:Number(d.mingguKe)}:null;
+    var lf2=lastFile[k], pick=(own&&(!lf2||Number(d.mingguKe)>=lf2.week))?own:lf2;
+    d._lastLink=pick?pick.url:''; d._lastLinkWeek=pick?pick.week:0;
+    out.push(d);
+  });
+  out.sort(function(a,b){ return new Date(b.aktualOpening||b.targetOpening||0)-new Date(a.aktualOpening||a.targetOpening||0); });
+  return out;
+}
 function rArsip(){
   var listEl=g('arsipList'), cntEl=g('arsipCount');
   if(!listEl) return;
   var q=(arsipSearch||'').toLowerCase().trim();
-  var data=filArsip.filter(function(d){
+  var data=arsipBase().filter(function(d){
     if(!q) return true;
     return (d.namaProject||'').toLowerCase().includes(q)
         || (d.namaPM||'').toLowerCase().includes(q)
