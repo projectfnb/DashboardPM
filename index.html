@@ -594,6 +594,112 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
 /* pf-section-wrap sudah tidak dipakai, keep compat */
 .pf-section-wrap{display:none}
 .pf-section-header,.pf-section-title,.pf-section-subtitle,.pf-grid-main,.pf-divider{display:none}
+
+/* ═══════════ DASHBOARD v38 — layout tablet/HP-first ═══════════ */
+.demo-fab{display:none!important}
+.layout.v38{display:block!important;max-width:1320px;margin:0 auto;padding:0}
+.layout.v38 .mc{padding:14px 14px 48px!important;gap:14px!important;max-width:none!important}
+.card{border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.22)}
+.chd{padding:12px 15px 10px}
+.cht{font-size:13px;letter-spacing:.01em}
+.cbadge{font-size:10px}
+.hdr .hpills{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hdr .hpills::-webkit-scrollbar{display:none}
+.pill{flex-shrink:0;padding:5px 12px;font-size:11px}
+.fsel{font-size:11px;padding:5px 9px}
+.fsel-label{font-size:9.5px}
+/* KPI */
+.krow{grid-template-columns:repeat(5,1fr)!important;gap:10px!important}
+.kpi{cursor:pointer;padding:14px 14px 12px;border-radius:14px;user-select:none}
+.kpi .kval{font-size:30px!important;line-height:1.05}
+.kpi.kpi-on{box-shadow:0 0 0 2px var(--orange) inset;background:rgba(245,124,40,.07)}
+/* ringkasan angka */
+.stats-strip{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
+.stats-strip .ss{flex:1 1 90px;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:9px 12px}
+.ssv{font-family:'JetBrains Mono',monospace;font-size:19px;font-weight:700;color:var(--t1);line-height:1.1}
+.ssk{font-size:9.5px;color:var(--t3);margin-top:2px;text-transform:uppercase;letter-spacing:.05em}
+.ss-btn{flex:0 0 auto;align-self:center;background:var(--card);border:1px solid var(--border);color:var(--t2);border-radius:10px;padding:9px 14px;font-size:11px;font-weight:700;cursor:pointer}
+.ss-btn:hover{border-color:var(--orange);color:var(--orange)}
+.dl-wrap{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px;padding:10px 13px 13px}
+.stchip{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:700;padding:4px 9px;border-radius:14px;background:rgba(245,124,40,.15);color:var(--orange);cursor:pointer;white-space:nowrap}
+/* tabel */
+.tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{font-size:12px}
+.pn{font-size:12.5px}
+.prsm{font-size:11px}
+.prktr{font-size:10px}
+.expand-hint{font-size:9px}
+/* pre-fitout (utama) */
+#pfMainCard .pf-body{padding:12px 14px 14px}
+#pf-grid-submitted,#pf-grid-followup{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px!important}
+#pf-submitted-label,#pf-followup-label{font-size:10px!important;margin:4px 0 8px!important}
+.pf-card-name{font-size:12px}
+.pf-card-meta,.pf-check-item,.pf-progress-label,.pf-spk-row,.pf-issue-count,.pf-badge{font-size:10px}
+.pf-upd{font-size:9px;color:var(--t3)}
+.pf-ref{background:none;border:1px solid var(--border);border-radius:8px;color:var(--t2);padding:4px 10px;font-size:12px;cursor:pointer}
+/* brand & tim */
+.bt-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px 15px 15px}
+.stitle{font-size:10px;margin-bottom:8px}
+/* kurva S */
+#scurveLegend{flex-wrap:wrap;gap:6px 12px!important;font-size:10px!important}
+#scurveNote{font-size:9.5px!important}
+/* ─ tablet ─ */
+@media (max-width:1024px){
+  .layout.v38 .mc{padding:12px 10px 40px!important}
+  .krow{grid-template-columns:repeat(5,1fr)!important}
+  .kpi .kval{font-size:26px!important}
+  .row2{grid-template-columns:1fr!important}
+  .bt-grid{grid-template-columns:1fr 1fr}
+}
+/* ─ HP ─ */
+@media (max-width:720px){
+  .krow{grid-template-columns:repeat(2,1fr)!important;gap:8px!important}
+  .kpi.kt{grid-column:1/-1}
+  .bt-grid{grid-template-columns:1fr}
+  .stats-strip .ss{flex:1 1 calc(33% - 8px)}
+  .ssv{font-size:17px}
+  .tbl-wrap{overflow:visible}
+  .tbl-wrap table,.tbl-wrap tbody{display:block;min-width:0!important;width:100%}
+  .tbl-wrap thead,.tbl-wrap colgroup{display:none}
+  .tbl-wrap tr.trow{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 13px;border-bottom:1px solid var(--border)}
+  .tbl-wrap tr.trow>td{display:block;padding:0!important;border:0!important;text-align:left!important;min-width:0}
+  .tbl-wrap tr.trow>td::before{content:attr(data-l);display:block;font-size:8.5px;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+  .tbl-wrap tr.trow>td[data-l=""]::before{display:none}
+  .tbl-wrap tr.trow>td:first-child{grid-column:1/-1}
+  .tbl-wrap tr.trow>td[data-l="Progress"]{grid-column:1/-1}
+  .tbl-wrap tr.trow>td.td-arrow{display:none}
+  .tbl-wrap tr.trow>td.dc>div{align-items:flex-start!important}
+  .tbl-wrap tr.expand-row,.tbl-wrap tr.expand-row>td{display:block;width:100%}
+  .chd{flex-wrap:wrap;gap:6px}
+  .fgrp{flex-wrap:wrap}
+}
+
+/* ═══ v38b — rapikan HP/tablet ═══ */
+#scurveChart svg{max-width:760px;margin:0 auto;display:block}
+.dl-more{display:none}
+@media (max-width:720px){
+  .hdr-row2{flex-wrap:nowrap!important;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:6px}
+  .hdr-row2::-webkit-scrollbar{display:none}
+  .hdr-row2>*{flex-shrink:0}
+  .hdr-row1{flex-wrap:wrap}
+  .htitle span{display:none}
+  .hright{flex-wrap:wrap;gap:5px}
+  /* kartu project lebih ringkas */
+  .tbl-wrap tr.trow>td:nth-child(1){order:0}
+  .tbl-wrap tr.trow>td:nth-child(5){order:1}
+  .tbl-wrap tr.trow>td:nth-child(9){order:2}
+  .tbl-wrap tr.trow>td:nth-child(7){order:3}
+  .tbl-wrap tr.trow>td:nth-child(4){order:4}
+  .tbl-wrap tr.trow>td:nth-child(6){order:5}
+  .tbl-wrap tr.trow>td:nth-child(8){order:6;grid-column:1/-1}
+  .tbl-wrap tr.trow>td:nth-child(2){order:7}
+  .tbl-wrap tr.trow>td:nth-child(3){order:8}
+  .tbl-wrap tr.trow>td:nth-child(8)>div{display:flex;flex-wrap:wrap;gap:4px 10px}
+  /* deadline: tampil 4 dulu */
+  #deadlineAlert:not(.dl-all) .dl-wrap>*:nth-child(n+5){display:none}
+  .dl-more{display:block;width:100%;background:none;border:0;border-top:1px solid var(--border);color:var(--orange);font-size:11px;font-weight:700;padding:10px;cursor:pointer}
+  .dl-wrap{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -722,58 +828,12 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
       <span class="fsel-label">🔍 Cari</span>
       <input type="text" id="globalSearch" class="fsel" placeholder="Nama project…" oninput="fSearch=this.value.trim();applyF()" style="width:100%">
     </div>
+    <div class="fgrp"><span class="fsel-label">👷 SM</span><select class="fsel" id="selSM" onchange="filterSMDrop(this.value)"><option value="ALL">Semua SM</option></select></div>
   </div>
 </div>
 
-<!-- LAYOUT -->
-<div class="layout">
-
-  <!-- LEFT SIDEBAR -->
-  <div class="sl">
-    <div class="stitle">Status Alert</div>
-    <div class="ac cr"><div class="ac-n" id="acCr" style="color:var(--red)">—</div><div class="ac-l">Critical Delay</div><div class="ac-s" id="acCrS">—</div></div>
-    <div class="ac mn"><div class="ac-n" id="acMn" style="color:var(--yellow)">—</div><div class="ac-l">Minor Delay</div><div class="ac-s" id="acMnS">—</div></div>
-    <div class="ac in"><div class="ac-n" id="acIs" style="color:var(--blue)">—</div><div class="ac-l">Open Issues</div><div class="ac-s">Perlu tindak lanjut</div></div>
-    <div class="ac ok"><div class="ac-n" id="acOk" style="color:var(--green)">—</div><div class="ac-l">On Track / Early</div><div class="ac-s" id="acOkS">—</div></div>
-
-    <!-- Alert Deadline: SPK & Opening -->
-    <div id="deadlineAlert" style="margin-top:6px;display:none">
-      <div class="stitle" style="margin-bottom:4px">⏰ Deadline Mendekat</div>
-      <div id="deadlineList"></div>
-    </div>
-
-    <!-- Filter SM sebagai dropdown -->
-    <div style="margin-top:4px">
-      <div class="stitle" style="margin-bottom:6px">Filter SM</div>
-      <div class="sm-dropdown-wrap">
-        <select class="fsel-full" id="selSM" onchange="filterSMDrop(this.value)">
-          <option value="ALL">Semua SM</option>
-        </select>
-        <!-- Info SM yang dipilih -->
-        <div id="smInfo" style="display:none;background:var(--bg3);border-radius:6px;padding:7px 9px;margin-top:4px;">
-          <div id="smInfoName" style="font-size:10px;font-weight:700;color:var(--orange);"></div>
-          <div id="smInfoBrand" style="font-size:8.5px;color:var(--t2);margin-top:2px;"></div>
-          <div id="smInfoCount" style="font-size:8.5px;color:var(--t3);margin-top:2px;font-family:'JetBrains Mono',monospace;"></div>
-        </div>
-      </div>
-    </div>
-
-    <button class="pdfbtn" onclick="exportPDF()">🖨 Export PDF</button>
-
-    <!-- BRAND PROGRESS MINI WIDGET -->
-    <div style="margin-top:4px">
-      <div class="stitle" style="margin-bottom:6px">Progress per Brand</div>
-      <div id="brandProgressList" style="display:flex;flex-direction:column;gap:5px"></div>
-    </div>
-
-    <!-- SM WORKLOAD MINI WIDGET -->
-    <div style="margin-top:4px">
-      <div class="stitle" style="margin-bottom:6px">Beban SM</div>
-      <div id="smWorkloadList" style="display:flex;flex-direction:column;gap:4px"></div>
-    </div>
-  </div>
-
-  <!-- CENTER -->
+<!-- LAYOUT v38 · Dashboard PM v38 -->
+<div class="layout v38">
   <div class="mc">
     <div id="abn" style="display:none"></div>
 
@@ -825,14 +885,26 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
       </div>
     </div>
 
-    <!-- KPI -->
+    <!-- KPI (tap = filter tabel) -->
     <div class="krow">
-      <div class="kpi kt"><div class="ktop"><span class="kico">📋</span><span class="ktrend tn" id="ktt">—</span></div><div class="kval" id="kt">—</div><div class="klbl">Total Project</div><div class="ksub" id="kts">—</div></div>
-      <div class="kpi ko"><div class="ktop"><span class="kico">✅</span><span class="ktrend tu" id="kot">—</span></div><div class="kval" id="ko">—</div><div class="klbl">On Track</div><div class="ksub" id="kos">—</div></div>
-      <div class="kpi ke"><div class="ktop"><span class="kico">🔵</span><span class="ktrend tu" id="ket">—</span></div><div class="kval" id="ke" style="color:var(--teal)">—</div><div class="klbl">Early Stage</div><div class="ksub" id="kes">—</div></div>
-      <div class="kpi km"><div class="ktop"><span class="kico">⚠️</span><span class="ktrend td" id="kmt">—</span></div><div class="kval" id="km">—</div><div class="klbl">Minor Delay</div><div class="ksub" id="kms">—</div></div>
-      <div class="kpi kc"><div class="ktop"><span class="kico">🔴</span><span class="ktrend td" id="kct">—</span></div><div class="kval" id="kc">—</div><div class="klbl">Critical Delay</div><div class="ksub" id="kcs">—</div></div>
+      <div class="kpi kt" data-st="ALL" onclick="setStatusFilter('ALL')" title="Tap untuk filter tabel"><div class="ktop"><span class="kico">📋</span><span class="ktrend tn" id="ktt">—</span></div><div class="kval" id="kt">—</div><div class="klbl">Total Project</div><div class="ksub" id="kts">—</div></div>
+      <div class="kpi ko" data-st="On Track" onclick="setStatusFilter('On Track')" title="Tap untuk filter tabel"><div class="ktop"><span class="kico">✅</span><span class="ktrend tu" id="kot">—</span></div><div class="kval" id="ko">—</div><div class="klbl">On Track</div><div class="ksub" id="kos">—</div></div>
+      <div class="kpi ke" data-st="Early Stage" onclick="setStatusFilter('Early Stage')" title="Tap untuk filter tabel"><div class="ktop"><span class="kico">🔵</span><span class="ktrend tu" id="ket">—</span></div><div class="kval" id="ke" style="color:var(--teal)">—</div><div class="klbl">Early Stage</div><div class="ksub" id="kes">—</div></div>
+      <div class="kpi km" data-st="Minor Delay" onclick="setStatusFilter('Minor Delay')" title="Tap untuk filter tabel"><div class="ktop"><span class="kico">⚠️</span><span class="ktrend td" id="kmt">—</span></div><div class="kval" id="km">—</div><div class="klbl">Minor Delay</div><div class="ksub" id="kms">—</div></div>
+      <div class="kpi kc" data-st="Critical Delay" onclick="setStatusFilter('Critical Delay')" title="Tap untuk filter tabel"><div class="ktop"><span class="kico">🔴</span><span class="ktrend td" id="kct">—</span></div><div class="kval" id="kc">—</div><div class="klbl">Critical Delay</div><div class="ksub" id="kcs">—</div></div>
     </div>
+
+    <!-- Ringkasan angka -->
+    <div class="stats-strip">
+      <span id="sbT" style="display:none"></span>
+      <div class="ss"><div class="ssv" id="sbA">—</div><div class="ssk">Avg Progress</div></div>
+      <div class="ss"><div class="ssv" id="sbI">—</div><div class="ssk">Open Issues</div></div>
+      <div class="ss"><div class="ssv" id="sbPF">—</div><div class="ssk">Pre-Fitout</div></div>
+      <div class="ss"><div class="ssv" id="sbB">—</div><div class="ssk">Brand Aktif</div></div>
+      <button class="ss-btn" onclick="exportPDF()">🖨 PDF</button>
+    </div>
+
+    <div class="card" id="deadlineAlert" style="display:none"><div class="chd"><div class="cht">⏰ Perlu Perhatian — Deadline Mendekat</div></div><div id="deadlineList" class="dl-wrap"></div><button class="dl-more" onclick="document.getElementById('deadlineAlert').classList.toggle('dl-all');this.textContent=document.getElementById('deadlineAlert').classList.contains('dl-all')?'Sembunyikan':'Lihat semua'">Lihat semua</button></div>
 
     <!-- [v31] Banner Opening Minggu Ini -->
     <div class="card" id="openingMingguIniCard" style="display:none;margin-bottom:14px;border-color:rgba(34,197,94,.35)">
@@ -843,12 +915,12 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
       <div id="openingMingguIniList" style="padding:10px 14px;display:flex;flex-direction:column;gap:0"></div>
     </div>
 
-    <!-- Progress Table -->
+    <!-- Detail Progress per Project -->
     <div class="card">
       <div class="chd">
         <div class="cht">📊 Detail Progress per Project</div>
         <div style="display:flex;align-items:center;gap:8px;">
-          <span style="font-size:9px;color:var(--t3);">Klik baris → lihat 6 disiplin</span>
+          <select class="fsel" id="sortSel" onchange="setSortMode(this.value)" title="Urutan tabel"><option value="selesai">↕ Hampir selesai</option><option value="tanggal">↕ Opening terdekat</option><option value="deviasi">↕ Deviasi terburuk</option></select><span id="stChip" class="stchip" style="display:none" onclick="setStatusFilter('ALL')"></span>
           <div class="cbadge" id="tcount">—</div>
         </div>
       </div>
@@ -883,6 +955,27 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
       </div>
     </div>
 
+    <!-- PRE-FITOUT: tampilan utama (menggantikan daftar All Projects) -->
+    <div class="card" id="pfMainCard">
+      <div class="chd">
+        <div class="cht">🔧 Pre-Fitout Readiness</div>
+        <div style="display:flex;align-items:center;gap:6px">
+          <span id="pf-last-update" class="pf-upd"></span>
+          <button class="pf-ref" onclick="fetchPrefitout()" title="Muat ulang">↻</button>
+        </div>
+      </div>
+      <div class="pf-body">
+      <!-- Section: sudah isi form -->
+      <div id="pf-submitted-label" style="display:none;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:4px;padding:3px 6px;background:rgba(20,184,166,.08);border-radius:4px;border-left:2px solid var(--teal)">✅ Sudah Disubmit</div>
+      <div id="pf-grid-submitted" style="display:flex;flex-direction:column;gap:5px;margin-bottom:6px"></div>
+      <!-- Section: belum isi form -->
+      <div id="pf-followup-label" style="display:none;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--yellow);margin-bottom:4px;padding:3px 6px;background:rgba(245,158,11,.08);border-radius:4px;border-left:2px solid var(--yellow)">⚠ Belum Follow Up</div>
+      <div id="pf-grid-followup" style="display:flex;flex-direction:column;gap:5px;margin-bottom:4px"></div>
+      <!-- Empty state -->
+      <div id="pf-empty" style="font-size:9px;color:var(--t3);text-align:center;padding:8px">⏳ Memuat...</div>
+      </div>
+    </div>
+
     <!-- Row 2 -->
     <div class="row2">
       <div class="card">
@@ -890,8 +983,50 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
         <div id="issues-proj-sel" style="padding:6px 10px 0"></div>
         <div id="ilist"><div class="empty">Memuat…</div></div>
       </div>
-      <div class="card" style="flex:1.3;min-height:180px">
-        <div class="chd"><div class="cht">🟢 Health Status</div></div>
+      <div class="card" style="flex:1.3">
+        <div class="chd"><div class="cht">🔄 Pergerakan Status Minggu Ini</div></div>
+        <div id="hsMoveWrap" style="padding:10px 13px 12px">
+          <div id="hsMoveList" style="display:flex;flex-direction:column;gap:7px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Kurva S -->
+    <div class="card">
+      <div class="chd">
+        <div class="cht">📈 Kurva S — Aktual vs Rencana</div>
+        <select class="fsel" id="scurveSel" onchange="renderSCurve(this.value)" style="max-width:190px;min-width:120px"></select>
+      </div>
+      <div id="scurveChart"><div class="empty">Memuat…</div></div>
+      <div id="scurveLegend" style="display:flex;gap:14px;justify-content:center;margin-top:4px;font-size:9px;color:var(--t3)"></div>
+      <div id="scurveNote" style="font-size:8.5px;color:var(--t3);text-align:center;margin-top:4px"></div>
+    </div>
+
+    <!-- Brand & Tim -->
+    <div class="card">
+      <div class="chd"><div class="cht">🏷️ Brand &amp; Tim</div></div>
+      <div class="bt-grid">
+        <div><div class="stitle">Progress per Brand</div><div id="brandProgressList" style="display:flex;flex-direction:column;gap:6px"></div></div>
+        <div><div class="stitle">Beban SM</div><div id="smWorkloadList" style="display:flex;flex-direction:column;gap:5px"></div></div>
+      </div>
+    </div>
+
+    <!-- Ringkasan Eksekutif -->
+    <div class="summary-section">
+      <div class="chd"><div class="cht">📝 Ringkasan Eksekutif</div><div class="cbadge" id="sumDate">—</div></div>
+      <div class="summary-body" id="summaryBody">
+        <div class="empty">Memuat ringkasan…</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Elemen lama yang disembunyikan (dipertahankan agar fungsi render tidak error) -->
+<div id="v38-hidden" style="display:none">
+    <div class="ac cr"><div class="ac-n" id="acCr" style="color:var(--red)">—</div><div class="ac-l">Critical Delay</div><div class="ac-s" id="acCrS">—</div></div>
+    <div class="ac mn"><div class="ac-n" id="acMn" style="color:var(--yellow)">—</div><div class="ac-l">Minor Delay</div><div class="ac-s" id="acMnS">—</div></div>
+    <div class="ac in"><div class="ac-n" id="acIs" style="color:var(--blue)">—</div><div class="ac-l">Open Issues</div><div class="ac-s">Perlu tindak lanjut</div></div>
+    <div class="ac ok"><div class="ac-n" id="acOk" style="color:var(--green)">—</div><div class="ac-l">On Track / Early</div><div class="ac-s" id="acOkS">—</div></div>
         <div class="donut-sect" style="align-items:center">
           <div class="dwrap">
             <svg class="dsvg" width="100" height="100" viewBox="0 0 80 80">
@@ -910,75 +1045,14 @@ tbody td{padding:7px 8px;font-size:10.5px;vertical-align:middle;overflow:hidden;
             <div class="dl"><div class="dll"><div class="dldot" style="background:var(--teal)"></div>Early Stage</div><div class="dlv" id="dle" style="color:var(--teal)">—</div></div>
           </div>
         </div>
-        <!-- PERGERAKAN MINGGU INI — pelengkap donut, fokus pada project yang BERUBAH status dibanding minggu lalu -->
-        <div id="hsMoveWrap" style="border-top:1px solid var(--border);padding:10px 13px 12px">
-          <div style="font-size:9.5px;text-transform:uppercase;font-weight:700;color:var(--t3);letter-spacing:.05em;margin-bottom:7px">📈 Pergerakan Minggu Ini <span style="text-transform:none;font-weight:500;opacity:.75">(vs minggu lalu)</span></div>
-          <div id="hsMoveList" style="display:flex;flex-direction:column;gap:7px"></div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Deviation Chart -->
     <div class="card">
       <div class="chd"><div class="cht">📉 Deviasi Progress vs Target per Project</div></div>
       <div class="devwrap" id="devbars"><div class="empty">—</div></div>
     </div>
-
-    <!-- Kurva S: Aktual vs Rencana per Project -->
-    <div class="card">
-      <div class="chd">
-        <div class="cht">📈 Kurva S — Aktual vs Rencana</div>
-        <select class="fsel" id="scurveSel" onchange="renderSCurve(this.value)" style="max-width:190px;min-width:120px"></select>
-      </div>
-      <div id="scurveChart"><div class="empty">Memuat…</div></div>
-      <div id="scurveLegend" style="display:flex;gap:14px;justify-content:center;margin-top:4px;font-size:9px;color:var(--t3)"></div>
-      <div id="scurveNote" style="font-size:8.5px;color:var(--t3);text-align:center;margin-top:4px"></div>
-    </div>
-
-    <!-- Right sidebar stats — ditambahkan ke bawah di center jika layar kecil, tapi secara default .sr tetap ada -->
-
-    <!-- Written Summary -->
-    <div class="summary-section">
-      <div class="chd"><div class="cht">📝 Ringkasan Eksekutif</div><div class="cbadge" id="sumDate">—</div></div>
-      <div class="summary-body" id="summaryBody">
-        <div class="empty">Memuat ringkasan…</div>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- RIGHT SIDEBAR -->
-  <div class="sr">
-    <div class="stitle">Ringkasan</div>
-    <div class="statbox">
-      <div class="sbrow"><span class="sbk">Total Project</span><span class="sbv" id="sbT">—</span></div>
-      <div class="sbrow"><span class="sbk">Avg Progress</span><span class="sbv" id="sbA">—</span></div>
-      <div class="sbrow"><span class="sbk">Open Issues</span><span class="sbv" id="sbI">—</span></div>
-      <div class="sbrow"><span class="sbk">Brand Aktif</span><span class="sbv" id="sbB">—</span></div>
-    </div>
-
-    <div class="stitle" style="margin-top:2px">All Projects</div>
-    <div id="pcards" style="display:flex;flex-direction:column;gap:4px"><div class="empty">—</div></div>
-
-    <!-- PRE-FITOUT READINESS — di bawah All Projects -->
-    <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--border)">
-      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:5px">
-        <div class="stitle" style="margin-bottom:0">🔧 Pre-Fitout</div>
-        <div style="display:flex;align-items:center;gap:4px">
-          <span id="pf-last-update" style="font-size:7.5px;color:var(--t3)"></span>
-          <button onclick="fetchPrefitout()" style="background:none;border:1px solid var(--border);border-radius:5px;color:var(--t3);font-size:9px;padding:2px 6px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif" onmouseover="this.style.borderColor='var(--orange)';this.style.color='var(--orange)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--t3)'">↻</button>
-        </div>
-      </div>
-      <!-- Section: sudah isi form -->
-      <div id="pf-submitted-label" style="display:none;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--teal);margin-bottom:4px;padding:3px 6px;background:rgba(20,184,166,.08);border-radius:4px;border-left:2px solid var(--teal)">✅ Sudah Disubmit</div>
-      <div id="pf-grid-submitted" style="display:flex;flex-direction:column;gap:5px;margin-bottom:6px"></div>
-      <!-- Section: belum isi form -->
-      <div id="pf-followup-label" style="display:none;font-size:7.5px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--yellow);margin-bottom:4px;padding:3px 6px;background:rgba(245,158,11,.08);border-radius:4px;border-left:2px solid var(--yellow)">⚠ Belum Follow Up</div>
-      <div id="pf-grid-followup" style="display:flex;flex-direction:column;gap:5px;margin-bottom:4px"></div>
-      <!-- Empty state -->
-      <div id="pf-empty" style="font-size:9px;color:var(--t3);text-align:center;padding:8px">⏳ Memuat...</div>
-    </div>
-  </div>
+<div id="pcards"></div>
+<div id="smInfoHold">
+  <div id="smInfo" style="display:none"><div id="smInfoName"></div><div id="smInfoBrand"></div><div id="smInfoCount"></div></div>
+</div>
 </div>
 
 <!-- Demo FAB -->
@@ -1019,6 +1093,7 @@ let filArsip=[], filOpeningMingguIni=[];
 var DEFAULT_GAS='https://script.google.com/macros/s/AKfycbzP0ejKcJOBhVcXwLKRe2HnMWSf78i9iHt1CePYGzf-2p1UohF8iaKxPsYNNs3JNHZhRg/exec';
 let fBrand='ALL', fWeek='ALL', fSM='ALL', fPM='ALL', fKtr='ALL', fTipe='ALL', fSearch='';
 let expandedIdx=null;
+var fStatus='ALL';   // [v38] filter status dari KPI
 let expandedOpeningKey=null, expandedArsipKey=null, arsipSearch='';
 /* [v37] Arsip per tahun opening: arsipYears dari GAS, arsipExtra = cache baris file arsip per tahun */
 let arsipYears=[], arsipTahun='', arsipExtra={}, arsipLoading={};
@@ -1235,6 +1310,17 @@ function fmtD(s){
   return (dd<10?'0':'')+dd+' '+BULAN[mm]+' '+yyyy;
 }
 
+/* ── [v38] AMBANG STATUS ─────────────────────────────────────────────────────────────
+   Critical Delay = deviasi ≤ -25% · Minor Delay = di antara (-5% s/d -25%) · On Track ≥ -5%.
+   'Early Stage' (minggu-1, deviasi ≥ -10%) dipertahankan; 'Selesai' & 'Batal' tidak diubah. */
+var CRIT_DEV = -25, MINOR_DEV = -5;
+function reclassStatus(st, dev, wk){
+  var sx=(st||'').toString().trim(), l=sx.toLowerCase();
+  if(l==='selesai' || l==='batal') return sx;
+  if(dev<=CRIT_DEV) return 'Critical Delay';
+  if(dev<MINOR_DEV) return (l==='early stage' && wk<=1 && dev>=-10) ? 'Early Stage' : 'Minor Delay';
+  return (l==='early stage') ? 'Early Stage' : 'On Track';
+}
 function normalizeRow(d){
   const steps = d.steps || {};
   /* ── Aktual: coba semua kemungkinan nama field ── */
@@ -1256,13 +1342,15 @@ function normalizeRow(d){
   /* ── PM & SM ── */
   const namaPM = (d['Project Manager'] || d.namaPM || d.NamaPM || d.pm || d.PM || '—').toString().trim();
   const sm     = (d['Site Manager']    || d.namaSM || d.sm     || d.SM || '—').toString().trim();
+  const _devV  = parseF(d.delta ?? d.deviasi ?? d.Deviasi ?? (aktual - target));   // [v38]
+  const _wkV   = parseF(d['Minggu Ke'] ?? d.mingguKe ?? d.week) || 0;
   return {
     namaProject:  (d['Nama Project']||d.namaProject||d.NamaProject||d.project||d.Project||d.lokasi||'—').toString().trim(),
     mingguKe:     parseF(d['Minggu Ke'] ?? d.mingguKe ?? d.week) || 0,
     aktual:       aktual,
     target:       target,
     deviasi:      parseF(d.delta ?? d.deviasi ?? d.Deviasi ?? (aktual - target)),
-    status:       status,
+    status:       reclassStatus(status, _devV, _wkV),   // [v38]
     namaPM:       namaPM,
     sm:           sm,
     brand:        (d.brand||d.Brand||d.BRAND||d.brandName||d.brand_name||'—').toString().trim(),
@@ -1507,8 +1595,7 @@ function applyF() {
     if(!d.spkEnd) return;
     var spkEndDate = new Date(d.spkEnd); spkEndDate.setHours(0,0,0,0);
     if(spkEndDate < hariIni && d.aktual < 100){
-      d.status  = 'Critical Delay'; // Override paksa
-      d._overdue = true;
+      d._overdue = true;   // [v38] hanya ditandai "Lewat SPK"; status mengikuti deviasi (Critical = ≤ -25%)
     }
   });
 
@@ -2194,7 +2281,7 @@ function completionRow(d,colspan){
     var wj=c.weeklyJourney||[], ir=c.issueRecap||[];
     var bars=wj.map(function(w){
       var ht=Math.max(2,Math.round(Math.min(100,w.target||0)*0.38)), ha=Math.max(2,Math.round(Math.min(100,w.aktual||0)*0.38));
-      var col=(w.deviasi>=-5)?'var(--green)':((w.deviasi>=-15)?'var(--yellow)':'var(--red)');
+      var col=(w.deviasi>=-5)?'var(--green)':((w.deviasi>-25)?'var(--yellow)':'var(--red)');   // [v38]
       return '<div title="W'+w.week+' — target '+w.target+'% / aktual '+w.aktual+'% ('+(w.status||'-')+')" style="display:flex;flex-direction:column;align-items:center;gap:2px;min-width:24px">'
         +'<div style="display:flex;align-items:flex-end;gap:1px;height:40px"><div style="width:6px;height:'+ht+'px;background:var(--t3);opacity:.5;border-radius:1px"></div><div style="width:6px;height:'+ha+'px;background:'+col+';border-radius:1px"></div></div>'
         +'<span style="font-size:7.5px;color:var(--t3)">W'+w.week+'</span></div>';
@@ -2272,32 +2359,16 @@ function toggleOpeningRow(key){
 /* ─── TABLE ─── */
 function rTable(){
   const tb=g('tbody');
-  g('tcount').textContent=fil.length+' proyek';
-  if(!fil.length){
+  var list=(fStatus && fStatus!=='ALL') ? fil.filter(function(d){ return d.status===fStatus; }) : fil.slice();
+  g('tcount').textContent=(list.length===fil.length ? fil.length : list.length+'/'+fil.length)+' proyek';
+  if(!list.length){
     tb.innerHTML='<tr><td colspan="10" class="empty">Tidak ada data untuk filter ini</td></tr>';
     return;
   }
-
-  // FITUR SORTING AMAN (Urutkan dari Tgl SPK terdekat ke terlama)
-  try {
-    fil.sort((a, b) => {
-      if (!a.spkEnd) return 1;
-      if (!b.spkEnd) return -1;
-      
-      let timeA = new Date(a.spkEnd).getTime();
-      let timeB = new Date(b.spkEnd).getTime();
-      
-      if (isNaN(timeA)) timeA = 9999999999999;
-      if (isNaN(timeB)) timeB = 9999999999999;
-      
-      return timeA - timeB;
-    });
-  } catch(err) {
-    console.log("Gagal mengurutkan tanggal:", err);
-  }
+  sortProjects(list);   // [v38] urutan sesuai pilihan (default: hampir selesai dulu)
 
   let html='';
-  fil.forEach((d,i)=>{
+  list.forEach((d,i)=>{
     const clr=pclr(d.aktual,d.target);
     const dev=parseF(d.deviasi!=null?d.deviasi:d.aktual-d.target);
     const ds=dev>0?'+':''; const dc=dev>0?'dp':dev<0?'dn':'dz';
@@ -2328,40 +2399,59 @@ function rTable(){
     }
 
     html+=`<tr data-idx="${i}" class="trow${isExp?' expanded':''}">
-      <td>
+      <td data-l="">
         <span class="pn">${d.namaProject}${fileIcon}<span class="btag ${BCLS[d.brand]||'bt-c'}">${d.brand}</span></span>
         <div style="display:flex;align-items:center;gap:4px;margin-top:2px;flex-wrap:wrap">
           ${d.tipeProject?`<span style="font-size:7px;font-weight:700;padding:1px 5px;border-radius:3px;background:rgba(20,184,166,0.12);color:var(--teal);border:1px solid rgba(20,184,166,0.25)">${d.tipeProject}</span>`:''}
           <span class="expand-hint">${isExp?'▲ Sembunyikan':'▼ Lihat 6 disiplin'}</span>
         </div>
       </td>
-      <td>
+      <td data-l="PM / SM">
         <span class="prsm">${d.namaPM}</span>
         <div class="prktr">SM: ${d.sm}</div>
       </td>
-      <td><span class="prsm" style="font-size:9px">${ktrShort}</span></td>
-      <td><span class="wkcell">W${d.mingguKe}</span></td>
-      <td>
+      <td data-l="Kontraktor"><span class="prsm" style="font-size:9px">${ktrShort}</span></td>
+      <td data-l="Minggu"><span class="wkcell">W${d.mingguKe}</span></td>
+      <td data-l="Progress">
         <div class="prwrap">
           <div class="prbg"><div class="prfill" style="width:${Math.min(d.aktual,100)}%;background:${clr}"></div></div>
           <span class="prpct" style="color:${clr}">${d.aktual}%</span>
         </div>
       </td>
-      <td style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--t2)">${d.target}%</td>
-      <td class="dc" style="vertical-align:middle; text-align:center; white-space:nowrap;">
+      <td data-l="Target" style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:9.5px;color:var(--t2)">${d.target}%</td>
+      <td class="dc" data-l="Deviasi" style="vertical-align:middle; text-align:center; white-space:nowrap;">
         <div style="display:flex; flex-direction:column; align-items:center; justify-content:center;">
           <span class="${dc}">${ds}${dev.toFixed(1)}%</span>
           ${trendIndicator}
         </div>
       </td>
-      <td>${sisaHari(d.spkEnd, d.targetOpening)}</td>
-      <td>${sbg(d.status)}${d._overdue ? '<div style="font-size:7.5px;color:var(--red);margin-top:2px;font-weight:600">⏰ Lewat SPK</div>' : ''}</td>
-      <td style="color:var(--t3);font-size:11px;text-align:center">${isExp?'▲':'▼'}</td>
+      <td data-l="Sisa Hari">${sisaHari(d.spkEnd, d.targetOpening)}</td>
+      <td data-l="Status">${sbg(d.status)}${d._overdue ? '<div style="font-size:7.5px;color:var(--red);margin-top:2px;font-weight:600">⏰ Lewat SPK</div>' : ''}</td>
+      <td class="td-arrow" data-l="" style="color:var(--t3);font-size:11px;text-align:center">${isExp?'▲':'▼'}</td>
     </tr>`;
     if(isExp) html+=disiplinRow(d,10);
   });
   tb.innerHTML=html;
 }
+/* ── [v38] urutan & filter tabel ── */
+var sortMode=(function(){ try{ return localStorage.getItem('pm38_sort')||'selesai'; }catch(e){ return 'selesai'; } })();
+function _tOpen(d){ var x=d.targetOpening||d.spkEnd; var t=x?new Date(x).getTime():NaN; return isNaN(t)?9e15:t; }
+function sortProjects(arr){
+  arr.sort(function(a,b){
+    if(sortMode==='tanggal') return (_tOpen(a)-_tOpen(b)) || (b.aktual-a.aktual);
+    if(sortMode==='deviasi') return (parseF(a.deviasi)-parseF(b.deviasi)) || (_tOpen(a)-_tOpen(b));
+    return (b.aktual-a.aktual) || (_tOpen(a)-_tOpen(b));      // 'selesai' → progress tertinggi dulu (hampir selesai di atas)
+  });
+}
+function setSortMode(v){ sortMode=v; try{ localStorage.setItem('pm38_sort',v); }catch(e){} expandedIdx=null; rTable(); }
+function setStatusFilter(st){
+  fStatus=(st==='ALL' || fStatus===st) ? 'ALL' : st;
+  document.querySelectorAll('.kpi[data-st]').forEach(function(k){ k.classList.toggle('kpi-on', fStatus!=='ALL' && k.getAttribute('data-st')===fStatus); });
+  var chip=g('stChip');
+  if(chip){ if(fStatus==='ALL'){ chip.style.display='none'; } else { chip.style.display='inline-flex'; chip.textContent='Filter: '+fStatus+' ✕'; } }
+  expandedIdx=null; rTable();
+}
+(function(){ var sel=document.getElementById('sortSel'); if(sel) sel.value=sortMode; })();
 function toggleRow(i){
   expandedIdx=(expandedIdx===i)?null:i;
   rTable();
@@ -2684,7 +2774,9 @@ function renderSCurve(projectName){
   var lastActualT = actualPts[actualPts.length-1].x.getTime();
   var tMax = Math.max(dOpening.getTime(), lastActualT, dSpkEnd.getTime());
 
-  var W=560,H=210,PL=32,PR=12,PT=14,PB=24;
+  var W=560, PR=14, PT=18;   // [v38] ukuran teks dihitung dari lebar tampil supaya tetap terbaca di tablet & HP
+  var _cw=Math.min(box.clientWidth||560, 760), FS=Math.max(7, Math.min(14, 10.5*W/_cw));
+  var PL=Math.round(FS*2.9)+6, PB=Math.round(8+2*(FS+3)), H=PT+158+PB;
   var iw=W-PL-PR, ih=H-PT-PB;
   function xPix(t){ return PL + (t-tMin)/((tMax-tMin)||1)*iw; }
   function yPix(v){ return PT + (1-(v/100))*ih; }
@@ -2736,25 +2828,34 @@ function renderSCurve(projectName){
   var gridLines = [0,25,50,75,100].map(function(v){
     var y=yPix(v).toFixed(1);
     return '<line x1="'+PL+'" y1="'+y+'" x2="'+(W-PR)+'" y2="'+y+'" stroke="var(--border)" stroke-width="1"/>'
-         + '<text x="'+(PL-6)+'" y="'+(+y+3)+'" font-size="8" fill="var(--t3)" text-anchor="end">'+v+'%</text>';
+         + '<text x="'+(PL-6)+'" y="'+(+y+3)+'" font-size="'+FS+'" fill="var(--t3)" text-anchor="end">'+v+'%</text>';
   }).join('');
 
-  var xLabelsSvg =
-      '<text x="'+PL+'" y="'+(H-7)+'" font-size="8" fill="var(--t3)" text-anchor="start">'+(fmtD(spkStart)||'')+'</text>'
-    + '<text x="'+(W-PR)+'" y="'+(H-7)+'" font-size="6.5" fill="var(--t3)" text-anchor="end" opacity=".8">opening</text>';
-
-  var spkEndLine = '';
-  if(dOpening.getTime() > dSpkEnd.getTime()){
-    var sx = xPix(dSpkEnd.getTime()).toFixed(1);
-    spkEndLine = '<line x1="'+sx+'" y1="'+PT+'" x2="'+sx+'" y2="'+(H-PB)+'" stroke="var(--t3)" stroke-width="1" stroke-dasharray="2,3" opacity=".6"/>'
-               + '<text x="'+sx+'" y="'+(H-7)+'" font-size="7.5" fill="var(--t3)" text-anchor="middle">'+(fmtD(spkEndRaw)||'')+'</text>';
-  }
+  // [v38] Label sumbu-X ringkas: "Mulai dd/mm" · "SPK dd/mm" · "Open dd/mm" — otomatis 2 baris bila berdekatan
+  function shortD(x){ var iso=parseDate(x); if(!iso) return ''; var q=iso.split('-'); return q.length===3 ? (parseInt(q[2],10)+'/'+parseInt(q[1],10)) : ''; }
+  var hasGap = dOpening.getTime() > dSpkEnd.getTime() + 86400000;
+  var marks = [{t:tMin, lbl:'Mulai '+shortD(spkStart), col:'var(--t3)', line:false}];
+  marks.push({t:dSpkEnd.getTime(), lbl:(hasGap?'SPK ':'SPK·Open ')+shortD(spkEndRaw), col:'var(--blue)', line:true});
+  if(hasGap) marks.push({t:dOpening.getTime(), lbl:'Open '+shortD(openingRaw), col:'var(--orange)', line:true});
+  var xLabelsSvg='', spkEndLine='', _lastPx=-999, _row=0;
+  marks.forEach(function(m){
+    var px=xPix(m.t);
+    _row = (px-_lastPx < FS*7.4) ? (_row?0:1) : 0;
+    _lastPx = px;
+    var ty = H-PB+FS+3+_row*(FS+2);
+    var anc = px < PL+32 ? 'start' : (px > W-PR-32 ? 'end' : 'middle');
+    var tx = anc==='start' ? PL : (anc==='end' ? W-PR : px);
+    if(m.line){
+      spkEndLine += '<line x1="'+px.toFixed(1)+'" y1="'+PT+'" x2="'+px.toFixed(1)+'" y2="'+(H-PB)+'" stroke="'+m.col+'" stroke-width="1" stroke-dasharray="3,3" opacity=".7"/>';
+    }
+    xLabelsSvg += '<text x="'+tx.toFixed(1)+'" y="'+ty+'" font-size="'+FS+'" font-weight="600" fill="'+m.col+'" text-anchor="'+anc+'">'+m.lbl+'</text>';
+  });
 
   var todayT = Date.now(), todayLine = '';
   if(todayT >= tMin && todayT <= tMax){
     var tx = xPix(todayT).toFixed(1);
     todayLine = '<line x1="'+tx+'" y1="'+PT+'" x2="'+tx+'" y2="'+(H-PB)+'" stroke="var(--orange)" stroke-width="1" stroke-dasharray="3,3"/>'
-              + '<text x="'+tx+'" y="'+(PT-3)+'" font-size="7.5" fill="var(--orange)" text-anchor="middle">Hari ini</text>';
+              + '<text x="'+tx+'" y="'+(PT-3)+'" font-size="'+FS+'" font-weight="600" fill="var(--orange)" text-anchor="middle">Hari ini</text>';
   }
 
   var planPath = pathOf(planPts);
@@ -2779,12 +2880,12 @@ function renderSCurve(projectName){
     + '</svg>';
 
   if(leg) leg.innerHTML =
-      '<span><span style="display:inline-block;width:10px;height:2px;border-top:2px dashed var(--t3);margin-right:4px;vertical-align:middle"></span>Rencana (Kurva S)</span>'
-    + '<span><span style="display:inline-block;width:10px;height:2px;background:var(--green);margin-right:4px;vertical-align:middle"></span>Aktual</span>'
-    + '<span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bg2);border:1.3px solid var(--t3);margin-right:4px;vertical-align:middle"></span>Checkpoint Mingguan</span>';
+      '<span><span style="display:inline-block;width:12px;border-top:2px dashed var(--t3);margin-right:4px;vertical-align:middle"></span>Rencana</span>'
+    + '<span><span style="display:inline-block;width:12px;height:2px;background:var(--green);margin-right:4px;vertical-align:middle"></span>Aktual</span>'
+    + '<span><span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--bg2);border:1.3px solid var(--t3);margin-right:4px;vertical-align:middle"></span>Target mingguan</span>'
+    + '<span style="color:var(--blue)">┆ SPK</span><span style="color:var(--orange)">┆ Opening</span>';
 
-  if(note) note.textContent = (usedFallback ? 'Checkpoint pakai tabel default Gindaco (brand "'+(meta.brand||'—')+'" tidak dikenali). ' : '')
-    + 'Rencana = kurva-S (smoothstep) SPK Mulai→SPK Selesai, lalu flat 100% sampai Target Opening.';
+  if(note) note.textContent = (usedFallback ? 'Checkpoint pakai tabel default (brand tidak dikenali). ' : '') + 'Rencana: kurva-S SPK Mulai → SPK Selesai, lalu 100% hingga Opening.';
 }
 
 /* ─── RIGHT SIDEBAR ─── */
@@ -3016,7 +3117,7 @@ function rSummary(){
 /* ─── HELPERS ─── */
 function g(id){return document.getElementById(id);}
 function fmtT(d){return d.toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'});}
-function pclr(p,t){const d=p-t;return d>=-5?'var(--green)':d>=-10?'var(--yellow)':'var(--red)';}
+function pclr(p,t){const d=p-t;return d>=-5?'var(--green)':d>-25?'var(--yellow)':'var(--red)';}   /* [v38] merah = deviasi ≤ -25% */
 function sbg(s){const m={'Selesai':['s-on','🏁'],'On Track':['s-on','✅'],'Minor Delay':['s-mn','⚠'],'Critical Delay':['s-cr','🔴'],'Early Stage':['s-ea','🔵']};const[c,i]=m[s]||['s-ea','—'];return `<span class="sb ${c}">${i} ${s}</span>`;}
 function hideLoad(){const l=g('loading');l.style.opacity='0';setTimeout(()=>l.style.display='none',400);}
 function showSettings(){g('gurl').value=GAS;g('modal').style.display='flex';}
@@ -3280,6 +3381,7 @@ function renderPrefitout(){
     return da - db;
   });
 
+  var _sbpf=document.getElementById('sbPF'); if(_sbpf) _sbpf.textContent=(pfFiltered.length+unsubmittedPF.length);   // [v38]
   if(lblSubmitted) lblSubmitted.style.display = pfFiltered.length ? 'block' : 'none';
   if(lblFollowup)  lblFollowup.style.display  = unsubmittedPF.length ? 'block' : 'none';
   if(emptyEl){
