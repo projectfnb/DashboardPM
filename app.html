@@ -37,6 +37,14 @@ header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;text-align:left}
 .card small{display:block;color:var(--t2);margin-top:6px}
+.stat strong{display:block;font-size:26px}
+.stat{padding:12px}
+.proj{margin-top:10px;padding:14px}
+.bar{height:8px;background:var(--bd);border-radius:6px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--or)}
+.merah,.card small.merah{color:var(--red)}.kuning,.card small.kuning{color:#fbbf24}.hijau,.card small.hijau{color:var(--ok)}
+.sec{margin:20px 0 10px;font-size:15px}
+#isi select{max-width:320px;margin-bottom:12px}
 @media(max-width:760px){
   #burger{display:block}
   aside{position:fixed;inset:0 auto 0 0;z-index:5;transform:translateX(-100%);transition:transform .2s}
@@ -162,6 +170,61 @@ function tampil(){
   buka('home');
 }
 
+function el(tag, cls, teks){
+  var e = document.createElement(tag); if(cls) e.className = cls;
+  if(teks !== undefined) e.textContent = teks; return e;
+}
+var WARNA = { 'Critical Delay':'merah', 'Minor Delay':'kuning', 'On Track':'hijau', 'Early Stage':'hijau' };
+
+function muatRingkasan(box){
+  box.textContent = 'Memuat ringkasan…';
+  post({action:'me', ringkasan:true, token:sesi.token}).then(function(r){
+    if(!r.ok){ box.textContent = r.message; return; }
+    if(!r.projects){ box.textContent = 'Ringkasan belum aktif di server.'; return; }
+    gambarRingkasan(box, r.projects);
+  }).catch(function(){ box.textContent = 'Gagal memuat ringkasan. Coba buka Beranda lagi.'; });
+}
+
+function gambarRingkasan(box, semua){
+  box.textContent = '';
+  var isiBox = el('div');
+  if(sesi.user.role === 'PM'){
+    var pilih = el('select');
+    pilih.add(new Option('Semua SM', ''));
+    semua.map(function(p){ return p.sm; }).filter(function(v, i, a){ return v && a.indexOf(v) === i; })
+      .sort().forEach(function(s){ pilih.add(new Option(s, s)); });
+    pilih.onchange = function(){ tampilkan(semua.filter(function(p){ return !pilih.value || p.sm === pilih.value; })); };
+    box.appendChild(pilih);
+  }
+  box.appendChild(isiBox);
+
+  function tampilkan(list){
+    isiBox.textContent = '';
+    var hitung = el('div', 'grid');
+    [['Project aktif', list.length, ''],
+     ['Critical Delay', list.filter(function(p){ return p.status === 'Critical Delay'; }).length, 'merah'],
+     ['Minor Delay', list.filter(function(p){ return p.status === 'Minor Delay'; }).length, 'kuning'],
+     ['Belum lapor minggu ini', list.filter(function(p){ return !p.mingguIni; }).length, '']
+    ].forEach(function(s){
+      var c = el('div', 'card stat'); c.appendChild(el('strong', s[2], s[1])); c.appendChild(el('small', '', s[0])); hitung.appendChild(c);
+    });
+    isiBox.appendChild(hitung);
+    if(!list.length) isiBox.appendChild(el('p', 'sec', 'Belum ada project aktif.'));
+    list.slice().sort(function(a, b){ return (a.aktual - a.target) - (b.aktual - b.target); }).forEach(function(p){
+      var c = el('div', 'card proj');
+      c.appendChild(el('strong', '', p.nama + (p.brand ? ' · ' + p.brand : '')));
+      var dev = Math.round((p.aktual - p.target) * 10) / 10;
+      c.appendChild(el('small', WARNA[p.status] || '', p.status + ' · deviasi ' + (dev > 0 ? '+' : '') + dev + '%'));
+      var bar = el('div', 'bar'), isiBar = el('i');
+      isiBar.style.width = Math.max(0, Math.min(100, p.aktual)) + '%'; bar.appendChild(isiBar); c.appendChild(bar);
+      c.appendChild(el('small', '', 'Aktual ' + p.aktual + '% · target ' + p.target + '% · minggu ke-' + p.minggu));
+      c.appendChild(el('small', '', 'SM: ' + p.sm + (p.opening ? ' · target opening ' + p.opening : '') + (p.mingguIni ? '' : ' · belum lapor minggu ini')));
+      isiBox.appendChild(c);
+    });
+  }
+  tampilkan(semua);
+}
+
 function buka(id){
   var m = MENU.filter(function(x){ return x.id === id; })[0], isi = $('isi');
   $('judul').textContent = id === 'home' ? 'Halo, ' + sesi.user.nama : m.nama;
@@ -177,6 +240,8 @@ function buka(id){
       g.appendChild(c);
     });
     isi.appendChild(g);
+    isi.appendChild(el('h3', 'sec', 'Ringkasan progres'));
+    var box = el('div'); isi.appendChild(box); muatRingkasan(box);
   } else if(id === 'pin'){
     isi.innerHTML = '<form class="card" style="max-width:360px"><label>PIN lama</label><input type="password" inputmode="numeric" maxlength="6" required>'
       + '<label>PIN baru (6 angka)</label><input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>'
