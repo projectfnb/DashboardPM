@@ -225,19 +225,16 @@ function gambarRingkasan(box, semua){
   tampilkan(semua);
 }
 
-function muatPost(box, lengkap){
-  box.textContent = 'Memuat Post Opening…';
-  post({action:'me', postOpening:true, token:sesi.token}).then(function(r){
-    if(!r.ok){ box.textContent = r.message; return; }
-    if(!r.items){ box.textContent = 'Post Opening belum aktif di server.'; return; }
-    var list = r.items; box.textContent = '';
+function gambarPost(box, list, lengkap, judulPm){
+    if(judulPm) box.appendChild(el('h3', 'sec', 'PM: ' + judulPm));
     var mepet = function(p){ return p.sisa !== null && p.sisa >= 0 && p.sisa <= 14; };
     var lewat = function(p){ return p.sisa !== null && p.sisa < 0; };
     var hitung = el('div', 'grid');
-    [['Defect belum selesai', list.filter(function(p){ return p.defect; }).length, ''],
-     ['Defect lewat H+14', list.filter(function(p){ return p.telat > 0; }).length, 'merah'],
-     ['Retensi habis ≤ 14 hari', list.filter(mepet).length, 'kuning'],
-     ['Retensi lewat, belum ditutup', list.filter(lewat).length, 'merah']
+    [['Project sudah opening', list.length, ''],
+     ['Project defect belum selesai', list.filter(function(p){ return p.defect; }).length, ''],
+     ['Project defect lewat H+14', list.filter(function(p){ return p.telat > 0; }).length, 'merah'],
+     ['Project retensi habis ≤ 14 hari', list.filter(mepet).length, 'kuning'],
+     ['Project retensi lewat, belum ditutup', list.filter(lewat).length, 'merah']
     ].forEach(function(s){
       var c = el('div', 'card stat'); c.appendChild(el('strong', s[2], s[1])); c.appendChild(el('small', '', s[0])); hitung.appendChild(c);
     });
@@ -250,10 +247,27 @@ function muatPost(box, lengkap){
       c.appendChild(el('strong', '', p.toko));
       if(p.sisa !== null) c.appendChild(el('small', p.sisa < 0 ? 'merah' : p.sisa <= 14 ? 'kuning' : '',
         p.sisa < 0 ? 'Retensi lewat ' + (-p.sisa) + ' hari' : 'Sisa retensi ' + p.sisa + ' hari'));
+      if(p.tutup) c.appendChild(el('small', 'hijau', 'Retensi selesai'));
+      if(p.defect === null) c.appendChild(el('small', '', 'Status defect belum dicatat'));
+      else if(!p.defect) c.appendChild(el('small', 'hijau', 'Defect selesai'));
       if(p.defect) c.appendChild(el('small', p.telat > 0 ? 'merah' : '', p.telat > 0 ? 'Defect telat ' + p.telat + ' hari' : 'Defect belum selesai'));
       c.appendChild(el('small', '', 'SM: ' + p.sm));
       box.appendChild(c);
     });
+}
+
+function muatPost(box, lengkap){
+  box.textContent = 'Memuat Post Opening…';
+  post({action:'me', postOpening:true, token:sesi.token}).then(function(r){
+    if(!r.ok){ box.textContent = r.message; return; }
+    if(!r.items){ box.textContent = 'Post Opening belum aktif di server.'; return; }
+    box.textContent = '';
+    var pms = r.items.map(function(p){ return p.pm || ''; }).filter(function(v, i, a){ return a.indexOf(v) === i; }).sort();
+    pms.forEach(function(namaPm){
+      var bagian = el('div'); box.appendChild(bagian);
+      gambarPost(bagian, r.items.filter(function(p){ return (p.pm || '') === namaPm; }), lengkap, pms.length > 1 ? namaPm : '');
+    });
+    if(!pms.length) box.textContent = 'Belum ada project yang sudah opening.';
   }).catch(function(){ box.textContent = 'Gagal memuat Post Opening.'; });
 }
 
