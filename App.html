@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Hub FnB</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c1623;--bg2:#111f32;--card:#17253b;--or:#f57c28;--t1:#e8f0fe;--t2:#8ea3c0;--bd:rgba(255,255,255,.09);--red:#f87171;--ok:#4ade80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--t1);min-height:100vh}
+[hidden]{display:none!important}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px}
+.box{width:100%;max-width:380px;background:var(--card);border:1px solid var(--bd);border-radius:20px;padding:24px}
+h1{font-size:22px;font-weight:800;text-align:center}
+h1 span{color:var(--or)}
+.sub{color:var(--t2);font-size:13px;text-align:center;margin:6px 0 18px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--bg2);padding:5px;border-radius:12px}
+.tabs button{padding:10px;border-radius:9px;color:var(--t2);font-weight:600}
+.tabs button.on{background:var(--card);color:var(--t1)}
+label{display:block;font-size:12px;color:var(--t2);margin:14px 0 6px}
+input,select{width:100%;background:var(--bg2);border:1px solid var(--bd);border-radius:10px;padding:12px}
+.btn{display:inline-block;background:var(--or);color:#fff;font-weight:800;border-radius:10px;padding:12px 18px;text-decoration:none;margin-top:16px}
+.wide{width:100%}
+.msg{font-size:13px;margin-top:12px;text-align:center;color:var(--red);min-height:18px}
+#app{display:flex;min-height:100vh}
+aside{width:230px;background:var(--bg2);border-right:1px solid var(--bd);padding:16px;display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+aside b{font-size:16px;margin:0 8px 12px}
+aside button{text-align:left;padding:11px 12px;border-radius:10px;color:var(--t2);font-weight:600}
+aside button.on{background:var(--or);color:#fff}
+.who{margin-top:auto;font-size:12px;color:var(--t2);padding:8px}
+main{flex:1;padding:20px;min-width:0}
+header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+#burger{display:none;font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:18px;text-align:left}
+.card small{display:block;color:var(--t2);margin-top:6px}
+@media(max-width:760px){
+  #burger{display:block}
+  aside{position:fixed;inset:0 auto 0 0;z-index:5;transform:translateX(-100%);transition:transform .2s}
+  aside.open{transform:none}
+  main{padding:14px}
+}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <form class="box" id="form">
+    <h1>Project Hub <span>FnB</span></h1>
+    <p class="sub">Masuk untuk melihat laporan project</p>
+    <div class="tabs">
+      <button type="button" data-role="SM" class="on">Site Manager</button>
+      <button type="button" data-role="PM">Project Manager</button>
+    </div>
+    <label for="nama">Nama</label>
+    <select id="nama" required></select>
+    <label for="pin">PIN (6 angka)</label>
+    <input id="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="current-password">
+    <button class="btn wide" id="masuk" disabled>Masuk</button>
+    <p class="msg" id="msg">Menyambungkan…</p>
+  </form>
+</div>
+
+<div id="app" hidden>
+  <aside id="side"></aside>
+  <main>
+    <header><button id="burger" aria-label="Menu">☰</button><h2 id="judul"></h2></header>
+    <div id="isi"></div>
+  </main>
+</div>
+
+<script>
+var API = 'https://script.google.com/macros/s/AKfycbzP0ejKcJOBhVcXwLKRe2HnMWSf78i9iHt1CePYGzf-2p1UohF8iaKxPsYNNs3JNHZhRg/exec';
+
+// Isi URL tiap aplikasi di sini. Kosong = tombol belum aktif.
+var LINKS = {
+  weekly : '',   // URL form Weekly Report SM
+  siteho : '',   // URL aplikasi Site HO
+  defect : '',   // URL /exec Defect List (baru)
+  post   : 'https://docs.google.com/spreadsheets/d/1brSoLI9sJ7V5AO0lA6YRVjwy0nwpg5iBBaUMV9xqtok/edit',
+  dashpm : 'index.html'
+};
+
+var MENU = [
+  { id:'home',   nama:'Beranda' },
+  { id:'weekly', nama:'Weekly Report', ket:'Isi dan lihat laporan mingguan' },
+  { id:'siteho', nama:'Site HO',       ket:'Laporan serah terima lokasi' },
+  { id:'defect', nama:'Defect List',   ket:'Temuan dan perbaikan' },
+  { id:'post',   nama:'Post Opening',  ket:'Pantauan setelah opening' },
+  { id:'dashpm', nama:'Dashboard PM',  ket:'Progress semua project', pm:true },
+  { id:'pin',    nama:'Ganti PIN' }
+];
+
+var role = 'SM', team = null, sesi = null;
+function $(id){ return document.getElementById(id); }
+function simpan(v){ try{ v ? sessionStorage.setItem('hub', JSON.stringify(v)) : sessionStorage.removeItem('hub'); }catch(e){} }
+function baca(){ try{ return JSON.parse(sessionStorage.getItem('hub')); }catch(e){ return null; } }
+function get(a){ return fetch(API + '?action=' + a).then(function(r){ return r.json(); }); }
+function post(body){
+  return fetch(API, { method:'POST', headers:{'Content-Type':'text/plain'}, body:JSON.stringify(body) })
+    .then(function(r){ return r.json(); });
+}
+
+function isiNama(){
+  var s = $('nama'); s.innerHTML = '';
+  if(!team) return;
+  (role === 'PM' ? team.pms : team.sms).forEach(function(x){ s.add(new Option(x.nama, x.nama)); });
+}
+
+function mulai(){
+  // Cek dulu Auth sudah ter-deploy, supaya server lama tidak menerima POST login.
+  get('authPing').then(function(p){
+    if(!p.auth) throw new Error('Login belum aktif di server (Auth belum di-deploy).');
+    return get('getTeam');
+  }).then(function(t){
+    team = t; isiNama(); $('masuk').disabled = false; $('msg').textContent = '';
+    var s = baca();
+    if(s) post({action:'me', token:s.token}).then(function(r){
+      if(r.ok){ sesi = {token:s.token, user:r.user}; tampil(); } else simpan(null);
+    });
+  }).catch(function(e){ $('msg').textContent = e.message || 'Tidak bisa tersambung.'; });
+}
+
+document.querySelectorAll('.tabs button').forEach(function(b){
+  b.onclick = function(){
+    role = b.dataset.role;
+    document.querySelectorAll('.tabs button').forEach(function(x){ x.classList.toggle('on', x === b); });
+    isiNama();
+  };
+});
+
+$('form').onsubmit = function(e){
+  e.preventDefault();
+  $('masuk').disabled = true; $('msg').textContent = 'Memeriksa…';
+  post({action:'login', role:role, nama:$('nama').value, pin:$('pin').value}).then(function(r){
+    $('masuk').disabled = false;
+    if(!r.ok){ $('msg').textContent = r.message; return; }
+    sesi = {token:r.token, user:r.user}; simpan(sesi); $('pin').value = ''; $('msg').textContent = ''; tampil();
+  }).catch(function(){ $('masuk').disabled = false; $('msg').textContent = 'Koneksi gagal, coba lagi.'; });
+};
+
+function menuku(){ return MENU.filter(function(m){ return !m.pm || sesi.user.role === 'PM'; }); }
+
+function tampil(){
+  $('login').hidden = true; $('app').hidden = false;
+  var side = $('side'); side.innerHTML = '<b>Project Hub FnB</b>';
+  menuku().forEach(function(m){
+    var b = document.createElement('button');
+    b.textContent = m.nama; b.dataset.id = m.id;
+    b.onclick = function(){ buka(m.id); };
+    side.appendChild(b);
+  });
+  var who = document.createElement('div'); who.className = 'who';
+  who.textContent = sesi.user.nama + ' · ' + sesi.user.role;
+  side.appendChild(who);
+  var out = document.createElement('button'); out.textContent = 'Keluar';
+  out.onclick = function(){ post({action:'logout', token:sesi.token}); simpan(null); location.reload(); };
+  side.appendChild(out);
+  buka('home');
+}
+
+function buka(id){
+  var m = MENU.filter(function(x){ return x.id === id; })[0], isi = $('isi');
+  $('judul').textContent = id === 'home' ? 'Halo, ' + sesi.user.nama : m.nama;
+  $('side').classList.remove('open');
+  document.querySelectorAll('aside button[data-id]').forEach(function(b){ b.classList.toggle('on', b.dataset.id === id); });
+  isi.innerHTML = '';
+  if(id === 'home'){
+    var g = document.createElement('div'); g.className = 'grid';
+    menuku().filter(function(x){ return x.ket; }).forEach(function(x){
+      var c = document.createElement('button'); c.className = 'card';
+      c.innerHTML = '<strong>' + x.nama + '</strong><small>' + x.ket + '</small>';
+      c.onclick = function(){ buka(x.id); };
+      g.appendChild(c);
+    });
+    isi.appendChild(g);
+  } else if(id === 'pin'){
+    isi.innerHTML = '<form class="card" style="max-width:360px"><label>PIN lama</label><input type="password" inputmode="numeric" maxlength="6" required>'
+      + '<label>PIN baru (6 angka)</label><input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>'
+      + '<button class="btn wide">Simpan</button><p class="msg"></p></form>';
+    var f = isi.firstChild;
+    f.onsubmit = function(e){
+      e.preventDefault();
+      var v = f.querySelectorAll('input'), p = f.querySelector('.msg');
+      post({action:'gantiPin', token:sesi.token, pinLama:v[0].value, pinBaru:v[1].value}).then(function(r){
+        p.textContent = r.message; p.style.color = r.ok ? 'var(--ok)' : 'var(--red)';
+        if(r.ok) f.reset();
+      }).catch(function(){ p.textContent = 'Koneksi gagal.'; });
+    };
+  } else {
+    var d = document.createElement('div'); d.className = 'card';
+    d.innerHTML = '<strong>' + m.nama + '</strong><small>' + m.ket + '</small>';
+    if(LINKS[id]){
+      var a = document.createElement('a'); a.className = 'btn'; a.textContent = 'Buka';
+      a.href = LINKS[id]; a.target = '_blank'; a.rel = 'noopener';
+      d.appendChild(a);
+    } else d.innerHTML += '<small>Link belum diisi.</small>';
+    isi.appendChild(d);
+  }
+}
+$('burger').onclick = function(){ $('side').classList.toggle('open'); };
+mulai();
+</script>
+</body>
+</html>
