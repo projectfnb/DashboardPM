@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Site HO Report — PT. Foods Beverages Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:#0a1628;color:white;min-height:100vh}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:#0a1628}
+::-webkit-scrollbar-thumb{background:#2e4460;border-radius:2px}
+.header{background:linear-gradient(135deg,#0f2340,#1a3557);border-bottom:2px solid #d4a017;padding:14px 16px}
+.header-inner{max-width:700px;margin:0 auto}
+.logo-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.logo-icon{background:#d4a017;border-radius:8px;padding:8px 11px;font-size:20px}
+.logo-title{font-weight:800;font-size:15px;color:white}
+.logo-sub{font-size:11px;color:#7bafd4;margin-top:2px}
+.steps{display:flex;gap:3px;overflow-x:auto;padding-bottom:2px}
+.step-btn{flex:1;min-width:72px;padding:7px 3px;border-radius:7px;font-size:9px;font-weight:700;border:none;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;white-space:nowrap;transition:all .2s}
+.step-btn.active{background:#d4a017;color:#0a1628}
+.step-btn.inactive{background:#1e2a3a;color:#4a6080}
+.step-btn.done{background:#1a3a2a;color:#16a34a;border:1px solid #2d5a2d}
+.content{max-width:700px;margin:0 auto;padding:18px 16px 50px}
+.sec-title{font-size:13px;font-weight:800;color:#d4a017;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.sec-title::after{content:'';flex:1;height:1px;background:linear-gradient(to right,#d4a01755,transparent)}
+.subsec{background:#0f1e30;border:1px solid #1e3450;border-radius:10px;padding:14px;margin-bottom:12px}
+.subsec-title{font-size:10px;font-weight:700;color:#7bafd4;text-transform:uppercase;letter-spacing:.08em;margin-bottom:11px}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.ff{grid-column:1/-1}
+.fl{font-size:10px;font-weight:700;color:#7bafd4;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+input[type=text],input[type=date],textarea,select{width:100%;background:#1a2a3a;border:1px solid #2e4460;border-radius:7px;padding:8px 10px;font-size:12px;color:white;font-family:'IBM Plex Mono',monospace;outline:none;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{border-color:#d4a017}
+input::placeholder,textarea::placeholder{color:#3a5070}
+textarea{resize:vertical;line-height:1.6}
+.toggle-row{display:flex;gap:6px;margin-top:4px}
+.toggle-btn{flex:1;padding:8px 4px;border-radius:6px;font-size:11px;font-weight:700;border:1px solid #2e4460;background:#1a2a3a;color:#4a6080;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;transition:all .2s;text-align:center}
+.toggle-btn.sel-yes{background:#1a3a2a;border-color:#16a34a;color:#16a34a}
+.toggle-btn.sel-no{background:#3a1a1a;border-color:#dc2626;color:#dc2626}
+.toggle-btn.sel-alt{background:#1e2a3a;border-color:#7bafd4;color:#7bafd4}
+.dyn-row{display:flex;gap:7px;margin-bottom:7px;align-items:flex-start}
+.dyn-num{font-size:11px;color:#4a6080;min-width:16px;padding-top:9px}
+.add-btn{width:100%;padding:8px;background:none;border:1px dashed #2e4460;border-radius:7px;color:#4a6080;font-size:11px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif;margin-top:4px}
+.add-btn:hover{border-color:#7bafd4;color:#7bafd4}
+.btn-nav{width:100%;padding:12px;border-radius:9px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-top:14px;border:none;display:block}
+.btn-next{background:#1a3557;border:1px solid #d4a017 !important;color:#d4a017}
+.btn-gold{background:#d4a017;color:#0a1628}
+.btn-ghost{background:none;border:1px solid #2e4460 !important;color:#7bafd4;font-size:12px;margin-top:7px}
+.btn-wa{background:#25D366;color:white;display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px}
+.btn-wa.copied{background:#16a34a}
+.wa-wrap{background:#0d1b2a;border:1px solid #2e4460;border-radius:12px;padding:14px;margin-bottom:14px}
+.wa-bubble{background:#1e3d2a;border-radius:12px 12px 12px 2px;padding:16px 18px;max-width:100%;margin-left:auto;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.wa-text{font-family:'Plus Jakarta Sans',sans-serif;font-size:12.5px;color:#e8f5e8;white-space:pre-wrap;word-break:break-word;line-height:1.9}
+.wa-meta{text-align:right;font-size:10px;color:#4a6080;margin-top:5px}
+.photo-box{background:#1a2a1a;border:1px solid #2d4a2d;border-radius:9px;padding:13px;margin-top:14px}
+.photo-title{font-size:12px;color:#86c986;font-weight:700;margin-bottom:7px}
+.photo-list{font-size:11px;color:#6aaa6a;line-height:2}
+.mb8{margin-bottom:8px}
+.mb14{margin-bottom:14px}
+
+/* ===== PHOTO SLOTS ===== */
+.photo-upload-section{background:#0f1e30;border:1px solid #1e3450;border-radius:10px;padding:14px;margin-bottom:12px}
+.photo-upload-title{font-size:10px;font-weight:700;color:#7bafd4;text-transform:uppercase;letter-spacing:.08em;margin-bottom:11px}
+.photo-slots-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.photo-slot{position:relative;background:#1a2a3a;border:1.5px dashed #2e4460;border-radius:8px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;transition:border-color .2s}
+.photo-slot:hover{border-color:#7bafd4}
+.photo-slot.has-photo{border-style:solid;border-color:#d4a017}
+.photo-slot img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;border-radius:7px}
+.photo-slot-label{font-size:9px;font-weight:700;color:#4a6080;text-align:center;padding:4px 6px;z-index:1;text-transform:uppercase;letter-spacing:.05em}
+.photo-slot-icon{font-size:22px;margin-bottom:4px;z-index:1}
+.photo-slot-overlay{position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;gap:8px;opacity:0;transition:opacity .2s;border-radius:7px;z-index:2}
+.photo-slot.has-photo:hover .photo-slot-overlay{opacity:1}
+.photo-slot-overlay button{background:#d4a017;border:none;color:#0a1628;font-size:10px;font-weight:700;padding:5px 10px;border-radius:5px;cursor:pointer;font-family:'Plus Jakarta Sans',sans-serif}
+.photo-slot-overlay .del-btn{background:#dc2626;color:white}
+.photo-slot input[type=file]{display:none}
+.photo-actions{display:flex;gap:5px;margin-top:5px}.photo-actions button{flex:1;background:#d4a017;border:none;color:#0a1628;font-size:10px;font-weight:700;padding:7px 4px;border-radius:5px;cursor:pointer;font-family:inherit}.photo-actions .del-btn{background:#dc2626;color:#fff}
+
+.photo-slot-caption{font-size:9px;color:#7bafd4;text-align:center;margin-top:5px;padding:0 2px;line-height:1.3}
+.photo-count-badge{font-size:10px;color:#d4a017;font-weight:700;margin-bottom:8px}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo-row">
+      <div class="logo-icon">&#127959;</div>
+      <div>
+        <div class="logo-title">Site HO Report Generator</div>
+        <div class="logo-sub">PT. Foods Beverages Indonesia</div>
+      </div>
+    </div>
+    <div class="steps">
+      <button class="step-btn active" id="tab0" onclick="goStep(0)">1. Info</button>
+      <button class="step-btn inactive" id="tab1" onclick="goStep(1)">2. Fasilitas</button>
+      <button class="step-btn inactive" id="tab2" onclick="goStep(2)">3. Administrasi</button>
+      <button class="step-btn inactive" id="tab3" onclick="goStep(3)">4. Teknis</button>
+      <button class="step-btn inactive" id="tab4" onclick="goStep(4)">5. Tes Mal</button>
+      <button class="step-btn inactive" id="tab5" onclick="goStep(5)">6. Temuan</button>
+      <button class="step-btn inactive" id="tab6" onclick="goStep(6)">7. Preview WA</button>
+      <button class="step-btn inactive" id="tab7" onclick="goStep(7)" style="background:#1a3a2a;color:#16a34a">&#128194; Histori</button>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- STEP 0: INFO -->
+<div id="step0">
+  <div class="sec-title">&#128203; Informasi Proyek</div>
+  <div class="subsec">
+    <div class="subsec-title">&#127978; Identitas Proyek</div>
+    <div class="fg">
+      <div class="ff"><div class="fl">Nama Proyek</div><input type="text" id="namaProyek" placeholder="Chatime Paris Van Java Bandung"/></div>
+      <div><div class="fl">Brand</div><input type="text" id="brand" placeholder="Chatime"/></div>
+      <div><div class="fl">Kontraktor</div><input type="text" id="kontraktor" placeholder="PT. HYK"/></div>
+      <div class="ff"><div class="fl">Lokasi / Mall</div><input type="text" id="lokasi" placeholder="Paris Van Java, Bandung"/></div>
+      <div><div class="fl">No. Unit / Lot</div><input type="text" id="nomorUnit" placeholder="CL-A-05B"/></div>
+      <div><div class="fl">Luas Store (m2)</div><input type="text" id="luasStore" placeholder="48.47"/></div>
+      <div><div class="fl">Luas Alfresco (m2)</div><input type="text" id="luasAlfresco" placeholder="kosongkan jika tidak ada"/></div>
+      <div><div class="fl">Total Luas (m2)</div><input type="text" id="luasTotal" placeholder="67.73"/></div>
+    </div>
+  </div>
+  <div class="subsec">
+    <div class="subsec-title">&#128197; Jadwal</div>
+    <div class="fg">
+      <div><div class="fl">Tanggal Site HO</div><input type="date" id="tglHO"/></div>
+      <div><div class="fl">SPK Mulai</div><input type="date" id="tglSPKMulai"/></div>
+      <div><div class="fl">SPK Selesai</div><input type="date" id="tglSPKSelesai"/></div>
+      <div><div class="fl">Target Opening</div><input type="date" id="tglOpening"/></div>
+    </div>
+  </div>
+  <div class="subsec">
+    <div class="subsec-title">&#128100; PIC</div>
+    <div class="fg">
+      <div><div class="fl">PIC Pihak Mal</div><input type="text" id="picMal" placeholder="Nama PIC Mal"/></div>
+      <div><div class="fl">PIC PT. FBI (Site Manager)</div>
+        <select id="picFBI">
+          <option value="">— Pilih Site Manager —</option>
+          <optgroup label="Tim PM Maulidin">
+            <option>Arie Setiawan</option>
+            <option>Deni Setiawan</option>
+            <option>Edi Setiawan</option>
+            <option>Setiahandy Bastian</option>
+            <option>Dhani</option>
+          </optgroup>
+          <optgroup label="Tim PM Dede">
+            <option>Agus Darmawan</option>
+            <option>Satrijo Jatmiko</option>
+            <option>Indratama</option>
+            <option>Zulfikar Purbaya</option>
+            <option>Dhani</option>
+          </optgroup>
+          <optgroup label="Project Manager">
+            <option>Maulidin</option>
+            <option>Dede Sulaiman</option>
+          </optgroup>
+        </select>
+      </div>
+    </div>
+  </div>
+  <button class="btn-nav btn-next" onclick="goStep(1)">Lanjut ke Fasilitas &#8594;</button>
+</div>
+
+<!-- STEP 1: FASILITAS -->
+<div id="step1" style="display:none">
+  <div class="sec-title">&#9889; Fasilitas dari Mal</div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#9889; Listrik</div>
+    <div class="fg">
+      <div><div class="fl">Kebutuhan Daya</div><input type="text" id="lisDaya" placeholder="40A 3P"/></div>
+      <div>
+        <div class="fl">Biaya Tambah Daya</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_lisTambah_ya" onclick="tog('lisTambah','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_lisTambah_no" onclick="tog('lisTambah','no','Tidak','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Keterangan (tufur, grounding, dll)</div><textarea id="lisKet" rows="2" placeholder="Tarikan tufur grounding by kontraktor"></textarea></div>
+      <div class="ff"><div class="fl">Listrik Kerja (MCB, kabel, stop kontak)</div><textarea id="lisKerja" rows="2" placeholder="MCB 20A 1P, Kabel NYM/NYA 3x2.5mm, Stop kontak SNI"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#128167; Air Bersih</div>
+    <div class="fg">
+      <div><div class="fl">Spesifikasi Pipa</div><input type="text" id="airBersihPipa" placeholder="PPR 3/4 inch"/></div>
+      <div>
+        <div class="fl">Posisi Sesuai Gambar</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_airBersihPos_ya" onclick="tog('airBersihPos','ya','Sesuai','sel-yes')">&#9989; Sesuai</div>
+          <div class="toggle-btn" id="t_airBersihPos_no" onclick="tog('airBersihPos','no','Perlu Reposisi','sel-no')">&#10060; Reposisi</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Keterangan Air Bersih</div><textarea id="airBersihKet" rows="2" placeholder="Reposisi by kontraktor, meteran by kontraktor sudah tera BMKG"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#128167; Air Kotor</div>
+    <div class="fg">
+      <div><div class="fl">Spesifikasi Pipa</div><input type="text" id="airKotorPipa" placeholder="PVC 3 inch"/></div>
+      <div>
+        <div class="fl">Posisi Sesuai Gambar</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_airKotorPos_ya" onclick="tog('airKotorPos','ya','Sesuai','sel-yes')">&#9989; Sesuai</div>
+          <div class="toggle-btn" id="t_airKotorPos_no" onclick="tog('airKotorPos','no','Tidak Sesuai','sel-no')">&#10060; Tidak Sesuai</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Keterangan Air Kotor</div><textarea id="airKotorKet" rows="2" placeholder="Bobok dari samping, posisi bak kontrol dipindah agar elevasi didapat"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#128293; MEP — Fire Protection</div>
+
+    <!-- Sprinkler -->
+    <div style="border-bottom:1px solid #1e3450;padding-bottom:12px;margin-bottom:12px">
+      <div style="font-size:10px;font-weight:700;color:#d4a017;margin-bottom:8px">&#128167; Sprinkler</div>
+      <div class="fg">
+        <div>
+          <div class="fl">Status</div>
+          <div class="toggle-row">
+            <div class="toggle-btn" id="t_sprinklerAda_ya" onclick="tog('sprinklerAda','ya','Ada','sel-yes');showHide('sprinkler-detail',true)">&#9989; Ada</div>
+            <div class="toggle-btn" id="t_sprinklerAda_no" onclick="tog('sprinklerAda','no','Tidak Ada','sel-no');showHide('sprinkler-detail',false)">&#10060; Tidak Ada</div>
+          </div>
+        </div>
+        <div id="sprinkler-detail" style="display:none;grid-column:1/-1">
+          <div class="fg">
+            <div><div class="fl">Jumlah Titik</div><input type="text" id="sprinklerTitik" placeholder="cth: 4 titik"/></div>
+            <div class="ff"><div class="fl">Catatan</div><textarea id="sprinklerCatatan" rows="2" placeholder="cth: reposisi 2 titik by kontraktor, tambah titik sesuai gambar tenant"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Smoke Detector -->
+    <div style="border-bottom:1px solid #1e3450;padding-bottom:12px;margin-bottom:12px">
+      <div style="font-size:10px;font-weight:700;color:#d4a017;margin-bottom:8px">&#128065; Smoke Detector</div>
+      <div class="fg">
+        <div>
+          <div class="fl">Status</div>
+          <div class="toggle-row">
+            <div class="toggle-btn" id="t_smokeAda_ya" onclick="tog('smokeAda','ya','Ada','sel-yes');showHide('smoke-detail',true)">&#9989; Ada</div>
+            <div class="toggle-btn" id="t_smokeAda_no" onclick="tog('smokeAda','no','Tidak Ada','sel-no');showHide('smoke-detail',false)">&#10060; Tidak Ada</div>
+          </div>
+        </div>
+        <div id="smoke-detail" style="display:none;grid-column:1/-1">
+          <div class="fg">
+            <div><div class="fl">Jumlah Titik</div><input type="text" id="smokeTitik" placeholder="cth: 2 titik"/></div>
+            <div class="ff"><div class="fl">Catatan</div><textarea id="smokeCatatan" rows="2" placeholder="cth: reposisi 1 titik by kontraktor, tambah titik area dapur"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Heat Detector -->
+    <div>
+      <div style="font-size:10px;font-weight:700;color:#d4a017;margin-bottom:8px">&#127777; Heat Detector</div>
+      <div class="fg">
+        <div>
+          <div class="fl">Status</div>
+          <div class="toggle-row">
+            <div class="toggle-btn" id="t_heatAda_ya" onclick="tog('heatAda','ya','Ada','sel-yes');showHide('heat-detail',true)">&#9989; Ada</div>
+            <div class="toggle-btn" id="t_heatAda_no" onclick="tog('heatAda','no','Tidak Ada','sel-no');showHide('heat-detail',false)">&#10060; Tidak Ada</div>
+          </div>
+        </div>
+        <div id="heat-detail" style="display:none;grid-column:1/-1">
+          <div class="fg">
+            <div><div class="fl">Jumlah Titik</div><input type="text" id="heatTitik" placeholder="cth: 2 titik"/></div>
+            <div class="ff"><div class="fl">Catatan</div><textarea id="heatCatatan" rows="2" placeholder="cth: reposisi titik ke area kitchen, tambah titik sesuai ketentuan mal"></textarea></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#127959; Kondisi Fisik Unit</div>
+    <div class="fg">
+      <div><div class="fl">Kondisi Lantai</div><input type="text" id="kondisiLantai" placeholder="Bare condition -5cm"/></div>
+      <div><div class="fl">Kondisi Dinding</div><input type="text" id="kondisiDinding" placeholder="Tembok hebel bare"/></div>
+      <div><div class="fl">Kondisi Ceiling</div><input type="text" id="kondisiCeiling" placeholder="No ceiling, bare, ducting & tray, dak beton"/></div>
+      <div>
+        <div class="fl">Hoarding Mal</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_hoarding_ya" onclick="tog('hoarding','ya','Terpasang','sel-yes')">&#9989; Terpasang</div>
+          <div class="toggle-btn" id="t_hoarding_no" onclick="tog('hoarding','no','Belum','sel-no')">&#10060; Belum</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Keterangan Hoarding</div><input type="text" id="hoardingKet" placeholder="Bayar by kontraktor + pasang fleksi by kontraktor"/></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#128336; Jam Kerja &amp; Loading</div>
+    <div class="fg">
+      <div class="ff"><div class="fl">Jam Loading Material</div><textarea id="jamLoading" rows="3" placeholder="Senin-Kamis & Minggu: 22.00-09.00 | Jumat: 22.00-06.00 | Sabtu: tidak ada loading"></textarea></div>
+      <div class="ff"><div class="fl">Jam Kerja Kontraktor</div><input type="text" id="jamKerja" placeholder="24 jam (berisik, berbau, berdebu, bergetar diluar jam ops mal)"/></div>
+      <div class="ff"><div class="fl">Ketentuan SIK &amp; Surat Loading</div><textarea id="ketSIK" rows="2" placeholder="SIK pengajuan online per 1 bulan, Surat Loading per kegiatan Senin-Jumat 08.00-15.30"></textarea></div>
+    </div>
+  </div>
+
+  <button class="btn-nav btn-next" onclick="goStep(2)">Lanjut ke Administrasi &#8594;</button>
+</div>
+
+<!-- STEP 2: ADMINISTRASI -->
+<div id="step2" style="display:none">
+  <div class="sec-title">&#128193; Administrasi</div>
+  <div class="subsec">
+    <div class="subsec-title">&#128176; Deposit &amp; Dokumen</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Deposit Fitout</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_deposit_ya" onclick="tog('deposit','ya','Sudah Dibayar','sel-yes')">&#9989; Sudah</div>
+          <div class="toggle-btn" id="t_deposit_no" onclick="tog('deposit','no','Belum Dibayar','sel-no')">&#10060; Belum</div>
+        </div>
+      </div>
+      <div><div class="fl">Syarat Pengembalian</div><input type="text" id="depositSyarat" placeholder="Surat kuasa dr tenant + no defect"/></div>
+      <div>
+        <div class="fl">Time Schedule</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_timesched_ya" onclick="tog('timesched','ya','Sudah Dikirim','sel-yes')">&#9989; Sudah</div>
+          <div class="toggle-btn" id="t_timesched_no" onclick="tog('timesched','no','Belum Dikirim','sel-no')">&#10060; Belum</div>
+        </div>
+      </div>
+      <div>
+        <div class="fl">Sample Material Board</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_matboard_ya" onclick="tog('matboard','ya','Sudah Dikirim','sel-yes')">&#9989; Sudah</div>
+          <div class="toggle-btn" id="t_matboard_no" onclick="tog('matboard','no','Belum Dikirim','sel-no')">&#10060; Belum</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Catatan Administrasi</div><textarea id="catatanAdmin" rows="2" placeholder="Catatan tambahan administrasi"></textarea></div>
+    </div>
+  </div>
+  <button class="btn-nav btn-next" onclick="goStep(3)">Lanjut ke Teknis &#8594;</button>
+</div>
+
+<!-- STEP 3: TEKNIS -->
+<div id="step3" style="display:none">
+  <div class="sec-title">&#128295; Teknis</div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#129521; I. Lantai</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Ukuran vs Gambar</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_lantaiUkur_ya" onclick="tog('lantaiUkur','ya','Sesuai','sel-yes')">&#9989; Sesuai</div>
+          <div class="toggle-btn" id="t_lantaiUkur_no" onclick="tog('lantaiUkur','no','Tidak Sesuai','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div><div class="fl">Status Marking</div><input type="text" id="lantaiMarking" placeholder="Sudah dimarking sesuai gambar kerja"/></div>
+      <div><div class="fl">Metode Waterproofing</div><input type="text" id="lantaiWP" placeholder="Membran bakar 2 layer"/></div>
+      <div><div class="fl">Peninggian Lantai</div><input type="text" id="lantaiTinggi" placeholder="15 cm"/></div>
+      <div><div class="fl">Overlap Membran - Area Umum</div><input type="text" id="lantaiOvUmum" placeholder="30 cm dari peninggian lantai"/></div>
+      <div><div class="fl">Overlap Membran - Zink &amp; Janitor</div><input type="text" id="lantaiOvBasah" placeholder="150 cm dari peninggian lantai"/></div>
+      <div class="ff"><div class="fl">Catatan Lantai</div><textarea id="lantaiCatatan" rows="2" placeholder="Layer 1 selesai lanjut layer 2 baru peninggian"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#129521; II. Dinding</div>
+    <div class="fg">
+      <div><div class="fl">Kondisi Existing</div><input type="text" id="dindingKondisi" placeholder="Tembok hebel bare condition"/></div>
+      <div><div class="fl">Metode Rangka</div><input type="text" id="dindingRangka" placeholder="Rangka di depan dinding existing"/></div>
+      <div><div class="fl">Membran Dinding</div><input type="text" id="dindingMembran" placeholder="Diijinkan pakai GRC"/></div>
+      <div><div class="fl">Material Plywood</div><input type="text" id="dindingPlywood" placeholder="Wajib tes bakar + lapisan AF21 3 lapis"/></div>
+      <div>
+        <div class="fl">Fasade</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_fasade_mal" onclick="tog('fasade','mal','By Mal (SI)','sel-alt')">&#127959; By Mal</div>
+          <div class="toggle-btn" id="t_fasade_ten" onclick="tog('fasade','ten','By Tenant','sel-yes')">&#127978; By Tenant</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Catatan Dinding</div><textarea id="dindingCatatan" rows="2" placeholder="Catatan tambahan dinding"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#127968; III. Ceiling</div>
+    <div class="fg">
+      <div><div class="fl">Level Ketinggian</div><input type="text" id="ceilingLevel" placeholder="3.0 m"/></div>
+      <div><div class="fl">Struktur Dak Mal</div><input type="text" id="ceilingDak" placeholder="Plat HCS"/></div>
+      <div><div class="fl">Metode Perkuatan</div><input type="text" id="ceilingPerkuatan" placeholder="CNP antar H-beam, klem U ke balok mal"/></div>
+      <div><div class="fl">Hollow &amp; Modul</div><input type="text" id="ceilingHollow" placeholder="Hollow 0.8mm, modul 60x60cm"/></div>
+      <div>
+        <div class="fl">Catwalk Maintenance</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_catwalk_ya" onclick="tog('catwalk','ya','Wajib Ada','sel-yes')">&#9989; Wajib Ada</div>
+          <div class="toggle-btn" id="t_catwalk_no" onclick="tog('catwalk','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div>
+        <div class="fl">Manhole</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_manhole_ya" onclick="tog('manhole','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_manhole_no" onclick="tog('manhole','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div class="ff"><div class="fl">Catatan Ceiling</div><textarea id="ceilingCatatan" rows="2" placeholder="Catatan tambahan ceiling"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#10052; IV. HVAC</div>
+    <div class="fg">
+      <div>
+        <div class="fl">AC - By</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_acBy_ten" onclick="tog('acBy','ten','By Tenant','sel-yes')">&#127978; By Tenant</div>
+          <div class="toggle-btn" id="t_acBy_mal" onclick="tog('acBy','mal','By Mal','sel-alt')">&#127959; By Mal</div>
+        </div>
+      </div>
+      <div><div class="fl">Kapasitas AC</div><input type="text" id="acKapasitas" placeholder="FCU Central 5PK"/></div>
+      <div class="ff"><div class="fl">Kelengkapan FCU (pisah dengan koma)</div><textarea id="acFCU" rows="4" placeholder="Termometer pipa in/out, Pressure gauge in/out, Thermostat, Motorized valve, Strainer & air filter, Union socket in/out, U-trap FCU high static, Return ducting, Bak drain"></textarea></div>
+      <div class="ff"><div class="fl">Ducting AC Existing - Spesifikasi</div><input type="text" id="ductingAC" placeholder="Ukuran, material, posisi ducting AC existing dari mal"/></div>
+      <div class="ff"><div class="fl">Ducting Exhaust Existing - Spesifikasi</div><input type="text" id="ductingExhaust" placeholder="Konek ke mainline, volume damper, spek exhaust"/></div>
+      <div class="ff"><div class="fl">Ducting Fresh Air Existing - Spesifikasi</div><input type="text" id="ductingFreshAir" placeholder="Spesifikasi dan posisi inlet fresh air dari mal"/></div>
+      <div class="ff"><div class="fl">Catatan HVAC</div><textarea id="acCatatan" rows="2" placeholder="Instalasi pipa AC tidak boleh melukai struktur HCS"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#128268; V. MEP</div>
+    <div class="fg">
+      <div class="ff"><div class="fl">Meteran Air</div><input type="text" id="mepMeteranAir" placeholder="By kontraktor, wajib tera + instalasi bypass"/></div>
+      <div>
+        <div class="fl">Instalasi Pipa Air Bersih</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_mepPipa_out" onclick="tog('mepPipa','out','Outbow','sel-yes')">Outbow</div>
+          <div class="toggle-btn" id="t_mepPipa_in" onclick="tog('mepPipa','in','Ditanam','sel-no')">Ditanam</div>
+        </div>
+      </div>
+      <div><div class="fl">Merk kWh Meter</div><input type="text" id="mepKwh" placeholder="Swaden / Thera / Socomec Digital"/></div>
+      <div><div class="fl">Status Tera kWh</div><input type="text" id="mepKwhTera" placeholder="Sudah tera Badan Metrologi, scan bukti dilampirkan"/></div>
+      <div><div class="fl">Kabel Tufur</div><input type="text" id="mepTufur" placeholder="By tenant"/></div>
+      <div class="ff"><div class="fl">Catatan MEP</div><textarea id="mepCatatan" rows="2" placeholder="Grestrap: desain dan dimensi wajib ikut standar mal"></textarea></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">&#128295; VI. Lain-lain</div>
+    <div class="fg">
+      <div><div class="fl">APAR - Tipe</div><input type="text" id="aparTipe" placeholder="Otomatis Firespot: Servo & Gunnebo"/></div>
+      <div><div class="fl">Internet - Provider</div><input type="text" id="internet" placeholder="Bizznet"/></div>
+      <div class="ff"><div class="fl">Pest Control</div><input type="text" id="pestControl" placeholder="Kontrak 1 tahun, maks 3 hari sebelum opening"/></div>
+      <div class="ff"><div class="fl">Catatan Lain-lain</div><textarea id="lainCatatan" rows="2" placeholder="Catatan tambahan"></textarea></div>
+    </div>
+  </div>
+
+  <button class="btn-nav btn-next" onclick="goStep(4)">Lanjut ke Tes Mal &#8594;</button>
+</div>
+
+<!-- STEP 4: TES MAL -->
+<div id="step4" style="display:none">
+  <div class="sec-title">&#129514; Tes dari Mal</div>
+
+  <div class="subsec">
+    <div class="subsec-title">1. Tes Rendam - Waterproofing</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Status</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_tesRendam_ya" onclick="tog('tesRendam','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_tesRendam_no" onclick="tog('tesRendam','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div><div class="fl">Durasi</div><input type="text" id="tesRendamDurasi" placeholder="1x24 jam"/></div>
+      <div class="ff"><div class="fl">Keterangan</div><input type="text" id="tesRendamKet" placeholder="Tes rendam setelah WP selesai sebelum peninggian lantai"/></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">2. Tes Beban - Plafond</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Status</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_tesBeban_ya" onclick="tog('tesBeban','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_tesBeban_no" onclick="tog('tesBeban','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div><div class="fl">Durasi / Ketentuan</div><input type="text" id="tesBebanDurasi" placeholder="Sesuai ketentuan mal"/></div>
+      <div class="ff"><div class="fl">Keterangan</div><input type="text" id="tesBebanKet" placeholder="Tes beban pada struktur ceiling sebelum penutupan"/></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">3. Tes Tekan - Air Bersih</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Status</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_tesTekan_ya" onclick="tog('tesTekan','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_tesTekan_no" onclick="tog('tesTekan','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div><div class="fl">Tekanan / Durasi</div><input type="text" id="tesTekanDurasi" placeholder="Tekanan dan durasi tes tekan"/></div>
+      <div class="ff"><div class="fl">Keterangan</div><input type="text" id="tesTekanKet" placeholder="Tes tekan instalasi pipa air bersih sebelum ditutup"/></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">4. Tes Merger - Instalasi Listrik</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Status</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_tesMerger_ya" onclick="tog('tesMerger','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_tesMerger_no" onclick="tog('tesMerger','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div><div class="fl">Alat By</div><input type="text" id="tesMergerAlat" placeholder="By tenant / by mal"/></div>
+      <div class="ff"><div class="fl">Keterangan</div><input type="text" id="tesMergerKet" placeholder="Tes merger instalasi listrik sebelum energize"/></div>
+    </div>
+  </div>
+
+  <div class="subsec">
+    <div class="subsec-title">5. Tes Bakar AF21 - Fixture Plywood</div>
+    <div class="fg">
+      <div>
+        <div class="fl">Status</div>
+        <div class="toggle-row">
+          <div class="toggle-btn" id="t_tesBakar_ya" onclick="tog('tesBakar','ya','Ada','sel-yes')">&#9989; Ada</div>
+          <div class="toggle-btn" id="t_tesBakar_no" onclick="tog('tesBakar','no','Tidak Ada','sel-no')">&#10060; Tidak</div>
+        </div>
+      </div>
+      <div><div class="fl">Jumlah Lapisan</div><input type="text" id="tesBakarLapis" placeholder="3 lapis AF21"/></div>
+      <div class="ff"><div class="fl">Keterangan</div><input type="text" id="tesBakarKet" placeholder="Material plywood wajib tes bakar di depan pengawas mal"/></div>
+    </div>
+  </div>
+
+  <button class="btn-nav btn-next" onclick="goStep(5)">Lanjut ke Temuan &#8594;</button>
+</div>
+
+<!-- STEP 5: TEMUAN -->
+<div id="step5" style="display:none">
+  <div class="sec-title">&#9888; Temuan &amp; Next Action</div>
+  <div class="subsec">
+    <div class="subsec-title">&#128308; Temuan / Defect Existing</div>
+    <div id="temuan-list"></div>
+    <button class="add-btn" onclick="addItem('temuan')">+ Tambah Temuan</button>
+  </div>
+  <div class="subsec">
+    <div class="subsec-title">&#128309; Next Action</div>
+    <div id="action-list"></div>
+    <button class="add-btn" onclick="addItem('action')">+ Tambah Action</button>
+  </div>
+  <div class="subsec">
+    <div class="subsec-title">&#128221; Catatan Umum</div>
+    <textarea id="catatanUmum" rows="3" placeholder="Catatan penutup / tambahan laporan"></textarea>
+  </div>
+  <button class="btn-nav btn-gold" onclick="goStep(6)">Generate Preview WA &#8594;</button>
+</div>
+
+<!-- STEP 6: PREVIEW -->
+<div id="step6" style="display:none">
+  <div class="sec-title">&#128241; Preview WhatsApp</div>
+  <div class="wa-wrap">
+    <div class="wa-bubble">
+      <div class="wa-text" id="wa-preview"></div>
+    </div>
+    <div class="wa-meta" id="wa-meta"></div>
+  </div>
+  <button class="btn-nav btn-wa" id="copy-btn" onclick="copyWA()">&#128203; Copy Teks WA</button>
+  <button class="btn-nav" id="save-btn" onclick="saveReport()" style="background:#1a3557;border:1px solid #16a34a;color:#16a34a;width:100%;padding:12px;border-radius:9px;font-family:Plus Jakarta Sans,sans-serif;font-weight:700;font-size:13px;cursor:pointer;margin-top:8px">&#9729; Simpan ke Google Sheets</button>
+  <div id="save-status" style="text-align:center;font-size:12px;margin-top:6px;color:#4a6080"></div>
+  <button class="btn-nav btn-ghost" onclick="goStep(0)">&#8592; Kembali &amp; Edit</button>
+  <div class="photo-upload-section">
+    <div class="photo-upload-title">&#128247; Foto Dokumentasi Site HO</div>
+    <div class="photo-count-badge" id="photo-count-label">0 foto dipilih</div>
+    <div class="photo-slots-grid" id="photo-slots-grid">
+      <!-- slots rendered by JS -->
+    </div>
+    <div style="font-size:10px;color:#4a6080;margin-top:10px;line-height:1.6">
+      &#8226; Tap slot untuk pilih / ganti foto &nbsp;&#8226;&nbsp; Hover/tahan foto untuk hapus<br/>
+      &#8226; Foto tidak ikut tersimpan ke cloud — kirim manual via WA
+    </div>
+  </div>
+</div>
+
+<!-- STEP 7: HISTORI -->
+<div id="step7" style="display:none">
+  <div class="sec-title">&#128194; Histori Report</div>
+
+  <!-- SETUP BOX (disembunyikan kalau URL sudah ada) -->
+  <div class="subsec" id="setup-box">
+    <div class="subsec-title">&#9881; Setup Cloud — Google Sheets</div>
+
+    <!-- Panduan step by step -->
+    <div id="setup-guide" style="margin-bottom:14px">
+      <div style="font-size:11px;font-weight:700;color:#d4a017;margin-bottom:8px">📋 Cara Setup (sekali saja):</div>
+      <div style="font-size:11px;color:#c8d8e8;line-height:2;counter-reset:step">
+        <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:#1e3450;color:#d4a017;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">1</span><span>Buka <b style="color:#7bafd4">Google Sheets</b> baru → beri nama bebas</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:#1e3450;color:#d4a017;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">2</span><span>Klik menu <b style="color:#7bafd4">Extensions → Apps Script</b></span></div>
+        <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:#1e3450;color:#d4a017;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">3</span><span>Hapus kode default, paste isi file <b style="color:#7bafd4">Code.gs</b> yang sudah dibuat</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:#1e3450;color:#d4a017;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">4</span><span>Klik <b style="color:#7bafd4">Deploy → New deployment → Web app</b></span></div>
+        <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:#1e3450;color:#d4a017;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">5</span><span>Execute as: <b style="color:#7bafd4">Me</b> · Who has access: <b style="color:#7bafd4">Anyone</b> → Deploy</span></div>
+        <div style="display:flex;gap:8px;margin-bottom:4px"><span style="background:#1e3450;color:#d4a017;font-weight:700;min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px">6</span><span>Copy <b style="color:#7bafd4">Web app URL</b> → paste di bawah ini</span></div>
+      </div>
+    </div>
+
+    <div class="fl">Script URL (Web App)</div>
+    <input type="text" id="scriptURL" placeholder="https://script.google.com/macros/s/.../exec" style="margin-bottom:8px"/>
+    <button class="btn-nav btn-gold" onclick="saveScriptURL()" style="margin-top:6px">&#128190; Simpan &amp; Aktifkan Cloud</button>
+    <div style="font-size:10px;color:#4a6080;margin-top:8px">&#128274; URL disimpan di browser Anda — tidak perlu diisi ulang</div>
+  </div>
+
+  <!-- STATUS LOADING -->
+  <div id="histori-status" style="display:none;text-align:center;padding:20px;color:#4a6080;font-size:12px">
+    &#8635; Memuat histori...
+  </div>
+
+  <!-- TOMBOL REFRESH -->
+  <div id="histori-actions" style="display:none;margin-bottom:10px;display:none">
+    <button class="btn-nav btn-ghost" onclick="loadHistori()" style="margin-top:0;font-size:11px">&#8635; Refresh Histori</button>
+  </div>
+
+  <!-- LIST HISTORI -->
+  <div id="histori-list"></div>
+
+  <button class="btn-nav btn-ghost" onclick="goStep(0)" style="margin-top:8px">&#8592; Kembali ke Form</button>
+</div>
+
+</div><!-- /content -->
+
+<script>
+var togState = {};
+var dynState = { temuan: ['','',''], action: ['',''] };
+var cur = 0;
+
+function tog(key, val, label, cls) {
+  togState[key] = { val: val, label: label };
+  var prefix = 't_' + key + '_';
+  var allBtns = document.querySelectorAll('[id^="' + prefix + '"]');
+  allBtns.forEach(function(b) {
+    b.className = 'toggle-btn';
+  });
+  var el = document.getElementById(prefix + val);
+  if (el) el.className = 'toggle-btn ' + cls;
+}
+
+function showHide(id, show) {
+  var el = document.getElementById(id);
+  if (el) el.style.display = show ? 'grid' : 'none';
+}
+
+function tv(key) {
+  return togState[key] ? togState[key].label : '';
+}
+
+function renderDynamic() {
+  ['temuan','action'].forEach(function(key) {
+    var c = document.getElementById(key + '-list');
+    if (!c) return;
+    c.innerHTML = '';
+    dynState[key].forEach(function(v, i) {
+      var row = document.createElement('div');
+      row.className = 'dyn-row';
+      var num = document.createElement('div');
+      num.className = 'dyn-num';
+      num.textContent = (i+1) + '.';
+      var inp = document.createElement('input');
+      inp.type = 'text';
+      inp.value = v;
+      inp.placeholder = (key === 'temuan' ? 'Deskripsi temuan/defect' : 'Action item & PIC') + ' ' + (i+1);
+      inp.style.flex = '1';
+      (function(k, idx) {
+        inp.oninput = function() { dynState[k][idx] = this.value; };
+      })(key, i);
+      row.appendChild(num);
+      row.appendChild(inp);
+      c.appendChild(row);
+    });
+  });
+}
+
+function addItem(key) {
+  dynState[key].push('');
+  renderDynamic();
+}
+
+function goStep(n) {
+  var prev = document.getElementById('step' + cur);
+  var prevTab = document.getElementById('tab' + cur);
+  if (prev) prev.style.display = 'none';
+  if (prevTab) prevTab.className = 'step-btn done';
+  cur = n;
+  var next = document.getElementById('step' + cur);
+  var nextTab = document.getElementById('tab' + cur);
+  if (next) next.style.display = 'block';
+  if (nextTab) nextTab.className = 'step-btn active';
+  if (n === 5) renderDynamic();
+  if (n === 6) { generatePreview(); renderPhotoSlots(); }
+  if (n === 7 && SCRIPT_URL) loadHistori();
+  window.scrollTo(0, 0);
+}
+
+function g(id) {
+  var el = document.getElementById(id);
+  return el ? (el.value || '') : '';
+}
+
+function fmtDate(d) {
+  if (!d) return '-';
+  var x = new Date(d);
+  var months = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+  return x.getDate() + ' ' + months[x.getMonth()] + ' ' + x.getFullYear();
+}
+
+function fmtDateShort(d) {
+  if (!d) return '-';
+  var x = new Date(d);
+  var months = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Ags','Sep','Okt','Nov','Des'];
+  return x.getDate() + ' ' + months[x.getMonth()] + ' ' + x.getFullYear();
+}
+
+function tesBaris(emoji, label, key, detailVal, detailLabel, ketVal) {
+  var ada = tv(key);
+  var status = ada ? (ada.toLowerCase().includes('wajib') || ada.toLowerCase().includes('ya') ? '✅' : ada === '-' ? '➖' : '✅') : '➖';
+  if (!ada) return emoji + ' *' + label + ':* -';
+  var out = emoji + ' *' + label + ':* ' + ada;
+  if (detailVal) out += '\n   └ ' + detailLabel + ': ' + detailVal;
+  if (ketVal) out += '\n   └ Ket: ' + ketVal;
+  return out;
+}
+
+function row(label, val) {
+  if (!val || val === '-') return '';
+  return '• *' + label + ':* ' + val;
+}
+
+function generateWA() {
+  var DIV  = '━━━━━━━━━━━━━━━━━━━━━━━━━━';
+  var div2 = '┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄';
+
+  var luasStore    = g('luasStore');
+  var luasAlfresco = g('luasAlfresco');
+  var luasTotal    = g('luasTotal');
+  var luasStr      = luasStore ? luasStore + ' m²' : '-';
+  if (luasAlfresco) luasStr += ' + Alfresco ' + luasAlfresco + ' m²';
+  if (luasTotal)    luasStr += ' = ' + luasTotal + ' m²';
+
+  var spkStr = '-';
+  if (g('tglSPKMulai') || g('tglSPKSelesai'))
+    spkStr = fmtDateShort(g('tglSPKMulai')) + ' s/d ' + fmtDateShort(g('tglSPKSelesai'));
+
+  var fcuRaw   = g('acFCU');
+  var fcuLines = fcuRaw ? fcuRaw.split(',').map(function(s,i){ return '   '+(i+1)+'. '+s.trim(); }).join('\n') : '   -';
+
+  var temuan  = dynState.temuan.filter(function(t){ return t.trim(); });
+  var actions = dynState.action.filter(function(a){ return a.trim(); });
+
+  var lines = [
+    '🏗️ *LAPORAN SITE HANDOVER*',
+    '_PT. Foods Beverages Indonesia_',
+    DIV,
+
+    '📋 *IDENTITAS PROYEK*',
+    '• *Proyek:* '     + (g('namaProyek') || '-'),
+    '• *Brand:* '      + (g('brand')      || '-'),
+    '• *Lokasi:* '     + (g('lokasi')     || '-'),
+    '• *Kontraktor:* ' + (g('kontraktor') || '-'),
+    '• *Unit/Lot:* '   + (g('nomorUnit')  || '-'),
+    '• *Luas:* '       + luasStr,
+    '',
+    '📅 *JADWAL*',
+    '• *Site HO:* '  + fmtDate(g('tglHO')),
+    '• *SPK:* '      + spkStr,
+    '• *Opening:* '  + fmtDate(g('tglOpening')),
+    '',
+    '👤 *PIC*',
+    '• *PIC Mal:* '  + (g('picMal') || '-'),
+    '• *PIC FBI:* '  + (g('picFBI') || '-'),
+    DIV,
+
+    '⚡ *FASILITAS*',
+    div2,
+    '*1️⃣ Listrik*',
+    '• Kebutuhan: '   + (g('lisDaya') || '-'),
+    '• Tambah Daya: ' + (tv('lisTambah') || '-'),
+    g('lisKet')    ? '• Keterangan: '    + g('lisKet')   : '',
+    g('lisKerja')  ? '• Listrik Kerja: ' + g('lisKerja') : '',
+    '',
+    '*2️⃣ Air Bersih*',
+    '• Pipa: '    + (g('airBersihPipa') || '-'),
+    '• Posisi: '  + (tv('airBersihPos') || '-'),
+    g('airBersihKet') ? '• Keterangan: ' + g('airBersihKet') : '',
+    '',
+    '*3️⃣ Air Kotor*',
+    '• Pipa: '   + (g('airKotorPipa') || '-'),
+    '• Posisi: ' + (tv('airKotorPos') || '-'),
+    g('airKotorKet') ? '• Keterangan: ' + g('airKotorKet') : '',
+    '',
+    '*🔥 MEP — Fire Protection*',
+    (function(){
+      var lines = [];
+      // Sprinkler
+      var sprStatus = tv('sprinklerAda');
+      if (sprStatus) {
+        var sprLine = '• Sprinkler: ' + sprStatus;
+        if (sprStatus === 'Ada' && g('sprinklerTitik')) sprLine += ' — ' + g('sprinklerTitik');
+        lines.push(sprLine);
+        if (sprStatus === 'Ada' && g('sprinklerCatatan')) lines.push('   └ ' + g('sprinklerCatatan'));
+      }
+      // Smoke Detector
+      var smokeStatus = tv('smokeAda');
+      if (smokeStatus) {
+        var smokeLine = '• Smoke Detector: ' + smokeStatus;
+        if (smokeStatus === 'Ada' && g('smokeTitik')) smokeLine += ' — ' + g('smokeTitik');
+        lines.push(smokeLine);
+        if (smokeStatus === 'Ada' && g('smokeCatatan')) lines.push('   └ ' + g('smokeCatatan'));
+      }
+      // Heat Detector
+      var heatStatus = tv('heatAda');
+      if (heatStatus) {
+        var heatLine = '• Heat Detector: ' + heatStatus;
+        if (heatStatus === 'Ada' && g('heatTitik')) heatLine += ' — ' + g('heatTitik');
+        lines.push(heatLine);
+        if (heatStatus === 'Ada' && g('heatCatatan')) lines.push('   └ ' + g('heatCatatan'));
+      }
+      return lines.length ? lines.join('\n') : '• (belum diisi)';
+    })(),
+    '',
+    '*4️⃣ Kondisi Fisik Unit*',
+    '• Lantai: '  + (g('kondisiLantai')  || '-'),
+    '• Dinding: ' + (g('kondisiDinding') || '-'),
+    '• Ceiling: ' + (g('kondisiCeiling') || '-'),
+    '• Hoarding: '+ (tv('hoarding') || '-') + (g('hoardingKet') ? ' — ' + g('hoardingKet') : ''),
+    '',
+    '*5️⃣ Jam Kerja & Loading*',
+    g('jamLoading') ? '• Loading:\n' + g('jamLoading').split('\n').map(function(s){ return '   ' + s; }).join('\n') : '',
+    g('jamKerja')   ? '• Jam Kerja: ' + g('jamKerja')  : '',
+    g('ketSIK')     ? '• SIK/Surat: ' + g('ketSIK')   : '',
+    DIV,
+
+    '📁 *ADMINISTRASI*',
+    div2,
+    '• Deposit Fitout: '  + (tv('deposit')   || '-'),
+    g('depositSyarat') ? '  └ Syarat Kembali: ' + g('depositSyarat') : '',
+    '• Time Schedule: '  + (tv('timesched')  || '-'),
+    '• Material Board: ' + (tv('matboard')   || '-'),
+    g('catatanAdmin') ? '• Catatan: ' + g('catatanAdmin') : '',
+    DIV,
+
+    '🔧 *TEKNIS*',
+    div2,
+    '*I. Lantai*',
+    '• Ukuran vs Gbr: ' + (tv('lantaiUkur')  || '-'),
+    '• Marking: '       + (g('lantaiMarking') || '-'),
+    '• Waterproofing: ' + (g('lantaiWP')      || '-'),
+    '• Peninggian: '    + (g('lantaiTinggi')  || '-'),
+    '• Overlap Umum: '  + (g('lantaiOvUmum')  || '-'),
+    '• Overlap Basah: ' + (g('lantaiOvBasah') || '-'),
+    g('lantaiCatatan') ? '• Catatan: ' + g('lantaiCatatan') : '',
+    '',
+    '*II. Dinding*',
+    '• Kondisi: '  + (g('dindingKondisi') || '-'),
+    '• Rangka: '   + (g('dindingRangka')  || '-'),
+    '• Membran: '  + (g('dindingMembran') || '-'),
+    '• Plywood: '  + (g('dindingPlywood') || '-'),
+    '• Fasade: '   + (tv('fasade')        || '-'),
+    g('dindingCatatan') ? '• Catatan: ' + g('dindingCatatan') : '',
+    '',
+    '*III. Ceiling*',
+    '• Level: '        + (g('ceilingLevel')    || '-'),
+    '• Struktur Dak: ' + (g('ceilingDak')      || '-'),
+    '• Perkuatan: '    + (g('ceilingPerkuatan')|| '-'),
+    '• Hollow/Modul: ' + (g('ceilingHollow')   || '-'),
+    '• Catwalk: '      + (tv('catwalk')        || '-'),
+    '• Manhole: '      + (tv('manhole')        || '-'),
+    g('ceilingCatatan') ? '• Catatan: ' + g('ceilingCatatan') : '',
+    '',
+    '*IV. HVAC / AC*',
+    '• AC: ' + (tv('acBy') || '-') + (g('acKapasitas') ? ', ' + g('acKapasitas') : ''),
+    '• Kelengkapan FCU:',
+    fcuLines,
+    g('ductingAC')       ? '• Ducting AC: '    + g('ductingAC')       : '',
+    g('ductingExhaust')  ? '• Ducting Exhaust: '+ g('ductingExhaust')  : '',
+    g('ductingFreshAir') ? '• Fresh Air: '      + g('ductingFreshAir') : '',
+    g('acCatatan')       ? '• Catatan: '        + g('acCatatan')       : '',
+    '',
+    '*V. MEP*',
+    g('mepMeteranAir') ? '• Meteran Air: ' + g('mepMeteranAir') : '',
+    '• Inst. Pipa: '   + (tv('mepPipa') || '-'),
+    '• kWh Meter: '    + (g('mepKwh')   || '-'),
+    g('mepKwhTera') ? '• Tera kWh: '    + g('mepKwhTera') : '',
+    '• Kabel Tufur: '  + (g('mepTufur') || '-'),
+    g('mepCatatan') ? '• Catatan: '     + g('mepCatatan') : '',
+    '',
+    '*VI. Lain-lain*',
+    '• APAR: '    + (g('aparTipe')  || '-'),
+    '• Internet: '+ (g('internet')  || '-'),
+    g('pestControl') ? '• Pest Control: ' + g('pestControl') : '',
+    g('lainCatatan')  ? '• Catatan: '      + g('lainCatatan')  : '',
+    DIV,
+
+    '🧪 *TES DARI MAL*',
+    div2,
+    tesBaris('💧','Tes Rendam (WP)',       'tesRendam', g('tesRendamDurasi'), 'Durasi',          g('tesRendamKet')),
+    tesBaris('🏋️','Tes Beban (Plafond)',   'tesBeban',  g('tesBebanDurasi'),  'Ketentuan',       g('tesBebanKet')),
+    tesBaris('🔩','Tes Tekan (Air Bersih)','tesTekan',  g('tesTekanDurasi'),  'Tekanan/Durasi',  g('tesTekanKet')),
+    tesBaris('⚡','Tes Merger (Listrik)',   'tesMerger', g('tesMergerAlat'),   'Alat By',         g('tesMergerKet')),
+    tesBaris('🔥','Tes Bakar AF21',         'tesBakar',  g('tesBakarLapis'),   'Lapisan',         g('tesBakarKet')),
+    DIV,
+
+    '⚠️ *TEMUAN / DEFECT EXISTING*',
+    temuan.length
+      ? temuan.map(function(t,i){ return (i+1)+'. '+t; }).join('\n')
+      : '_Tidak ada temuan_',
+    '',
+    '📌 *NEXT ACTION*',
+    actions.length
+      ? actions.map(function(a,i){ return (i+1)+'. '+a; }).join('\n')
+      : '_-_',
+    g('catatanUmum') ? '\n📝 *Catatan:* ' + g('catatanUmum') : '',
+    DIV,
+    '_Laporan Site HO — ' + (g('picFBI') || 'Tim PT. FBI') + '_',
+    '_PT. Foods Beverages Indonesia_',
+    '_📅 ' + fmtDate(g('tglHO')) + '_'
+  ];
+
+  return lines
+    .filter(function(x){ return x !== undefined && x !== null; })
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n');
+}
+
+function generatePreview() {
+  var el = document.getElementById('wa-preview');
+  var meta = document.getElementById('wa-meta');
+  if (el) el.textContent = generateWA();
+  if (meta) meta.textContent = fmtDateShort(g('tglHO')) + ' - ' + (g('picFBI') || 'PT. FBI');
+}
+
+function copyWA() {
+  var text = generateWA();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(function() {
+      var btn = document.getElementById('copy-btn');
+      if (btn) { btn.textContent = 'Tersalin!'; btn.classList.add('copied'); }
+      setTimeout(function() {
+        var b = document.getElementById('copy-btn');
+        if (b) { b.textContent = 'Copy Teks WA'; b.classList.remove('copied'); }
+      }, 2500);
+    });
+  }
+}
+
+// ===== GOOGLE SHEETS INTEGRATION =====
+var SCRIPT_URL = localStorage.getItem('siteho_script_url_fnbid') || 'https://script.google.com/macros/s/AKfycbzSU7O9y-h3x5zB7h3LUHa9O_26OaEEKpagDM1mnyEbuuMjwrEEYG0mku1P1tJvW5e7og/exec';
+
+function saveScriptURL() {
+  var input = document.getElementById('scriptURL');
+  if (!input || !input.value.trim()) { alert('URL tidak boleh kosong!'); return; }
+  var url = input.value.trim();
+  if (!url.startsWith('https://script.google.com/')) {
+    alert('URL tidak valid. Harus dimulai dengan https://script.google.com/'); return;
+  }
+  SCRIPT_URL = url;
+  localStorage.setItem('siteho_script_url_fnbid', url);
+  var box = document.getElementById('setup-box');
+  if (box) {
+    box.innerHTML =
+      '<div style="text-align:center;padding:14px">' +
+        '<div style="font-size:26px;margin-bottom:6px">✅</div>' +
+        '<div style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:4px">Cloud Aktif!</div>' +
+        '<div style="font-size:11px;color:#7bafd4;margin-bottom:10px">Histori akan dimuat otomatis setiap kali membuka halaman ini</div>' +
+        '<button onclick="resetScriptURL()" style="background:none;border:1px solid #2e4460;border-radius:6px;color:#4a6080;font-size:10px;padding:5px 12px;cursor:pointer;font-family:Plus Jakarta Sans,sans-serif">🔧 Ganti URL</button>' +
+      '</div>';
+  }
+  loadHistori();
+}
+
+function resetScriptURL() {
+  localStorage.removeItem('siteho_script_url_fnbid');
+  SCRIPT_URL = '';
+  location.reload();
+}
+
+function collectData() {
+  var ids = [
+    'namaProyek','brand','lokasi','nomorUnit','luasStore','luasAlfresco','luasTotal','kontraktor',
+    'tglHO','tglSPKMulai','tglSPKSelesai','tglOpening','picMal','picFBI',
+    'lisDaya','lisKet','lisKerja','airBersihPipa','airBersihKet',
+    'airKotorPipa','airKotorKet',
+    'sprinklerTitik','sprinklerCatatan','smokeTitik','smokeCatatan','heatTitik','heatCatatan',
+    'kondisiLantai','kondisiDinding','kondisiCeiling','hoardingKet',
+    'jamLoading','jamKerja','ketSIK','depositSyarat','catatanAdmin',
+    'lantaiMarking','lantaiWP','lantaiTinggi','lantaiOvUmum','lantaiOvBasah','lantaiCatatan',
+    'dindingKondisi','dindingRangka','dindingMembran','dindingPlywood','dindingCatatan',
+    'ceilingLevel','ceilingDak','ceilingPerkuatan','ceilingHollow','ceilingCatatan',
+    'acKapasitas','acFCU','ductingAC','ductingExhaust','ductingFreshAir','acCatatan',
+    'mepMeteranAir','mepKwh','mepKwhTera','mepTufur','mepCatatan',
+    'aparTipe','internet','pestControl','lainCatatan',
+    'tesRendamDurasi','tesRendamKet','tesBebanDurasi','tesBebanKet',
+    'tesTekanDurasi','tesTekanKet','tesMergerAlat','tesMergerKet','tesBakarLapis','tesBakarKet',
+    'catatanUmum'
+  ];
+  var data = {};
+  ids.forEach(function(id) { data[id] = g(id); });
+  // Toggle values
+  var toggleKeys = [
+    'lisTambah','airBersihPos','airKotorPos','sprinklerAda','smokeAda','heatAda',
+    'hoarding','deposit','timesched','matboard',
+    'lantaiUkur','fasade','ceilingCatwalk2','ceilingManhole2','acBy2','mepPipa2',
+    'tesRendamAda','tesBebanAda','tesTekanAda','tesMergerAda','tesBakarAda'
+  ];
+  toggleKeys.forEach(function(k) {
+    data[k] = togState[k] ? togState[k].label : '';
+  });
+  // Map to field names
+  data.lisTambahDaya = togState['lisTambah'] ? togState['lisTambah'].label : '';
+  data.airBersihPosisi = togState['airBersihPos'] ? togState['airBersihPos'].label : '';
+  data.airKotorPosisi = togState['airKotorPos'] ? togState['airKotorPos'].label : '';
+  data.hoarding = togState['hoarding'] ? togState['hoarding'].label : '';
+  data.depositStatus = togState['deposit'] ? togState['deposit'].label : '';
+  data.timeSchedule = togState['timesched'] ? togState['timesched'].label : '';
+  data.materialBoard = togState['matboard'] ? togState['matboard'].label : '';
+  data.lantaiUkuran = togState['lantaiUkur'] ? togState['lantaiUkur'].label : '';
+  data.dindingFasade = togState['fasade'] ? togState['fasade'].label : '';
+  data.ceilingCatwalk = togState['ceilingCatwalk2'] ? togState['ceilingCatwalk2'].label : '';
+  data.ceilingManhole = togState['ceilingManhole2'] ? togState['ceilingManhole2'].label : '';
+  data.acBy = togState['acBy2'] ? togState['acBy2'].label : '';
+  data.mepPipa = togState['mepPipa2'] ? togState['mepPipa2'].label : '';
+  data.tesRendamAda = togState['tesRendamAda'] ? togState['tesRendamAda'].label : '';
+  data.tesBebanAda = togState['tesBebanAda'] ? togState['tesBebanAda'].label : '';
+  data.tesTekanAda = togState['tesTekanAda'] ? togState['tesTekanAda'].label : '';
+  data.tesMergerAda = togState['tesMergerAda'] ? togState['tesMergerAda'].label : '';
+  data.tesBakarAda = togState['tesBakarAda'] ? togState['tesBakarAda'].label : '';
+  // Dynamic
+  data.temuan = dynState.temuan.filter(function(t) { return t.trim(); });
+  data.action = dynState.action.filter(function(a) { return a.trim(); });
+  return data;
+}
+
+function saveReport() {
+  if (!SCRIPT_URL) {
+    alert('URL Google Sheets belum diisi. Buka tab Histori untuk setup.');
+    return;
+  }
+  var btn = document.getElementById('save-btn');
+  var status = document.getElementById('save-status');
+  if (btn) btn.textContent = 'Menyimpan...';
+  if (status) status.textContent = '';
+
+  var data = collectData();
+
+  fetch(SCRIPT_URL, {
+    method: 'POST',
+    body: JSON.stringify(data),
+    headers: { 'Content-Type': 'text/plain' }
+  })
+  .then(function(r) { return r.json(); })
+  .then(function(res) {
+    if (res.status === 'success') {
+      if (btn) { btn.textContent = '✅ Tersimpan di Google Sheets!'; btn.style.color = '#16a34a'; }
+      if (status) status.textContent = 'Data berhasil disimpan. Cek tab Histori untuk melihat semua report.';
+    } else {
+      if (btn) btn.textContent = '⚠️ Gagal simpan';
+      if (status) status.textContent = res.message || 'Terjadi kesalahan.';
+    }
+    setTimeout(function() {
+      if (btn) { btn.textContent = '☁️ Simpan ke Google Sheets'; btn.style.color = '#16a34a'; }
+    }, 3000);
+  })
+  .catch(function(err) {
+    if (btn) btn.textContent = '⚠️ Gagal — cek koneksi';
+    if (status) status.textContent = 'Pastikan URL Script benar dan ada koneksi internet.';
+    setTimeout(function() {
+      if (btn) btn.textContent = '☁️ Simpan ke Google Sheets';
+    }, 3000);
+  });
+}
+
+function loadHistori() {
+  var statusEl = document.getElementById('histori-status');
+  var listEl   = document.getElementById('histori-list');
+  var actEl    = document.getElementById('histori-actions');
+
+  if (!SCRIPT_URL) {
+    if (statusEl) { statusEl.style.display = 'block'; statusEl.textContent = 'Setup URL Google Sheets terlebih dahulu di atas.'; }
+    return;
+  }
+  if (statusEl) { statusEl.style.display = 'block'; statusEl.innerHTML = '<div style="font-size:24px;margin-bottom:6px">⏳</div>Memuat histori dari Google Sheets...'; }
+  if (listEl)   listEl.innerHTML = '';
+
+  fetch(SCRIPT_URL)
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      if (statusEl) statusEl.style.display = 'none';
+      if (actEl)    actEl.style.display = 'block';
+      var rows = res.data || (Array.isArray(res) ? res : []);
+      renderHistori(rows);
+    })
+    .catch(function(err) {
+      if (statusEl) {
+        statusEl.style.display = 'block';
+        statusEl.innerHTML =
+          '<div style="font-size:22px;margin-bottom:6px">⚠️</div>' +
+          '<div style="color:#dc2626;font-weight:700;margin-bottom:4px">Gagal memuat histori</div>' +
+          '<div style="font-size:11px;color:#7bafd4;margin-bottom:10px">Cek koneksi internet & pastikan URL script sudah benar</div>' +
+          '<button onclick="loadHistori()" style="background:#1e3450;border:1px solid #2e4460;border-radius:6px;color:#7bafd4;font-size:11px;padding:7px 14px;cursor:pointer;font-family:Plus Jakarta Sans,sans-serif">↻ Coba Lagi</button>';
+      }
+    });
+}
+
+function renderHistori(data) {
+  var el = document.getElementById('histori-list');
+  if (!el) return;
+
+  if (!data || data.length <= 1) {
+    el.innerHTML =
+      '<div style="text-align:center;padding:30px;background:#0f1e30;border:1px solid #1e3450;border-radius:10px">' +
+        '<div style="font-size:30px;margin-bottom:8px">📭</div>' +
+        '<div style="color:#7bafd4;font-size:12px">Belum ada report yang tersimpan.</div>' +
+        '<div style="color:#4a6080;font-size:11px;margin-top:4px">Simpan report pertama kamu dari tab Preview WA!</div>' +
+      '</div>';
+    return;
+  }
+
+  var headers = data[0];
+  var rows = data.slice(1).reverse(); // terbaru di atas
+
+  var html = '<div style="font-size:11px;color:#4a6080;margin-bottom:8px;text-align:right">' + rows.length + ' report tersimpan</div>';
+
+  rows.forEach(function(row) {
+    var r = {};
+    headers.forEach(function(h, j) { r[h] = row[j] || ''; });
+
+    var ts = r['Timestamp'] ? new Date(r['Timestamp']).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '-';
+    var proyek     = r['Proyek']      || '-';
+    var brand      = r['Brand']       || '-';
+    var lokasi     = r['Lokasi']      || '-';
+    var kontraktor = r['Kontraktor']  || '-';
+    var picFBI     = r['PIC FBI']     || '-';
+    var tglHO      = r['Tgl HO']      || '-';
+    var opening    = r['Opening']     || '-';
+    var unit       = r['Unit/Lot']    || '-';
+    var luas       = r['Luas Store (m2)'] ? r['Luas Store (m2)'] + ' m²' : '-';
+
+    // MEP badges
+    var mepBadges = '';
+    if (r['Sprinkler'])      mepBadges += '<span style="background:#1e2a3a;border:1px solid #2e4460;border-radius:4px;font-size:9px;padding:2px 5px;color:#7bafd4;margin-right:3px">💧 Sprinkler: ' + r['Sprinkler'] + '</span>';
+    if (r['Smoke Detector']) mepBadges += '<span style="background:#1e2a3a;border:1px solid #2e4460;border-radius:4px;font-size:9px;padding:2px 5px;color:#7bafd4;margin-right:3px">👁 Smoke: ' + r['Smoke Detector'] + '</span>';
+    if (r['Heat Detector'])  mepBadges += '<span style="background:#1e2a3a;border:1px solid #2e4460;border-radius:4px;font-size:9px;padding:2px 5px;color:#7bafd4">🌡 Heat: ' + r['Heat Detector'] + '</span>';
+
+    var temuan  = r['Temuan']      || '';
+    var action  = r['Next Action'] || '';
+
+    html +=
+      '<div style="background:#0f1e30;border:1px solid #1e3450;border-radius:10px;padding:14px;margin-bottom:10px;position:relative">' +
+        // Header baris
+        '<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px">' +
+          '<div>' +
+            '<div style="font-size:14px;font-weight:800;color:white;margin-bottom:2px">' + proyek + '</div>' +
+            '<div style="font-size:11px;color:#7bafd4">' + brand + ' &bull; ' + lokasi + '</div>' +
+          '</div>' +
+          '<div style="text-align:right">' +
+            '<div style="font-size:9px;color:#4a6080">' + ts + '</div>' +
+            '<div style="font-size:9px;color:#d4a017;margin-top:2px;font-weight:700">Unit ' + unit + '</div>' +
+          '</div>' +
+        '</div>' +
+        // Info grid
+        '<div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:10px;background:#0a1628;border-radius:7px;padding:8px">' +
+          '<div><div style="font-size:9px;color:#4a6080;text-transform:uppercase;letter-spacing:.05em">Site HO</div><div style="font-size:11px;color:#c8d8e8;font-weight:600">' + tglHO + '</div></div>' +
+          '<div><div style="font-size:9px;color:#4a6080;text-transform:uppercase;letter-spacing:.05em">Opening</div><div style="font-size:11px;color:#c8d8e8;font-weight:600">' + opening + '</div></div>' +
+          '<div><div style="font-size:9px;color:#4a6080;text-transform:uppercase;letter-spacing:.05em">Kontraktor</div><div style="font-size:11px;color:#c8d8e8">' + kontraktor + '</div></div>' +
+          '<div><div style="font-size:9px;color:#4a6080;text-transform:uppercase;letter-spacing:.05em">PIC FBI</div><div style="font-size:11px;color:#c8d8e8">' + picFBI + '</div></div>' +
+          '<div><div style="font-size:9px;color:#4a6080;text-transform:uppercase;letter-spacing:.05em">Luas Store</div><div style="font-size:11px;color:#c8d8e8">' + luas + '</div></div>' +
+        '</div>' +
+        // MEP badges
+        (mepBadges ? '<div style="margin-bottom:8px;flex-wrap:wrap;display:flex;gap:3px">' + mepBadges + '</div>' : '') +
+        // Temuan
+        (temuan && temuan !== '-' ?
+          '<div style="background:#2a1010;border:1px solid #4a1a1a;border-radius:7px;padding:8px;margin-bottom:6px">' +
+            '<div style="font-size:9px;font-weight:700;color:#ef4444;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">⚠️ Temuan</div>' +
+            '<div style="font-size:11px;color:#fca5a5;line-height:1.6">' + temuan.replace(/\|/g,'<br>• ') + '</div>' +
+          '</div>' : '') +
+        // Next Action
+        (action && action !== '-' ?
+          '<div style="background:#0f2a14;border:1px solid #1a4a1a;border-radius:7px;padding:8px">' +
+            '<div style="font-size:9px;font-weight:700;color:#22c55e;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px">🔜 Next Action</div>' +
+            '<div style="font-size:11px;color:#86efac;line-height:1.6">' + action.replace(/\|/g,'<br>• ') + '</div>' +
+          '</div>' : '') +
+      '</div>';
+  });
+
+  el.innerHTML = html;
+}
+
+// ===== PHOTO SLOTS =====
+var PHOTO_SLOTS = [
+  { id: 'photo_dinding_depan',  label: 'Dinding Depan' },
+  { id: 'photo_dinding_belakang', label: 'Dinding Belakang' },
+  { id: 'photo_dinding_kiri',   label: 'Dinding Kiri' },
+  { id: 'photo_dinding_kanan',  label: 'Dinding Kanan' },
+  { id: 'photo_lantai',         label: 'Lantai' },
+  { id: 'photo_ceiling',        label: 'Ceiling / Plafon' },
+  { id: 'photo_listrik',        label: 'MCB / Panel' },
+  { id: 'photo_air',            label: 'Air Bersih & Drainase' },
+  { id: 'photo_hvac',           label: 'Ducting AC / Exhaust' },
+  { id: 'photo_hoarding',       label: 'Hoarding' },
+  { id: 'photo_mep',            label: 'Sprinkler / Detektor' },
+  { id: 'photo_temuan',         label: 'Temuan / Defect' },
+];
+var photoData = {}; // id -> { dataURL, name }
+
+function renderPhotoSlots() {
+  var grid = document.getElementById('photo-slots-grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  PHOTO_SLOTS.forEach(function(slot) {
+    var sid = slot.id;
+    var has = !!photoData[sid];
+    var wrapper = document.createElement('div');
+    wrapper.style.cssText = 'display:flex;flex-direction:column;align-items:stretch';
+
+    var div = document.createElement('div');
+    div.className = 'photo-slot' + (has ? ' has-photo' : '');
+    div.id = 'slot_' + sid;
+
+    if (has) {
+      var img = document.createElement('img');
+      img.alt = slot.label;
+      img.src = photoData[sid].dataURL;
+      div.appendChild(img);
+    } else {
+      var icon = document.createElement('div');
+      icon.className = 'photo-slot-icon';
+      icon.textContent = '📷';
+      var lbl = document.createElement('div');
+      lbl.className = 'photo-slot-label';
+      lbl.textContent = 'Tap untuk pilih foto';
+      div.appendChild(icon);
+      div.appendChild(lbl);
+    }
+    // tap foto / slot kosong = buka pemilih foto (ganti foto jika sudah ada)
+    div.onclick = function() { triggerFileInput(sid); };
+    wrapper.appendChild(div);
+
+    // input file di LUAR slot supaya klik tidak saling memicu
+    var inp = document.createElement('input');
+    inp.type = 'file';
+    inp.accept = 'image/*';
+    inp.id = 'fileinput_' + sid;
+    inp.style.display = 'none';
+    inp.onchange = function() { handlePhotoSelect(sid, this); };
+    wrapper.appendChild(inp);
+
+    var cap = document.createElement('div');
+    cap.className = 'photo-slot-caption';
+    cap.textContent = slot.label + (has ? ' ✅' : '');
+    wrapper.appendChild(cap);
+
+    if (has) {
+      var acts = document.createElement('div');
+      acts.className = 'photo-actions';
+      var changeBtn = document.createElement('button');
+      changeBtn.type = 'button';
+      changeBtn.textContent = '🔄 Ganti';
+      changeBtn.onclick = function() { triggerFileInput(sid); };
+      var delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'del-btn';
+      delBtn.textContent = '🗑 Hapus';
+      delBtn.onclick = function() { deletePhoto(sid); };
+      acts.appendChild(changeBtn);
+      acts.appendChild(delBtn);
+      wrapper.appendChild(acts);
+    }
+
+    grid.appendChild(wrapper);
+  });
+
+  var count = Object.keys(photoData).length;
+  var badge = document.getElementById('photo-count-label');
+  if (badge) badge.textContent = count + ' foto dipilih';
+}
+
+function triggerFileInput(sid) {
+  var inp = document.getElementById('fileinput_' + sid);
+  if (inp) { inp.value = ''; inp.click(); }
+}
+
+// Kompres foto (maks 1280px, JPEG 0.8) supaya preview tampil & ringan di HP
+function compressImage(file, cb, errCb) {
+  var url = URL.createObjectURL(file);
+  var im = new Image();
+  im.onload = function() {
+    var max = 1280, w = im.naturalWidth, h = im.naturalHeight;
+    var r = Math.min(1, max / Math.max(w, h));
+    var c = document.createElement('canvas');
+    c.width = Math.round(w * r); c.height = Math.round(h * r);
+    c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    var out = c.toDataURL('image/jpeg', 0.8);
+    URL.revokeObjectURL(url);
+    cb(out);
+  };
+  im.onerror = function() { URL.revokeObjectURL(url); errCb(); };
+  im.src = url;
+}
+
+function handlePhotoSelect(sid, inputEl) {
+  var file = inputEl.files && inputEl.files[0];
+  if (!file) return;
+  compressImage(file, function(dataURL) {
+    photoData[sid] = { dataURL: dataURL, name: file.name };
+    renderPhotoSlots();
+  }, function() {
+    // fallback: baca apa adanya (mis. format yang tidak bisa dikompres)
+    var reader = new FileReader();
+    reader.onload = function(e) {
+      photoData[sid] = { dataURL: e.target.result, name: file.name };
+      renderPhotoSlots();
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function deletePhoto(sid) {
+  delete photoData[sid];
+  renderPhotoSlots();
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', function() {
+  for (var i = 1; i <= 7; i++) {
+    var el = document.getElementById('step' + i);
+    if (el) el.style.display = 'none';
+  }
+  var s0 = document.getElementById('step0');
+  if (s0) s0.style.display = 'block';
+  renderDynamic();
+
+  // Load saved script URL
+  var savedURL = localStorage.getItem('siteho_script_url_fnbid');
+  if (savedURL) {
+    SCRIPT_URL = savedURL;
+    // Pre-fill input if visible
+    var urlInput = document.getElementById('scriptURL');
+    if (urlInput) urlInput.value = savedURL;
+    // Show active state
+    var box = document.getElementById('setup-box');
+    if (box) {
+      box.innerHTML =
+        '<div style="text-align:center;padding:14px">' +
+          '<div style="font-size:26px;margin-bottom:6px">✅</div>' +
+          '<div style="font-size:13px;font-weight:700;color:#16a34a;margin-bottom:4px">Cloud Aktif!</div>' +
+          '<div style="font-size:11px;color:#7bafd4;margin-bottom:10px">Terhubung ke Google Sheets</div>' +
+          '<button onclick="resetScriptURL()" style="background:none;border:1px solid #2e4460;border-radius:6px;color:#4a6080;font-size:10px;padding:5px 12px;cursor:pointer;font-family:Plus Jakarta Sans,sans-serif">🔧 Ganti URL</button>' +
+        '</div>';
+    }
+  }
+});
+</script>
+</body>
+</html>
