@@ -225,6 +225,38 @@ function gambarRingkasan(box, semua){
   tampilkan(semua);
 }
 
+function muatPost(box, lengkap){
+  box.textContent = 'Memuat Post Opening…';
+  post({action:'me', postOpening:true, token:sesi.token}).then(function(r){
+    if(!r.ok){ box.textContent = r.message; return; }
+    if(!r.items){ box.textContent = 'Post Opening belum aktif di server.'; return; }
+    var list = r.items; box.textContent = '';
+    var mepet = function(p){ return p.sisa !== null && p.sisa >= 0 && p.sisa <= 14; };
+    var lewat = function(p){ return p.sisa !== null && p.sisa < 0; };
+    var hitung = el('div', 'grid');
+    [['Defect belum selesai', list.filter(function(p){ return p.defect; }).length, ''],
+     ['Defect lewat H+14', list.filter(function(p){ return p.telat > 0; }).length, 'merah'],
+     ['Retensi habis ≤ 14 hari', list.filter(mepet).length, 'kuning'],
+     ['Retensi lewat, belum ditutup', list.filter(lewat).length, 'merah']
+    ].forEach(function(s){
+      var c = el('div', 'card stat'); c.appendChild(el('strong', s[2], s[1])); c.appendChild(el('small', '', s[0])); hitung.appendChild(c);
+    });
+    box.appendChild(hitung);
+    var tampil = lengkap ? list : list.filter(mepet);
+    if(!lengkap && tampil.length) box.appendChild(el('h3', 'sec', 'Retensi segera habis'));
+    var urut = function(p){ return p.sisa === null ? 99999 : p.sisa < 0 ? 10000 - p.sisa : p.sisa; };
+    tampil.slice().sort(function(a, b){ return urut(a) - urut(b); }).forEach(function(p){
+      var c = el('div', 'card proj');
+      c.appendChild(el('strong', '', p.toko));
+      if(p.sisa !== null) c.appendChild(el('small', p.sisa < 0 ? 'merah' : p.sisa <= 14 ? 'kuning' : '',
+        p.sisa < 0 ? 'Retensi lewat ' + (-p.sisa) + ' hari' : 'Sisa retensi ' + p.sisa + ' hari'));
+      if(p.defect) c.appendChild(el('small', p.telat > 0 ? 'merah' : '', p.telat > 0 ? 'Defect telat ' + p.telat + ' hari' : 'Defect belum selesai'));
+      c.appendChild(el('small', '', 'SM: ' + p.sm));
+      box.appendChild(c);
+    });
+  }).catch(function(){ box.textContent = 'Gagal memuat Post Opening.'; });
+}
+
 function buka(id){
   var m = MENU.filter(function(x){ return x.id === id; })[0], isi = $('isi');
   $('judul').textContent = id === 'home' ? 'Halo, ' + sesi.user.nama : m.nama;
@@ -242,6 +274,8 @@ function buka(id){
     isi.appendChild(g);
     isi.appendChild(el('h3', 'sec', 'Ringkasan progres'));
     var box = el('div'); isi.appendChild(box); muatRingkasan(box);
+    isi.insertBefore(el('h3', 'sec', 'Post Opening'), isi.children[1]);
+    var po = el('div'); isi.insertBefore(po, isi.children[2]); muatPost(po, false);
   } else if(id === 'pin'){
     isi.innerHTML = '<form class="card" style="max-width:360px"><label>PIN lama</label><input type="password" inputmode="numeric" maxlength="6" required>'
       + '<label>PIN baru (6 angka)</label><input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>'
@@ -264,6 +298,7 @@ function buka(id){
       d.appendChild(a);
     } else d.innerHTML += '<small>Link belum diisi.</small>';
     isi.appendChild(d);
+    if(id === 'post'){ var daftar = el('div'); daftar.style.marginTop = '14px'; isi.appendChild(daftar); muatPost(daftar, true); }
   }
 }
 $('burger').onclick = function(){ $('side').classList.toggle('open'); };
