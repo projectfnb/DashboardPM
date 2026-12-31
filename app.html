@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FBI Project One</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap">
 <style>
 :root{--bg:#f4f6f9;--bg2:#fff;--card:#fff;--or:#e8701a;--nav:#24354b;--t1:#22344a;--t2:#687a91;--bd:#dfe4ea;--red:#c92a2a;--ok:#15803d}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -103,13 +104,52 @@ header{background:#fff}
 .semangat{background:#fff;color:var(--t1);border:1px solid var(--bd);border-left:6px solid var(--kuning)}
 .semangat small{color:var(--t2)}
 .bar i{background:var(--kuning)}
+/* v2: berwarna, satu skala huruf: 12 / 14 / 16 / 20 */
+:root{--bg:#f1f5f4;--or:#d9480f;--t1:#17303a;--t2:#60737b;--bd:#dde6e6}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:14px}
+h1,h2,h3,.semangat strong,.stat strong,.sapa strong,.card>strong{font-family:'Sora','Plus Jakarta Sans',sans-serif}
+header h2{font-size:20px}h3.sec{font-size:16px;color:var(--t1)}
+small,.card small{font-size:12px}.card>strong{font-size:16px}.tugas,.proj strong{font-size:14px}
+input,select,button{font-size:14px}
+#login{background:linear-gradient(140deg,#10414f,#17696a 55%,#ff8a5c);}
+.box{border:0;box-shadow:0 24px 60px #06232c66}
+h1 span{color:#ff6b4a}
+.sapa p{color:#17696a;font-weight:600}
+.btn,.btn.wide{background:linear-gradient(120deg,#ffb703,#ff7a3d);color:#3a1d05}
+aside{background:linear-gradient(180deg,#10414f,#0a2a35);border:0}
+aside button{color:#cfe3e4;font-size:12px}
+aside button.on{color:#fff;background:#ffffff1a}
+aside i{box-shadow:0 4px 10px #0004}
+aside button.on i{outline:2px solid #ffb703;outline-offset:2px}
+aside svg{stroke:#fff}
+.semangat{position:relative;overflow:hidden;background:linear-gradient(115deg,#10414f,#1f8a80);color:#fff;border:0;border-radius:18px;padding:22px 24px}
+.semangat:after{content:"";position:absolute;right:-30px;top:-50px;width:150px;height:150px;border-radius:50%;border:22px solid #ffb703cc}
+.semangat strong{display:block;font-size:20px;max-width:80%;position:relative}
+.card{border-radius:16px;box-shadow:0 4px 14px #10414f0f}
+.stat{border:0;color:#fff;background:linear-gradient(135deg,#2a9d8f,#17696a)}
+.stat:nth-child(2){background:linear-gradient(135deg,#ff7a5c,#d6402b)}
+.stat:nth-child(3){background:linear-gradient(135deg,#ffc43d,#e8890c)}
+.stat:nth-child(4){background:linear-gradient(135deg,#3b82c4,#1e4f85)}
+.stat:nth-child(5){background:linear-gradient(135deg,#475b63,#27363c)}
+.stat strong,.stat small{color:#fff!important}
+.bar i{background:linear-gradient(90deg,#2a9d8f,#ffb703)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;color:var(--t2)}
+.chip.on{background:#10414f;border-color:#10414f;color:#fff}
+.tugas input{accent-color:#2a9d8f}
+.masuk>#isi,.masuk>#frames{animation:masuk .28s ease-out}
+@keyframes masuk{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#frames{position:relative}
+#frames iframe{opacity:0;transition:opacity .25s}#frames iframe.siap{opacity:1}
+.muat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--t2);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
 <div id="login">
   <form class="box" id="form">
-    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="FBI Project One"><rect width="64" height="64" rx="16" fill="#ffc812"/><g fill="none" stroke="#2b2f36" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25 32 11l20 14"/><path d="M17 25v27h30V25"/><path d="M27 31l5-4v18M26 45h12" stroke-width="4.5"/></g></svg>
+    <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="FBI Project One"><rect width="64" height="64" rx="18" fill="#10414f"/><path d="M12 27 18 14h28l6 13z" fill="#fff"/><path d="M12 27c0 7 10 7 10 0 0 7 10 7 10 0 0 7 10 7 10 0 0 7 10 7 10 0z" fill="#ff6b4a"/><path d="M27.3 14h9.4l1.3 13H26z" fill="#ff6b4a"/><path d="M17 36v15h30V36" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="43" r="10" fill="#ffb703"/><path d="m29 40.5 3.8-3v11.5" fill="none" stroke="#10414f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <h1>FBI Project <span>One</span></h1>
     <p class="sub">Satu Tim, Satu Data, Satu Target</p>
     <div class="sapa"><strong id="sapaan"></strong><small id="tanggal"></small><p id="kata"></p></div>
@@ -129,7 +169,7 @@ header{background:#fff}
 <div id="app" hidden>
   <aside id="side"></aside>
   <main>
-    <header><button id="burger" aria-label="Menu">☰</button><svg class="logo kecil" viewBox="0 0 64 64" role="img" aria-label="FBI Project One"><rect width="64" height="64" rx="16" fill="#ffc812"/><g fill="none" stroke="#2b2f36" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 25 32 11l20 14"/><path d="M17 25v27h30V25"/><path d="M27 31l5-4v18M26 45h12" stroke-width="4.5"/></g></svg><h2 id="judul"></h2><span id="siapa"></span><a id="luar" target="_blank" rel="noopener" hidden>Buka di tab baru ↗</a></header>
+    <header><button id="burger" aria-label="Menu">☰</button><svg class="logo kecil" viewBox="0 0 64 64" role="img" aria-label="FBI Project One"><rect width="64" height="64" rx="18" fill="#10414f"/><path d="M12 27 18 14h28l6 13z" fill="#fff"/><path d="M12 27c0 7 10 7 10 0 0 7 10 7 10 0 0 7 10 7 10 0 0 7 10 7 10 0z" fill="#ff6b4a"/><path d="M27.3 14h9.4l1.3 13H26z" fill="#ff6b4a"/><path d="M17 36v15h30V36" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="43" r="10" fill="#ffb703"/><path d="m29 40.5 3.8-3v11.5" fill="none" stroke="#10414f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><h2 id="judul"></h2><span id="siapa"></span><a id="luar" target="_blank" rel="noopener" hidden>Buka di tab baru ↗</a></header>
     <div id="isi"></div>
     <div id="frames" hidden></div>
   </main>
@@ -161,7 +201,7 @@ var MENU = [
 // [warna awal, warna akhir, gambar]
 var IKON = {
   home  : ['#38bdf8','#2563eb','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>'],
-  dashpm: ['#a78bfa','#6d28d9','<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.4"/><path d="M7 14h.01M12 12h.01"/>'],
+  dashpm: ['#60a5fa','#1d4ed8','<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.4"/><path d="M7 14h.01M12 12h.01"/>'],
   siteho: ['#34d399','#047857','<circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21v4M17 12v3"/><circle cx="8" cy="12" r="1"/>'],
   weekly: ['#fbbf24','#ea580c','<rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3.5h6V5"/><path d="M8.5 16v-2M12 16v-5M15.5 16v-7"/>'],
   defect: ['#fb7185','#be123c','<path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 6L4 16.7 7.3 20l6.2-6.2a4.5 4.5 0 0 0 6-5.6l-3 3-3-.7-.7-3 3-3z"/>'],
@@ -261,7 +301,7 @@ function menuku(){ return MENU.filter(function(m){ return (!m.pm || sesi.user.ro
 function tombolMenu(id, nama, aksi){
   var b = document.createElement('button');
   var g = IKON[id];
-  b.innerHTML = '<i><svg viewBox="0 0 24 24">' + g[2] + '</svg></i><span></span>';
+  b.innerHTML = '<i style="background:linear-gradient(135deg,' + g[0] + ',' + g[1] + ')"><svg viewBox="0 0 24 24">' + g[2] + '</svg></i><span></span>';
   b.lastChild.textContent = nama; b.onclick = aksi; $('side').appendChild(b); return b;
 }
 function tampil(){
@@ -389,7 +429,36 @@ function ambil(k, kosong){ try{ return JSON.parse(localStorage.getItem(k)) || ko
 function taruh(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 // Tugas otomatis dari data laporan. prio kecil = paling mendesak.
-function tugasOtomatis(projects, items){
+var SITEHO_API = 'https://script.google.com/macros/s/AKfycbzSU7O9y-h3x5zB7h3LUHa9O_26OaEEKpagDM1mnyEbuuMjwrEEYG0mku1P1tJvW5e7og/exec';
+var MULAI = new Date(2027, 0, 1);
+function kunciNama(v){ return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
+function ambilSiteHO(){
+  return fetch(SITEHO_API).then(function(r){ return r.json(); }).then(function(r){
+    var d = r.data || (Array.isArray(r) ? r : []), h = d[0] || [], peta = {};
+    d.slice(1).forEach(function(baris){ // yang paling bawah = paling baru
+      var x = {}; h.forEach(function(n, i){ x[n] = baris[i]; });
+      var k = kunciNama(x.Proyek); if(k) peta[k] = x;
+    });
+    return { peta:peta };
+  }).catch(function(){ return { gagal:true }; });
+}
+function tugasSiteHO(projects, ho, tambah){
+  var pm = sesi.user.role === 'PM', ada = {};
+  projects.forEach(function(p){
+    var k = kunciNama(p.nama); ada[k] = true;
+    if(!ho[k] && new Date(p.opening) >= MULAI) tambah(3, 'Buat laporan Site Handover: ' + p.nama, p.sm, 'siteho');
+  });
+  Object.keys(ho).forEach(function(k){
+    var x = ho[k]; if(!(new Date(x.Opening || x['Tgl HO']) >= MULAI)) return;
+    var p = projects.filter(function(y){ return kunciNama(y.nama) === k; })[0];
+    if(!p && !pm) return;
+    if(!p) tambah(3, 'Belum ada Weekly Report: ' + x.Proyek, '', 'weekly');
+    var aksi = String(x['Next Action'] || '').split('|').map(function(a){ return a.trim(); }).filter(function(a){ return a && a !== '-'; });
+    aksi.forEach(function(a){ tambah(4, a + ' (' + x.Proyek + ')', p ? p.sm : '', 'siteho'); });
+  });
+}
+var ASAL = { siteho:'Site Handover', weekly:'Weekly', defect:'Defect', post:'Post Opening' };
+function tugasOtomatis(projects, items, ho){
   var pm = sesi.user.role === 'PM', hasil = [];
   function tambah(prio, teks, sm, menu){ hasil.push({ prio:prio, teks:teks, sm:sm || '', menu:menu }); }
   projects.forEach(function(p){
@@ -402,6 +471,7 @@ function tugasOtomatis(projects, items){
     if(p.sisa !== null && p.sisa < 0) tambah(5, 'Tutup retensi (lewat ' + (-p.sisa) + ' hari): ' + p.toko, p.sm, 'post');
     else if(p.sisa !== null && p.sisa <= 14) tambah(3, 'Siapkan penutupan retensi (sisa ' + p.sisa + ' hari): ' + p.toko, p.sm, 'post');
   });
+  tugasSiteHO(projects, ho, tambah);
   return hasil.sort(function(a, b){ return a.prio - b.prio; });
 }
 
@@ -420,10 +490,19 @@ function gambarTodo(box, dataRingkasan, dataPost){
 
   oto.appendChild(el('strong', '', 'Dari data laporan'));
   var isiOto = el('div'); oto.appendChild(isiOto); isiOto.appendChild(el('small', '', 'Memuat…'));
-  Promise.all([dataRingkasan, dataPost]).then(function(h){
+  Promise.all([dataRingkasan, dataPost, ambilSiteHO()]).then(function(h){
     isiOto.textContent = '';
     if(!h[0].projects || !h[1].items){ isiOto.appendChild(el('small', 'merah', h[0].message || h[1].message || 'Data belum bisa dimuat.')); return; }
-    var semua = tugasOtomatis(h[0].projects, h[1].items), daftar = el('div'), batas = 6, pilih = null;
+    var semua = tugasOtomatis(h[0].projects, h[1].items, h[2].peta || {}), daftar = el('div'), batas = 8, pilih = null, asal = '';
+    if(h[2].gagal) isiOto.appendChild(el('small', 'merah', 'Data Site Handover belum bisa dimuat.'));
+    var chip = el('div', 'chips');
+    [''].concat(Object.keys(ASAL)).forEach(function(a){
+      var n = semua.filter(function(x){ return !a || x.menu === a; }).length;
+      var b = el('button', 'chip' + (a ? '' : ' on'), (a ? ASAL[a] : 'Semua') + ' ' + n); b.type = 'button';
+      b.onclick = function(){ asal = a; chip.querySelectorAll('.chip').forEach(function(y){ y.classList.toggle('on', y === b); }); isi(); };
+      chip.appendChild(b);
+    });
+    isiOto.appendChild(chip);
     if(pm){
       pilih = el('select'); pilih.add(new Option('Semua SM', ''));
       semua.map(function(x){ return x.sm; }).filter(function(v, i, a){ return v && a.indexOf(v) === i; }).sort()
@@ -433,12 +512,12 @@ function gambarTodo(box, dataRingkasan, dataPost){
     isiOto.appendChild(daftar);
     function isi(){
       daftar.textContent = '';
-      var list = semua.filter(function(x){ return !pilih || !pilih.value || x.sm === pilih.value; });
+      var list = semua.filter(function(x){ return (!pilih || !pilih.value || x.sm === pilih.value) && (!asal || x.menu === asal); });
       var k = 'cek_' + kunci, cek = ambil(k, {});
       if(cek.tanggal !== hariIni()) cek = { tanggal:hariIni(), isi:{} };
       if(!list.length) daftar.appendChild(el('small', 'hijau', 'Tidak ada tugas mendesak. Mantap!'));
       list.slice(0, batas).forEach(function(x){
-        var r = baris(x.teks, pm && x.sm ? 'SM: ' + x.sm : '', cek.isi[x.teks], function(v){ cek.isi[x.teks] = v; taruh(k, cek); });
+        var r = baris(x.teks, ASAL[x.menu] + (pm && x.sm ? ' · SM: ' + x.sm : ''), cek.isi[x.teks], function(v){ cek.isi[x.teks] = v; taruh(k, cek); });
         var b = el('button', 'ke', 'Buka'); b.type = 'button'; b.onclick = function(){ pergi(x.menu); }; r.appendChild(b);
         daftar.appendChild(r);
       });
@@ -472,10 +551,36 @@ function gambarTodo(box, dataRingkasan, dataPost){
   isiPunya();
 }
 
+// Halaman dari GitHub yang sama bisa diseragamkan dari sini. Defect (Apps Script) tidak bisa.
+function seragamkan(f, id){
+  var d; try{ d = f.contentDocument; if(!d || !d.head) return; }catch(e){ return; }
+  var css = '@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Sora:wght@600;700;800&display=swap");'
+    + 'body,button,input,select,textarea,div,span,td,th,label,a,p{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}'
+    + '.step-tabs,.steps{display:flex!important;gap:6px!important;padding:8px!important;background:#fff!important;border:0!important;overflow-x:auto}'
+    + '.step-tab,.step-btn{font-size:13px!important;font-weight:700!important;padding:9px 14px!important;border-radius:999px!important;border:0!important;background:#eef2f3!important;color:#4b5b63!important;white-space:nowrap;transition:background .2s,color .2s}'
+    + '.step-tab.active,.step-btn.active{background:#10414f!important;color:#fff!important}'
+    + '#theme-toggle-btn,#themeBtn{display:none!important}';
+  if(id === 'weekly') css += ':root,[data-theme="light"]{--font:"Plus Jakarta Sans",sans-serif;--mono:"Plus Jakarta Sans",sans-serif;--accent:#d9480f}body{zoom:1.08}';
+  if(id === 'siteho') css += // halaman ini aslinya gelap: ditimpa jadi terang
+      'body{background:#f1f5f4!important;color:#17303a!important;zoom:1.05}.header{display:block;background:#fff!important;border-bottom:1px solid #dde6e6!important;padding:2px!important}.header .logo-row{display:none!important}'
+    + '.steps{flex-wrap:wrap}.step-btn{flex:0 0 auto!important;min-width:0!important}'
+    + '.subsec,.photo-upload-section,.wa-wrap,.photo-box,[style*="#0f1e30"],[style*="#0a1628"],[style*="#0d1b2a"]{background:#fff!important;border-color:#dde6e6!important}'
+    + 'input,textarea,select,.photo-slot,.toggle-btn,[style*="#1e2a3a"],[style*="#1a2a3a"],[style*="#1e3450"]{background:#f7faf9!important;color:#17303a!important;border-color:#cddada!important}'
+    + 'input::placeholder,textarea::placeholder{color:#93a5aa!important}'
+    + '.fl,.subsec-title,.photo-upload-title,.photo-slot-label,.photo-slot-caption,.dyn-num,.add-btn,.wa-meta,[style*="#7bafd4"],[style*="#4a6080"]{color:#4f6b74!important}'
+    + '[style*="color:white"],[style*="color:#c8d8e8"],[style*="color: white"]{color:#17303a!important}'
+    + '.sec-title,.photo-count-badge{color:#b45309!important}.btn-next,.btn-ghost{background:#fff!important;color:#10414f!important;border-color:#10414f!important}.btn-gold{background:#ffb703!important}'
+    + '.toggle-btn.sel-yes{background:#dcfce7!important;color:#166534!important;border-color:#16a34a!important}.toggle-btn.sel-no{background:#fee2e2!important;color:#991b1b!important;border-color:#dc2626!important}.toggle-btn.sel-alt{background:#dbeafe!important;color:#1e40af!important}'
+    + '.wa-bubble{background:#dcf8c6!important}.wa-text{color:#17303a!important}.photo-title,.photo-list{color:#166534!important}'
+    + '[style*="#2a1010"]{background:#fef2f2!important;border-color:#fecaca!important}[style*="#fca5a5"]{color:#991b1b!important}[style*="#0f2a14"]{background:#f0fdf4!important;border-color:#bbf7d0!important}[style*="#86efac"]{color:#166534!important}';
+  var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
+}
+
 function buka(id){
   var m = MENU.filter(function(x){ return x.id === id; })[0], isi = $('isi');
   var dalam = DI_DALAM.indexOf(id) >= 0;
-  $('judul').textContent = id === 'home' ? 'Halo, ' + sesi.user.nama : m.nama;
+  var muka = $('isi').parentNode; muka.classList.remove('masuk'); void muka.offsetWidth; muka.classList.add('masuk');
+  $('judul').textContent = id === 'home' ? 'Hai Bro, ' + sesi.user.nama + ' 👋' : m.nama;
   document.querySelectorAll('aside button[data-id]').forEach(function(b){ b.classList.toggle('on', b.dataset.id === id); });
   isi.innerHTML = ''; isi.hidden = dalam; $('frames').hidden = !dalam;
   $('luar').hidden = !dalam; if(dalam) $('luar').href = LINKS[id];
@@ -483,12 +588,17 @@ function buka(id){
     // dibuat sekali lalu disembunyikan, supaya isian form tidak hilang saat pindah menu
     if(!frames[id]){
       var f = document.createElement('iframe');
-      f.title = m.nama; f.allow = 'camera; geolocation; clipboard-write'; f.src = LINKS[id];
+      f.title = m.nama; f.allow = 'camera; geolocation; clipboard-write';
+      try{ localStorage.setItem('sm_theme', 'light'); localStorage.setItem('pm26theme', 'light'); }catch(e){}
+      var muat = el('div', 'muat', 'Membuka ' + m.nama + '…'); muat.dataset.id = id; $('frames').appendChild(muat);
+      f.onload = function(){ seragamkan(f, id); muat.remove(); f.classList.add('siap'); };
+      f.src = LINKS[id];
       $('frames').appendChild(f); frames[id] = f;
     }
     Object.keys(frames).forEach(function(k){ frames[k].hidden = k !== id; });
+    $('frames').querySelectorAll('.muat').forEach(function(x){ x.hidden = x.dataset.id !== id; });
   } else if(id === 'home'){
-    var kata = el('div', 'semangat'); kata.appendChild(el('small', '', 'Semangat hari ini')); kata.appendChild(el('strong', '', semangat())); isi.appendChild(kata);
+    var kata = el('div', 'semangat'); kata.appendChild(el('strong', '', semangat())); isi.appendChild(kata);
     var dataR = post({action:'me', ringkasan:true, token:sesi.token}), dataP = ambilPost();
     isi.appendChild(el('h3', 'sec', 'To Do List'));
     var td = el('div'); isi.appendChild(td); gambarTodo(td, dataR, dataP);
