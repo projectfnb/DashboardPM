@@ -1086,6 +1086,55 @@ table{font-size:12px}
 </div>
 
 <script>
+/* Kunci Dashboard PM: hanya PM / Master yang login. */
+(function(){
+  var API='https://script.google.com/macros/s/AKfycbzP0ejKcJOBhVcXwLKRe2HnMWSf78i9iHt1CePYGzf-2p1UohF8iaKxPsYNNs3JNHZhRg/exec';
+  var asli=window.fetch.bind(window), token='';
+  try{ token=localStorage.getItem('pm_token')||''; }catch(e){}
+  function simpan(t){ token=t; try{ t?localStorage.setItem('pm_token',t):localStorage.removeItem('pm_token'); }catch(e){} }
+  function tunggu(){ return new Promise(function(){}); } // jangan sampai tampil data demo
+
+  window.fetch=function(url,opt){
+    if(typeof url!=='string' || url.indexOf(API)!==0 || (opt&&opt.method==='POST') || /action=(getTeam|getMaintenance)/.test(url)) return asli(url,opt);
+    if(!token){ login(); return tunggu(); }
+    return asli(url+(url.indexOf('?')>=0?'&':'?')+'token='+encodeURIComponent(token),opt).then(function(r){
+      return r.clone().json().then(function(j){
+        if(j && j.auth===false){ simpan(''); login('Sesi habis, login lagi.'); return tunggu(); }
+        return r;
+      },function(){ return r; });
+    });
+  };
+
+  function el(tag,css,teks){ var x=document.createElement(tag); x.style.cssText=css; if(teks) x.textContent=teks; return x; }
+  function login(pesan){
+    if(document.getElementById('kunci')) return;
+    if(!document.body){ document.addEventListener('DOMContentLoaded',function(){ login(pesan); }); return; }
+    var latar=el('div','position:fixed;inset:0;z-index:2147483647;background:#0f172a;display:flex;align-items:center;justify-content:center;padding:20px;font-family:sans-serif');
+    latar.id='kunci';
+    var f=el('form','width:100%;max-width:320px;background:#fff;color:#0f172a;border-radius:14px;padding:22px');
+    var gaya='display:block;width:100%;box-sizing:border-box;margin:10px 0;padding:12px;font-size:16px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;color:#0f172a';
+    var nama=el('select',gaya), pin=el('input',gaya), btn=el('button',gaya+';background:#0f766e;color:#fff;border:0;font-weight:bold','Masuk');
+    var msg=el('div','color:#b91c1c;font-size:14px;min-height:18px',pesan||'');
+    pin.type='password'; pin.inputMode='numeric'; pin.maxLength=6; pin.placeholder='PIN 6 angka';
+    f.appendChild(el('h3','margin:0 0 4px','Dashboard PM'));
+    [nama,pin,btn,msg].forEach(function(x){ f.appendChild(x); });
+    latar.appendChild(f); document.body.appendChild(latar);
+    function isi(list){ nama.textContent=''; list.concat('Master').forEach(function(n){ var o=el('option','',n); o.value=n; nama.appendChild(o); }); }
+    isi(['Maulidin','Dede Sulaiman']);
+    asli(API+'?action=getTeam').then(function(r){return r.json();}).then(function(j){ if(j.pms&&j.pms.length) isi(j.pms.map(function(p){return p.nama;})); }).catch(function(){});
+    f.onsubmit=function(ev){
+      ev.preventDefault(); btn.disabled=true; msg.textContent='Memeriksa...';
+      asli(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({action:'login',role:'PM',nama:nama.value,pin:pin.value})})
+        .then(function(r){return r.json();})
+        .then(function(j){ if(j.ok){ simpan(j.token); location.reload(); } else { msg.textContent=j.message||'Gagal login.'; btn.disabled=false; } })
+        .catch(function(){ msg.textContent='Tidak bisa menghubungi server.'; btn.disabled=false; });
+    };
+  }
+  if(!token) login();
+})();
+</script>
+
+<script>
 let GAS='', raw=[], fil=[], filAll=[];
 // [v31] filArsip = SEMUA project berstatus Selesai (permanen, utk modal Arsip).
 // filOpeningMingguIni = subset filArsip yg tgl openingnya jatuh di minggu berjalan (Senin-Minggu).
@@ -1236,7 +1285,7 @@ window.addEventListener('DOMContentLoaded',()=>{
   }
   setHdrHeight(); window.addEventListener('resize',setHdrHeight);
   setTimeout(setHdrHeight,400); setTimeout(setHdrHeight,1200);
-  GAS=localStorage.getItem('pm26')||DEFAULT_GAS;
+  GAS=DEFAULT_GAS;
   if(!localStorage.getItem('pm26')) localStorage.setItem('pm26',GAS);
   setTimeout(()=>{ GAS?fetchGAS():(hideLoad(),showSettings()); },600);
 
