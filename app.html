@@ -99,6 +99,7 @@ var MENU = [
   { id:'defect', nama:'Defect List',   ket:'Temuan dan perbaikan' },
   { id:'post',   nama:'Post Opening',  ket:'Pantauan setelah opening' },
   { id:'dashpm', nama:'Dashboard PM',  ket:'Progress semua project', pm:true },
+  { id:'reset',  nama:'Reset PIN SM/PM', master:true },
   { id:'pin',    nama:'Ganti PIN' }
 ];
 
@@ -115,7 +116,7 @@ function post(body){
 function isiNama(){
   var s = $('nama'); s.innerHTML = '';
   if(!team) return;
-  (role === 'PM' ? team.pms : team.sms).forEach(function(x){ s.add(new Option(x.nama, x.nama)); });
+  (role === 'PM' ? team.pms.concat({nama:'Master'}) : team.sms).forEach(function(x){ s.add(new Option(x.nama, x.nama)); });
 }
 
 function mulai(){
@@ -150,7 +151,8 @@ $('form').onsubmit = function(e){
   }).catch(function(){ $('masuk').disabled = false; $('msg').textContent = 'Koneksi gagal, coba lagi.'; });
 };
 
-function menuku(){ return MENU.filter(function(m){ return !m.pm || sesi.user.role === 'PM'; }); }
+function master(){ return sesi.user.role === 'PM' && sesi.user.nama === 'Master'; }
+function menuku(){ return MENU.filter(function(m){ return (!m.pm || sesi.user.role === 'PM') && (!m.master || master()); }); }
 
 function tampil(){
   $('login').hidden = true; $('app').hidden = false;
@@ -290,6 +292,27 @@ function buka(id){
     var box = el('div'); isi.appendChild(box); muatRingkasan(box);
     isi.insertBefore(el('h3', 'sec', 'Post Opening'), isi.children[1]);
     var po = el('div'); isi.insertBefore(po, isi.children[2]); muatPost(po, false);
+  } else if(id === 'reset'){
+    var fr = el('form', 'card'); fr.style.maxWidth = '360px';
+    fr.appendChild(el('small', '', 'Untuk yang lupa PIN. PIN baru tampil sekali di sini, PIN lama langsung tidak berlaku.'));
+    var siapa = el('select'); siapa.style.margin = '12px 0';
+    var daftarUser = team.sms.map(function(x){ return {role:'SM', nama:x.nama}; }).concat(team.pms.map(function(x){ return {role:'PM', nama:x.nama}; }));
+    daftarUser.forEach(function(x, i){ siapa.add(new Option(x.role + ' · ' + x.nama, i)); });
+    var tombol = el('button', 'btn wide', 'Buat PIN baru'), hasil = el('p', 'msg');
+    [siapa, tombol, hasil].forEach(function(x){ fr.appendChild(x); });
+    fr.onsubmit = function(e){
+      e.preventDefault();
+      var x = daftarUser[siapa.value];
+      if(!confirm('Reset PIN ' + x.nama + '?')) return;
+      tombol.disabled = true; hasil.textContent = 'Memproses…';
+      post({action:'me', resetPin:x, token:sesi.token}).then(function(r){
+        tombol.disabled = false;
+        hasil.style.color = r.ok && r.pin ? 'var(--ok)' : 'var(--red)';
+        hasil.textContent = r.ok && r.pin ? 'PIN baru ' + r.nama + ': ' + r.pin : (r.message || 'Reset belum aktif di server.');
+      }).catch(function(){ tombol.disabled = false; hasil.textContent = 'Koneksi gagal.'; });
+    };
+    siapa.onchange = function(){ hasil.textContent = ''; };
+    isi.appendChild(fr);
   } else if(id === 'pin'){
     isi.innerHTML = '<form class="card" style="max-width:360px"><label>PIN lama</label><input type="password" inputmode="numeric" maxlength="6" required>'
       + '<label>PIN baru (6 angka)</label><input type="password" inputmode="numeric" maxlength="6" pattern="[0-9]{6}" required>'
