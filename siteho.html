@@ -954,7 +954,7 @@ function copyWA() {
 }
 
 // ===== GOOGLE SHEETS INTEGRATION =====
-var SCRIPT_URL = localStorage.getItem('siteho_script_url_fnbid') || 'https://script.google.com/macros/s/AKfycbzSU7O9y-h3x5zB7h3LUHa9O_26OaEEKpagDM1mnyEbuuMjwrEEYG0mku1P1tJvW5e7og/exec';
+var SCRIPT_URL = localStorage.getItem('siteho_script_url_v2') || 'https://script.google.com/macros/s/AKfycbyHg7E_iIyBECWnFTUS_bn2YeymEYvpKHrAaXh_OoNmTzrgft1U2Hmrg0ismbFAWazR/exec';
 
 // Sesi login dari FBI Project One (tab yang sama)
 function tokenLogin() {
@@ -969,7 +969,7 @@ function saveScriptURL() {
     alert('URL tidak valid. Harus dimulai dengan https://script.google.com/'); return;
   }
   SCRIPT_URL = url;
-  localStorage.setItem('siteho_script_url_fnbid', url);
+  localStorage.setItem('siteho_script_url_v2', url);
   var box = document.getElementById('setup-box');
   if (box) {
     box.innerHTML =
@@ -984,7 +984,7 @@ function saveScriptURL() {
 }
 
 function resetScriptURL() {
-  localStorage.removeItem('siteho_script_url_fnbid');
+  localStorage.removeItem('siteho_script_url_v2');
   SCRIPT_URL = '';
   location.reload();
 }
@@ -1350,7 +1350,7 @@ document.addEventListener('DOMContentLoaded', function() {
   renderDynamic();
 
   // Load saved script URL
-  var savedURL = localStorage.getItem('siteho_script_url_fnbid');
+  var savedURL = localStorage.getItem('siteho_script_url_v2');
   if (savedURL) {
     SCRIPT_URL = savedURL;
     // Pre-fill input if visible
