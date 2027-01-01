@@ -432,7 +432,7 @@ function ambil(k, kosong){ try{ return JSON.parse(localStorage.getItem(k)) || ko
 function taruh(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
 
 // Tugas otomatis dari data laporan. prio kecil = paling mendesak.
-var SITEHO_API = 'https://script.google.com/macros/s/AKfycbzSU7O9y-h3x5zB7h3LUHa9O_26OaEEKpagDM1mnyEbuuMjwrEEYG0mku1P1tJvW5e7og/exec';
+var SITEHO_API = 'https://script.google.com/macros/s/AKfycbyHg7E_iIyBECWnFTUS_bn2YeymEYvpKHrAaXh_OoNmTzrgft1U2Hmrg0ismbFAWazR/exec';
 var MULAI = new Date(2027, 0, 1);
 function kunciNama(v){ return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function ambilSiteHO(){
