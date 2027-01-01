@@ -631,6 +631,9 @@ button.stat{cursor:pointer}
   gap:14px;
   align-items:start;
 }
+@media(min-width:900px){
+  .dua{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}
+}
 .dua>.card{padding:16px 18px}
 .card-head{
   display:flex;
@@ -1860,17 +1863,17 @@ function buka(id, paksa){
     kata.appendChild(el('strong', '', semangat()));
     wrap.appendChild(kata);
 
+    var blkTd = el('div', 'blk');
+    blkTd.appendChild(el('h3', 'sec', 'To Do List'));
+    var td = el('div'); blkTd.appendChild(td); wrap.appendChild(blkTd);
+    gambarTodo(td, sumber);
+
     var blkR = el('div', 'blk');
     var headR = el('div', 'sec-head');
     headR.appendChild(el('h3', 'sec', 'Ringkasan progres'));
     blkR.appendChild(headR);
     var box = el('div'); blkR.appendChild(box); wrap.appendChild(blkR);
     muatRingkasan(box, sumber.ringkasan, headR);
-
-    var blkTd = el('div', 'blk');
-    blkTd.appendChild(el('h3', 'sec', 'To Do List'));
-    var td = el('div'); blkTd.appendChild(td); wrap.appendChild(blkTd);
-    gambarTodo(td, sumber);
 
     var blkPo = el('div', 'blk');
     blkPo.appendChild(el('h3', 'sec', 'Post Opening/KPI'));
