@@ -79,6 +79,7 @@ textarea{resize:vertical;line-height:1.6}
 .photo-slot-caption{font-size:9px;color:#7bafd4;text-align:center;margin-top:5px;padding:0 2px;line-height:1.3}
 .photo-count-badge{font-size:10px;color:#d4a017;font-weight:700;margin-bottom:8px}
 </style>
+<style>#setup-box{display:none !important}</style>
 </head>
 <body>
 
@@ -1121,6 +1122,19 @@ function loadHistori() {
     });
 }
 
+// Tanggal dari Sheet bisa berupa ISO atau teks "29/12/2026, 10.31.00"
+function tglRapi(v, pakaiJam) {
+  if (!v) return '-';
+  var s = String(v), d = null;
+  var m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:,?\s+(\d{1,2})[.:](\d{2}))?/);
+  if (m) d = new Date(Date.UTC(+m[3], +m[2] - 1, +m[1], +(m[4] || 12) - 7, +(m[5] || 0)));
+  else if (/^\d{4}-\d{2}-\d{2}/.test(s)) d = new Date(s);
+  if (!d || isNaN(d.getTime())) return s;
+  var o = { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Jakarta' };
+  if (pakaiJam) { o.hour = '2-digit'; o.minute = '2-digit'; }
+  return d.toLocaleString('id-ID', o);
+}
+
 function renderHistori(data) {
   var el = document.getElementById('histori-list');
   if (!el) return;
@@ -1144,14 +1158,14 @@ function renderHistori(data) {
     var r = {};
     headers.forEach(function(h, j) { r[h] = row[j] || ''; });
 
-    var ts = r['Timestamp'] ? new Date(r['Timestamp']).toLocaleDateString('id-ID', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '-';
+    var ts = tglRapi(r['Timestamp'], true);
     var proyek     = r['Proyek']      || '-';
     var brand      = r['Brand']       || '-';
     var lokasi     = r['Lokasi']      || '-';
     var kontraktor = r['Kontraktor']  || '-';
     var picFBI     = r['PIC FBI']     || '-';
-    var tglHO      = r['Tgl HO']      || '-';
-    var opening    = r['Opening']     || '-';
+    var tglHO      = tglRapi(r['Tgl HO']);
+    var opening    = tglRapi(r['Opening'] || r['Tgl Opening']);
     var unit       = r['Unit/Lot']    || '-';
     var luas       = r['Luas Store (m2)'] ? r['Luas Store (m2)'] + ' m²' : '-';
 
