@@ -956,6 +956,11 @@ function copyWA() {
 // ===== GOOGLE SHEETS INTEGRATION =====
 var SCRIPT_URL = localStorage.getItem('siteho_script_url_fnbid') || 'https://script.google.com/macros/s/AKfycbzSU7O9y-h3x5zB7h3LUHa9O_26OaEEKpagDM1mnyEbuuMjwrEEYG0mku1P1tJvW5e7og/exec';
 
+// Sesi login dari FBI Project One (tab yang sama)
+function tokenLogin() {
+  try { return JSON.parse(sessionStorage.getItem('hub')).token || ''; } catch (e) { return ''; }
+}
+
 function saveScriptURL() {
   var input = document.getElementById('scriptURL');
   if (!input || !input.value.trim()) { alert('URL tidak boleh kosong!'); return; }
@@ -1051,6 +1056,7 @@ function saveReport() {
   if (status) status.textContent = '';
 
   var data = collectData();
+  data.token = tokenLogin();
 
   fetch(SCRIPT_URL, {
     method: 'POST',
@@ -1091,9 +1097,13 @@ function loadHistori() {
   if (statusEl) { statusEl.style.display = 'block'; statusEl.innerHTML = '<div style="font-size:24px;margin-bottom:6px">⏳</div>Memuat histori dari Google Sheets...'; }
   if (listEl)   listEl.innerHTML = '';
 
-  fetch(SCRIPT_URL)
+  fetch(SCRIPT_URL + '?token=' + encodeURIComponent(tokenLogin()))
     .then(function(r) { return r.json(); })
     .then(function(res) {
+      if (res.status === 'error') {
+        if (statusEl) { statusEl.style.display = 'block'; statusEl.textContent = res.message || 'Gagal memuat histori.'; }
+        return;
+      }
       if (statusEl) statusEl.style.display = 'none';
       if (actEl)    actEl.style.display = 'block';
       var rows = res.data || (Array.isArray(res) ? res : []);
