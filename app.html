@@ -190,6 +190,7 @@ var LINKS = {
 var MENU = [
   { id:'home',   nama:'Beranda' },
   { id:'dashpm', nama:'Dashboard PM',      pm:true },
+  { id:'prefit', nama:'Pre-Fitout' },
   { id:'siteho', nama:'Site Handover' },
   { id:'weekly', nama:'Weekly Report' },
   { id:'defect', nama:'Defect' },
@@ -201,6 +202,7 @@ var MENU = [
 // [warna awal, warna akhir, gambar]
 var IKON = {
   home  : ['#38bdf8','#2563eb','<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/><path d="M10 20v-5h4v5"/>'],
+  prefit: ['#2dd4bf','#0f766e','<rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3.5h6V5M8 11l1.5 1.5L12 10M8 17l1.5 1.5L12 16M14.5 12H16M14.5 18H16"/>'],
   dashpm: ['#60a5fa','#1d4ed8','<path d="M4 18a8 8 0 1 1 16 0"/><path d="M12 18l4-6"/><circle cx="12" cy="18" r="1.4"/><path d="M7 14h.01M12 12h.01"/>'],
   siteho: ['#34d399','#047857','<circle cx="8" cy="12" r="4.5"/><path d="M12.5 12H21v4M17 12v3"/><circle cx="8" cy="12" r="1"/>'],
   weekly: ['#fbbf24','#ea580c','<rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3.5h6V5"/><path d="M8.5 16v-2M12 16v-5M15.5 16v-7"/>'],
@@ -244,7 +246,8 @@ var SEMANGAT = [
   'Opening yang lancar adalah hasil persiapan yang sabar.'
 ];
 var PENDEK = { reset:'Reset PIN', post:'Post Opening / KPI' };
-var DI_DALAM = ['weekly','siteho','defect','dashpm']; // tampil di dalam aplikasi
+LINKS.prefit = LINKS.weekly + '?menu=prefit'; // halaman Weekly, hanya bagian Pre-Fitout
+var DI_DALAM = ['prefit','weekly','siteho','defect','dashpm']; // tampil di dalam aplikasi
 var role = 'SM', team = null, sesi = null, frames = {};
 // Dashboard PM memakai login yang sama; dibersihkan kalau yang masuk SM atau keluar.
 function tokenDashboard(t){ try{ t ? localStorage.setItem('pm_token', t) : localStorage.removeItem('pm_token'); }catch(e){} }
@@ -469,8 +472,17 @@ function ambilDefect(){
   return fetch(LINKS.defect + '?action=ringkas').then(function(r){ return r.json(); })
     .then(function(r){ return r.ok ? r.items : null; }).catch(function(){ return null; });
 }
-var ASAL = { siteho:'Site Handover', weekly:'Weekly', defect:'Defect', post:'Post Opening' };
-function tugasOtomatis(projects, items, ho, daftar, defect){
+var ASAL = { prefit:'Pre-Fitout', siteho:'Site Handover', weekly:'Weekly', defect:'Defect', post:'Post Opening' };
+function ambilPrefit(){
+  return get('getPrefitout&token=' + encodeURIComponent(sesi.token)).then(function(r){
+    if(!r.ok || !r.data) return {};
+    var senin = new Date(); senin.setHours(0,0,0,0); senin.setDate(senin.getDate() - ((senin.getDay() + 6) % 7));
+    var peta = {};
+    r.data.forEach(function(x){ if(new Date(x.Timestamp) >= senin) peta[kunciNama(x['Nama Project'])] = true; });
+    return peta;
+  }).catch(function(){ return {}; });
+}
+function tugasOtomatis(projects, items, ho, daftar, defect, prefit){
   var pm = sesi.user.role === 'PM', hasil = [];
   function tambah(prio, teks, sm, menu){ hasil.push({ prio:prio, teks:teks, sm:sm || '', menu:menu }); }
   var lapor = {}; projects.forEach(function(p){ lapor[kunciNama(p.nama)] = p; });
@@ -481,6 +493,8 @@ function tugasOtomatis(projects, items, ho, daftar, defect){
   var berjalan = daftar.filter(function(d){ return !d.aktualOpening; }), hariIniD = new Date();
   berjalan.forEach(function(d){
     var k = kunciNama(d.namaProject), r = lapor[k];
+    var h = d.spkStart ? Math.ceil((new Date(d.spkStart) - hariIniD) / 86400000) : 0;
+    if(h > 0 && !prefit[k]) tambah(h <= 7 ? 1 : 3, (pm ? 'Ingatkan isi Pre-Fitout: ' : 'Isi Pre-Fitout: ') + d.namaProject + ' (SPK mulai H-' + h + ')', d.sm, 'prefit');
     if(!ho[k]) tambah(3, 'Buat laporan Site Handover: ' + d.namaProject, d.sm, 'siteho');
     if((!d.spkStart || new Date(d.spkStart) <= hariIniD) && !(r && r.mingguIni))
       tambah(3, (pm ? 'Ingatkan isi Weekly Report: ' : 'Isi Weekly Report: ') + d.namaProject, d.sm, 'weekly');
@@ -519,10 +533,10 @@ function gambarTodo(box, dataRingkasan, dataPost){
 
   oto.appendChild(el('strong', '', 'Dari data laporan'));
   var isiOto = el('div'); oto.appendChild(isiOto); isiOto.appendChild(el('small', '', 'Memuat…'));
-  Promise.all([dataRingkasan, dataPost, ambilSiteHO(), daftarProjek(), ambilDefect()]).then(function(h){
+  Promise.all([dataRingkasan, dataPost, ambilSiteHO(), daftarProjek(), ambilDefect(), ambilPrefit()]).then(function(h){
     isiOto.textContent = '';
     if(!h[0].projects || !h[1].items){ isiOto.appendChild(el('small', 'merah', h[0].message || h[1].message || 'Data belum bisa dimuat.')); return; }
-    var semua = tugasOtomatis(h[0].projects, h[1].items, h[2].peta || {}, h[3], h[4]), daftar = el('div'), batas = 8, pilih = null, asal = '';
+    var semua = tugasOtomatis(h[0].projects, h[1].items, h[2].peta || {}, h[3], h[4], h[5]), daftar = el('div'), batas = 8, pilih = null, asal = '';
     if(h[2].gagal) isiOto.appendChild(el('small', 'merah', 'Data Site Handover belum bisa dimuat.'));
     var chip = el('div', 'chips');
     [''].concat(Object.keys(ASAL)).forEach(function(a){
@@ -589,7 +603,9 @@ function seragamkan(f, id){
     + '.step-tab,.step-btn{font-size:13px!important;font-weight:700!important;padding:9px 14px!important;border-radius:999px!important;border:0!important;background:#eef2f3!important;color:#4b5b63!important;white-space:nowrap;transition:background .2s,color .2s}'
     + '.step-tab.active,.step-btn.active{background:#10414f!important;color:#fff!important}'
     + '#theme-toggle-btn,#themeBtn{display:none!important}';
-  if(id === 'weekly') css += ':root,[data-theme="light"]{--font:"Plus Jakarta Sans",sans-serif;--mono:"Plus Jakarta Sans",sans-serif;--accent:#d9480f}body{zoom:1.08}';
+  if(id === 'weekly') css += '#tab-6{display:none!important}';
+  if(id === 'prefit') css += '.step-tabs,.app-header,.top-progress{display:none!important}.step-content:not(#tab-content-6){display:none!important}#tab-content-6{display:block!important}';
+  if(id === 'weekly' || id === 'prefit') css += ':root,[data-theme="light"]{--font:"Plus Jakarta Sans",sans-serif;--mono:"Plus Jakarta Sans",sans-serif;--accent:#d9480f}body{zoom:1.08}';
   if(id === 'siteho') css += // halaman ini aslinya gelap: ditimpa jadi terang
       '.content,.header-inner{max-width:none!important}.fg{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}.steps{justify-content:center}'
     + 'body{background:#f1f5f4!important;color:#17303a!important;zoom:1.05}.header{display:block;background:#fff!important;border-bottom:1px solid #dde6e6!important;padding:2px!important}.header .logo-row{display:none!important}'
@@ -606,21 +622,47 @@ function seragamkan(f, id){
   var st = d.createElement('style'); st.textContent = css; d.head.appendChild(st);
 }
 
+function aturSM(f, nama){
+  var d = f.contentDocument, w = f.contentWindow;
+  var t = team.sms.filter(function(x){ return x.nama === nama; })[0];
+  var pm = t && team.pms.filter(function(x){ return x.kode === t.pm; })[0];
+  var pmSel = d.getElementById('pmSel'), smSel = d.getElementById('namaSMSel');
+  if(!pm || !pmSel || !smSel) return null;
+  if(d.getElementById('namaSM').value !== nama){
+    pmSel.value = pm.nama; w.handlePMSel(pmSel);
+    if(![].some.call(smSel.options, function(o){ return o.value === nama; })) smSel.add(new w.Option(nama, nama));
+    smSel.value = nama; w.handleSMSel(smSel);
+  }
+  return { pm:pm, pmSel:pmSel, smSel:smSel };
+}
+function isiPrefit(f){
+  var d = f.contentDocument, w = f.contentWindow, sm = sesi.user.role === 'SM';
+  var isi = d.getElementById('tab-content-6'); if(!isi) return;
+  var buka = function(){ w.goTab(6); };
+  if(sm){
+    var n = 0, jam = setInterval(function(){
+      if(f.contentDocument !== d || n++ > 20){ clearInterval(jam); return; }
+      if(aturSM(f, sesi.user.nama)) buka();
+    }, 500);
+    return;
+  }
+  var wadah = d.createElement('div'); wadah.className = 'card';
+  var label = d.createElement('div'); label.className = 'fl'; label.textContent = 'Pilih SM';
+  var pilih = d.createElement('select'); pilih.id = 'pilihSM'; pilih.add(new w.Option('-- Pilih SM --', ''));
+  team.sms.forEach(function(x){ pilih.add(new w.Option(x.nama, x.nama)); });
+  pilih.onchange = function(){ if(pilih.value){ aturSM(f, pilih.value); buka(); } };
+  wadah.appendChild(label); wadah.appendChild(pilih); isi.insertBefore(wadah, isi.firstChild);
+  buka();
+}
 function isiWeekly(f){
   var d = f.contentDocument, w = f.contentWindow, nama = sesi.user.nama, sm = sesi.user.role === 'SM';
-  var t = sm && team.sms.filter(function(x){ return x.nama === nama; })[0];
-  var pm = t && team.pms.filter(function(x){ return x.kode === t.pm; })[0];
   var n = 0;
   var jam = setInterval(function(){
     if(f.contentDocument !== d){ clearInterval(jam); return; }
     var $d = function(i){ return d.getElementById(i); };
-    var pmSel = $d('pmSel'), smSel = $d('namaSMSel');
-    if(pm && pmSel && smSel && n++ < 40){
-      if($d('namaSM').value !== nama){
-        pmSel.value = pm.nama; w.handlePMSel(pmSel);
-        if(![].some.call(smSel.options, function(o){ return o.value === nama; })) smSel.add(new w.Option(nama, nama));
-        smSel.value = nama; w.handleSMSel(smSel);
-      }
+    var a = sm && n++ < 40 ? aturSM(f, nama) : null;
+    if(a){
+      var pm = a.pm, pmSel = a.pmSel, smSel = a.smSel;
       [].forEach.call(pmSel.parentNode.children, function(x){ if(x.id !== 'pm-mode-btn') x.style.display = 'none'; });
       smSel.parentNode.style.display = 'none';
       var judul = pmSel.closest('.card').querySelector('.card-title');
@@ -694,7 +736,7 @@ function buka(id){
       try{ localStorage.setItem('sm_theme', 'light'); localStorage.setItem('pm26theme', 'light'); }catch(e){}
       var muat = el('div', 'muat', 'Membuka ' + m.nama + '…'); muat.dataset.id = id; $('frames').appendChild(muat);
       f.onload = function(){ seragamkan(f, id);
-        try{ if(id === 'weekly') isiWeekly(f); if(id === 'siteho') isiSiteHO(f); }catch(e){ console.warn(e); } muat.remove(); f.classList.add('siap'); };
+        try{ if(id === 'weekly') isiWeekly(f); if(id === 'prefit') isiPrefit(f); if(id === 'siteho') isiSiteHO(f); }catch(e){ console.warn(e); } muat.remove(); f.classList.add('siap'); };
       f.src = alamat(id);
       $('frames').appendChild(f); frames[id] = f;
     }
