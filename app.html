@@ -821,6 +821,10 @@ function buka(id){
   }
 }
 // Master Project (PM & Master)
+// Kolom yang dipakai form Weekly, wajib lengkap kecuali project Batal
+var MP_WAJIB = { nama:'Nama project', brand:'Brand', tipe:'Tipe project', pm:'PM', sm:'SM', kontraktor:'Kontraktor',
+  spkStart:'SPK mulai', spkEnd:'SPK selesai', targetOpening:'Target opening' };
+function mpKurang(x){ return x.status === 'Batal' ? [] : Object.keys(MP_WAJIB).filter(function(n){ return !x[n]; }).map(function(n){ return MP_WAJIB[n]; }); }
 function masterKirim(m){ return post({action:'me', master:m, token:sesi.token}); }
 function masterDaftar(isi, pesan){
   isi.innerHTML = ''; isi.appendChild(el('small', '', 'Memuat Master Project…'));
@@ -844,12 +848,15 @@ function masterDaftar(isi, pesan){
       var q = cari.value.toLowerCase(); daftar.innerHTML = '';
       var ada = r.items.filter(function(x){ return (x.nama + ' ' + x.brand + ' ' + x.sm + ' ' + x.pm).toLowerCase().indexOf(q) >= 0; })
         .sort(function(a, b){ return a.nama.localeCompare(b.nama); });
-      daftar.appendChild(el('small', '', ada.length + ' project'));
+      var belum = ada.filter(function(x){ return mpKurang(x).length; }).length;
+      daftar.appendChild(el('small', '', ada.length + ' project' + (belum ? ' · ' + belum + ' belum lengkap' : ' · semua lengkap')));
       ada.forEach(function(x){
         var k = el('div', 'card'); k.style.cssText = 'margin:8px 0;cursor:pointer;display:block';
         k.appendChild(el('strong', '', x.nama));
         var s = el('small', '', [x.brand, x.sm || 'SM belum diisi', 'Opening ' + (x.aktualOpening || x.targetOpening || '-'), x.status].filter(Boolean).join(' · '));
         s.style.display = 'block'; k.appendChild(s);
+        var kurang = mpKurang(x);
+        if(kurang.length){ var w = el('small', 'merah', 'Belum diisi: ' + kurang.join(', ')); w.style.display = 'block'; k.appendChild(w); }
         k.onclick = function(){ masterForm(isi, r, x); };
         daftar.appendChild(k);
       });
@@ -878,7 +885,7 @@ function masterForm(isi, r, x){
     isian.forEach(function(v){ e.add(new Option(v, v)); }); e.value = x[id] || '';
     return baris(id, label, e);
   }
-  teks('nama', 'Nama project').required = true;
+  teks('nama', 'Nama project');
   teks('brand', 'Brand', 'text', true);
   teks('tipe', 'Tipe project', 'text', true);
   pilih('sm', 'Site Manager', r.sms.map(function(s){ return s.nama; }));
@@ -888,6 +895,8 @@ function masterForm(isi, r, x){
   teks('targetOpening', 'Target opening', 'date'); teks('aktualOpening', 'Aktual opening', 'date');
   pilih('status', 'Status', r.status);
   k.sm.onchange = function(){ var s = r.sms.filter(function(s){ return s.nama === k.sm.value; })[0]; if(s && s.pm) k.pm.value = s.pm; };
+  function aturWajib(){ Object.keys(MP_WAJIB).forEach(function(n){ k[n].required = n === 'nama' || k.status.value !== 'Batal'; }); }
+  k.status.onchange = aturWajib; aturWajib();
   var simpanBtn = el('button', 'btn wide', 'Simpan'), batal = el('button', 'btn', 'Kembali'), p = el('p', 'msg');
   batal.type = 'button'; batal.onclick = function(){ masterDaftar(isi); };
   [simpanBtn, batal, p].forEach(function(e){ f.appendChild(e); });
