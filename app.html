@@ -832,24 +832,21 @@ function masterDaftar(isi, pesan){
     isi.innerHTML = '';
     if(!r.ok || !r.items){ isi.appendChild(el('small', 'merah', r.message || 'Master Project belum aktif di server.')); return; }
     var atas = el('div'); atas.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px';
-    var tambah = el('button', 'btn', '+ Tambah project'), impor = el('button', 'btn', 'Ambil dari Weekly');
-    tambah.type = impor.type = 'button'; tambah.style.margin = impor.style.margin = '0';
+    var tambah = el('button', 'btn', '+ Tambah project');
+    tambah.type = 'button'; tambah.style.margin = '0';
     var cari = el('input'); cari.placeholder = 'Cari project, brand, SM…';
     var info = el('p', 'msg', pesan || ''), daftar = el('div'); info.style.color = 'var(--ok)';
     tambah.onclick = function(){ masterForm(isi, r, {pm: sesi.user.nama === 'Master' ? '' : sesi.user.nama, status:'Aktif'}); };
-    impor.onclick = function(){
-      if(!confirm('Salin project yang belum ada di Master dari laporan Weekly?')) return;
-      impor.disabled = true; info.textContent = 'Memproses…';
-      masterKirim({op:'impor'}).then(function(h){
-        if(h.ok) masterDaftar(isi, h.baru + ' project ditambahkan.'); else { info.textContent = h.message; impor.disabled = false; }
-      }).catch(function(){ info.textContent = 'Koneksi gagal.'; impor.disabled = false; });
-    };
+    // Daftar ini untuk project yang akan datang / masih berjalan
+    function sudahOpening(x){ var d = new Date(), h = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+      return x.status === 'Opening' || (!!x.aktualOpening && x.aktualOpening <= h); }
     function gambar(){
       var q = cari.value.toLowerCase(); daftar.innerHTML = '';
-      var ada = r.items.filter(function(x){ return (x.nama + ' ' + x.brand + ' ' + x.sm + ' ' + x.pm).toLowerCase().indexOf(q) >= 0; })
+      var ada = r.items.filter(function(x){ return !sudahOpening(x) && (x.nama + ' ' + x.brand + ' ' + x.sm + ' ' + x.pm).toLowerCase().indexOf(q) >= 0; })
         .sort(function(a, b){ return a.nama.localeCompare(b.nama); });
       var belum = ada.filter(function(x){ return mpKurang(x).length; }).length;
       daftar.appendChild(el('small', '', ada.length + ' project' + (belum ? ' · ' + belum + ' belum lengkap' : ' · semua lengkap')));
+      if(!ada.length && !q) daftar.appendChild(el('p', 'sec', 'Belum ada project. Tekan + Tambah project untuk mengisi.'));
       ada.forEach(function(x){
         var k = el('div', 'card'); k.style.cssText = 'margin:8px 0;cursor:pointer;display:block';
         k.appendChild(el('strong', '', x.nama));
@@ -862,7 +859,7 @@ function masterDaftar(isi, pesan){
       });
     }
     cari.oninput = gambar;
-    atas.appendChild(tambah); atas.appendChild(impor);
+    atas.appendChild(tambah);
     [atas, cari, info, daftar].forEach(function(e){ isi.appendChild(e); });
     gambar();
   }).catch(function(){ isi.innerHTML = ''; isi.appendChild(el('small', 'merah', 'Koneksi gagal. Buka menu ini lagi.')); });
