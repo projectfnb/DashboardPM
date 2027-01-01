@@ -470,7 +470,7 @@ function kunciSM(v){
   return { deni:'denny', indra:'indratama', handi:'setiahandy', handy:'setiahandy' }[a] || a;
 }
 function ambilDefect(){
-  return fetch(LINKS.defect + '?action=ringkas').then(function(r){ return r.json(); })
+  return fetch(LINKS.defect + '?action=ringkas&token=' + encodeURIComponent(sesi.token)).then(function(r){ return r.json(); })
     .then(function(r){ return r.ok ? r.items : null; }).catch(function(){ return null; });
 }
 var ASAL = { prefit:'Pre-Fitout', siteho:'Site Handover', weekly:'Weekly', defect:'Defect', post:'Post Opening' };
@@ -718,7 +718,8 @@ function isiSiteHO(f){
   });
 }
 function alamat(id){
-  return id === 'defect' && sesi.user.role === 'SM' ? LINKS.defect + '?role=SM&sm=' + encodeURIComponent(sesi.user.nama) : LINKS[id];
+  if(id !== 'defect') return LINKS[id];
+  return LINKS.defect + '?token=' + encodeURIComponent(sesi.token) + (sesi.user.role === 'SM' ? '&role=SM&sm=' + encodeURIComponent(sesi.user.nama) : '');
 }
 
 function buka(id){
