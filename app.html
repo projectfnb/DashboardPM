@@ -144,6 +144,20 @@ aside svg{stroke:#fff}
 .muat{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--t2);font-weight:700}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<style>/* poles halaman login */
+#login .box{max-width:420px;padding:32px 28px 26px}
+@media(max-width:380px){#login .box{padding:26px 20px 22px}}
+#login .sapa p{text-wrap:balance}
+#login .msg:empty{display:none}
+#login input:focus,#login select:focus{outline:0;border-color:#17696a;box-shadow:0 0 0 3px #17696a33}
+#login .pinbox{position:relative}
+#login .pinbox input{padding-right:52px}
+#login #lihatPin{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--t2)}
+#login #lihatPin:focus-visible{outline:2px solid #17696a}
+#login #lihatPin svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#login #lihatPin .coret,#login #lihatPin[aria-pressed="true"] .mata{display:none}
+#login #lihatPin[aria-pressed="true"] .coret{display:block}
+</style>
 </head>
 <body>
 
@@ -160,7 +174,7 @@ aside svg{stroke:#fff}
     <label for="nama">Nama</label>
     <select id="nama" required></select>
     <label for="pin">PIN (6 angka)</label>
-    <input id="pin" type="password" inputmode="numeric" maxlength="6" required autocomplete="current-password">
+    <div class="pinbox"><input id="pin" type="password" inputmode="numeric" maxlength="6" required placeholder="••••••" autocomplete="current-password"><button type="button" id="lihatPin" aria-label="Tampilkan PIN" aria-pressed="false" aria-controls="pin"><svg class="mata" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.500 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="coret" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12S6 5.500 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div>
     <button class="btn wide" id="masuk" disabled>Masuk</button>
     <p class="msg" id="msg">Menyambungkan…</p>
   </form>
@@ -290,8 +304,17 @@ document.querySelectorAll('.tabs button').forEach(function(b){
   };
 });
 
+// Intip PIN
+function intipPin(lihat){
+  $('pin').type = lihat ? 'text' : 'password';
+  $('lihatPin').setAttribute('aria-pressed', lihat);
+  $('lihatPin').setAttribute('aria-label', lihat ? 'Sembunyikan PIN' : 'Tampilkan PIN');
+}
+$('lihatPin').onclick = function(){ intipPin($('pin').type === 'password'); };
+
 $('form').onsubmit = function(e){
   e.preventDefault();
+  intipPin(false);
   $('masuk').disabled = true; $('msg').textContent = 'Memeriksa…';
   post({action:'login', role:role, nama:$('nama').value, pin:$('pin').value}).then(function(r){
     $('masuk').disabled = false;
