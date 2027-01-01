@@ -436,7 +436,8 @@ var SITEHO_API = 'https://script.google.com/macros/s/AKfycbzSU7O9y-h3x5zB7h3LUHa
 var MULAI = new Date(2027, 0, 1);
 function kunciNama(v){ return String(v || '').toLowerCase().replace(/[^a-z0-9]/g, ''); }
 function ambilSiteHO(){
-  return fetch(SITEHO_API).then(function(r){ return r.json(); }).then(function(r){
+  return fetch(SITEHO_API + '?token=' + encodeURIComponent(sesi.token)).then(function(r){ return r.json(); }).then(function(r){
+    if(r.status === 'error') throw new Error(r.message);
     var d = r.data || (Array.isArray(r) ? r : []), h = d[0] || [], peta = {};
     d.slice(1).forEach(function(baris){ // yang paling bawah = paling baru
       var x = {}; h.forEach(function(n, i){ x[n] = baris[i]; });
