@@ -362,6 +362,7 @@ var MENU = [
   { id:'weekly', nama:'Weekly Report' },
   { id:'defect', nama:'Defect' },
   { id:'post',   nama:'Post Opening/KPI' },
+  { id:'toolkit', nama:'Toolkit Project' },
   { id:'reset',  nama:'Reset PIN SM/PM', master:true },
   { id:'pin',    nama:'Ganti PIN' }
 ];
@@ -376,6 +377,7 @@ var IKON = {
   weekly: ['#fbbf24','#ea580c','<rect x="5" y="5" width="14" height="16" rx="2.5"/><path d="M9 5V3.5h6V5"/><path d="M8.5 16v-2M12 16v-5M15.5 16v-7"/>'],
   defect: ['#fb7185','#be123c','<path d="M14.5 4.5a4.5 4.5 0 0 0-4.3 6L4 16.7 7.3 20l6.2-6.2a4.5 4.5 0 0 0 6-5.6l-3 3-3-.7-.7-3 3-3z"/>'],
   post  : ['#facc15','#b45309','<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5c0 3 1.5 4.5 4 4.5M16 6h3.5c0 3-1.5 4.5-4 4.5M12 13v4M8.5 20h7M10 17h4"/>'],
+  toolkit:['#a78bfa','#6d28d9','<rect x="3.5" y="8" width="17" height="12" rx="2.5"/><path d="M9 8V5.5h6V8M3.5 13h17M10 12v2.5h4V12"/>'],
   reset : ['#22d3ee','#0e7490','<path d="M5 12a7 7 0 1 0 2-5"/><path d="M5 4v4h4"/><circle cx="12" cy="12" r="1.5"/>'],
   pin   : ['#94a3b8','#475569','<rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>'],
   keluar: ['#f87171','#991b1b','<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>']
@@ -924,6 +926,120 @@ function isiSiteHO(f){
     };
   });
 }
+// ── Toolkit Project: form pendukung, opsional, tidak masuk To Do List ──
+var INSPEKSI = [
+  ['Item kritis', true, ['Fasad eksterior bebas kerusakan dan sesuai gambar desain yang disetujui','Elemen interior utama (bar, image wall, plafon) bebas cacat struktural dan rembesan','Instalasi listrik, air bersih, drainase, dan peralatan siap beroperasi','Tidak terdapat potensi bahaya K3 (kelistrikan, sudut tajam, elemen lepas)','Pekerjaan tidak menimbulkan kerusakan atau gangguan pada unit tenant lain']],
+  ['Fasad', false, ['Signage dan logo terpasang rigid, iluminasi LED merata','Finishing panel dan cat fasad rata, bebas goresan dan deviasi warna','Pintu dan kaca terpasang presisi, celah sambungan tertutup sealant']],
+  ['Arsitektur', false, ['Lantai level, nat seragam, penutup lantai tidak retak atau kopong','Finishing dinding dan panel bersih, bebas noda dan retak','Plafon level, tidak ada kabel atau instalasi terekspos','Manhole akses maintenance AC tersedia dan terfinishing rapi']],
+  ['Bar dan furnitur', false, ['Bar counter sesuai shop drawing, dilengkapi water stopper','Loose furniture lengkap sesuai daftar pengadaan, tepi aman']],
+  ['Elektrikal', false, ['Panel listrik berlabel, sesuai single line diagram, pengkabelan rapi','Stop kontak, sakelar, dan titik lampu berfungsi (test commissioning)']],
+  ['Plumbing', false, ['Tekanan air bersih memadai, sambungan pipa bebas kebocoran','Aliran drainase lancar pada uji beban seluruh peralatan','Grease trap terpasang dan terkoneksi ke saluran pembuangan']],
+  ['MEP dan IT', false, ['Unit AC dan exhaust beroperasi sesuai fungsi','POS, jaringan data, CCTV, TV, dan audio berfungsi','Equipment terpasang sesuai layout dan lolos uji nyala']],
+  ['K3 dan sanitasi', false, ['APAR dan perlengkapan keselamatan tersedia pada posisinya','Proteksi hama: celah akses tikus tertutup, fly catcher terpasang','General cleaning selesai, area siap operasional']]
+];
+function nilaiInspeksi(jawab){
+  var ok = 0, tidak = 0, kritis = 0, isi = 0, total = 0, n = 0;
+  INSPEKSI.forEach(function(g){ g[2].forEach(function(){
+    var v = (jawab[n++] || {}).s; total++; if(v) isi++;
+    if(g[1]){ if(v === 'Tidak sesuai') kritis++; } else if(v === 'Sesuai') ok++; else if(v === 'Tidak sesuai') tidak++;
+  }); });
+  var skor = ok + tidak ? ok / (ok + tidak) : null;
+  var hasil = kritis ? 'Belum layak operasional' : isi < total ? 'Pemeriksaan belum lengkap' : skor === null || skor >= .9 ? 'Layak operasional' : skor >= .8 ? 'Layak dengan catatan' : 'Belum layak operasional';
+  return { skor:skor === null ? '-' : Math.floor(skor * 100) + '%', kritis:kritis, isi:isi, total:total, hasil:hasil };
+}
+function toolkit(isi){
+  var g = el('div', 'grid'); isi.appendChild(g);
+  function kartu(judul, ket, aksi){
+    var b = el('button', 'card'); b.type = 'button'; b.appendChild(el('strong', '', judul)); b.appendChild(el('small', '', ket));
+    if(aksi) b.onclick = aksi; else { b.disabled = true; b.style.opacity = .6; b.style.cursor = 'default'; }
+    g.appendChild(b);
+  }
+  kartu('Inspeksi Site', 'Checklist kelayakan sebelum opening · opsional', function(){ inspeksi(isi); });
+  kartu('Rekap Perdin', sesi.user.role === 'PM' ? 'Rekap perjalanan dinas' : 'Rekap perjalanan dinas · perlu kode', function(){ perdin(isi); });
+}
+// Tautan diambil dari server, jadi tidak tertulis di halaman ini
+function perdin(isi){
+  isi.innerHTML = '';
+  var balik = el('button', 'ke', '← Toolkit Project'); balik.type = 'button'; balik.onclick = function(){ buka('toolkit'); };
+  var f = el('form', 'card'), pesan = el('p', 'msg'), kode = el('input'), tombol = el('button', 'btn wide', 'Buka');
+  f.style.maxWidth = '360px'; f.appendChild(el('strong', '', 'Rekap Perdin'));
+  var sm = sesi.user.role === 'SM';
+  if(sm){
+    f.appendChild(el('label', '', 'Kode akses'));
+    kode.type = 'password'; kode.inputMode = 'numeric'; kode.required = true; kode.autocomplete = 'off';
+    f.appendChild(kode); f.appendChild(tombol);
+  }
+  f.appendChild(pesan); isi.appendChild(balik); isi.appendChild(f);
+  function minta(){
+    tombol.disabled = true; pesan.textContent = 'Memeriksa…';
+    post({action:'me', perdin:{kode:kode.value}, token:sesi.token}).then(function(r){
+      tombol.disabled = false;
+      if(!r.ok || !r.link){ pesan.textContent = r.message || 'Rekap Perdin belum aktif di server.'; return; }
+      pesan.textContent = '';
+      var a = el('a', 'btn', 'Buka di Google Drive ↗'); a.href = r.link; a.target = '_blank'; a.rel = 'noopener';
+      f.innerHTML = ''; f.appendChild(el('strong', '', 'Rekap Perdin')); f.appendChild(el('div')).appendChild(a);
+    }).catch(function(){ tombol.disabled = false; pesan.textContent = 'Koneksi gagal.'; });
+  }
+  f.onsubmit = function(e){ e.preventDefault(); minta(); };
+  if(!sm) minta();
+}
+function inspeksi(isi){
+  isi.innerHTML = '';
+  var balik = el('button', 'ke', '← Toolkit Project'); balik.type = 'button'; balik.onclick = function(){ buka('toolkit'); };
+  var atas = el('div', 'card'), daftar = el('div'), bawah = el('div', 'card proj');
+  var pilih = el('select'), tgl = el('input'); tgl.type = 'date';
+  pilih.add(new Option('Memuat daftar project…', ''));
+  atas.appendChild(el('label', '', 'Nama proyek')); atas.appendChild(pilih);
+  atas.appendChild(el('label', '', 'Tanggal inspeksi')); atas.appendChild(tgl);
+  [balik, atas, daftar, bawah].forEach(function(x){ isi.appendChild(x); });
+  var list = [], data, kunci;
+  daftarProjek().then(function(l){
+    list = l.filter(function(p){ return !p.aktualOpening && projekBaru(p); });
+    pilih.options[0].text = list.length ? '-- Pilih project --' : 'Belum ada project 2027, isi dulu di Master Project';
+    list.forEach(function(p, i){ pilih.add(new Option(p.namaProject + ' · ' + p.sm, i)); });
+  });
+  function teks(){
+    var p = list[pilih.value], r = nilaiInspeksi(data.j), n = 0, temuan = [];
+    INSPEKSI.forEach(function(g){ g[2].forEach(function(u){
+      var x = data.j[n++] || {};
+      if(x.s === 'Tidak sesuai') temuan.push('- ' + (g[1] ? '[KRITIS] ' : '') + u + (x.c ? ': ' + x.c : ''));
+    }); });
+    return ['*INSPEKSI SITE*', p.namaProject, 'Tanggal: ' + (data.tgl || '-'), 'SM: ' + p.sm, 'Kontraktor: ' + (p.kontraktor || '-'),
+      '', 'Skor: ' + r.skor + ' (' + r.isi + '/' + r.total + ' diperiksa)', 'Temuan kritis: ' + r.kritis, 'Rekomendasi: ' + r.hasil,
+      '', 'Temuan:', temuan.length ? temuan.join('\n') : '- Tidak ada'].join('\n');
+  }
+  function gambarNilai(){
+    var r = nilaiInspeksi(data.j); bawah.textContent = '';
+    bawah.appendChild(el('strong', '', r.hasil));
+    bawah.appendChild(el('small', r.kritis ? 'merah' : '', 'Skor ' + r.skor + ' · temuan kritis ' + r.kritis + ' · ' + r.isi + '/' + r.total + ' diperiksa'));
+    var wa = el('a', 'btn', 'Kirim hasil via WhatsApp'); wa.target = '_blank'; wa.rel = 'noopener';
+    wa.onclick = function(){ wa.href = 'https://wa.me/?text=' + encodeURIComponent(teks()); }; wa.href = '#';
+    bawah.appendChild(wa);
+    bawah.appendChild(el('small', '', 'Isian tersimpan di perangkat ini saja.'));
+  }
+  pilih.onchange = function(){
+    daftar.textContent = ''; bawah.textContent = '';
+    var p = list[pilih.value]; if(!p) return;
+    kunci = 'inspeksi_' + sesi.user.nama + '_' + kunciNama(p.namaProject);
+    data = ambil(kunci, { tgl:tglInput(new Date().toString()), j:{} }); tgl.value = data.tgl;
+    var n = 0;
+    INSPEKSI.forEach(function(g){
+      daftar.appendChild(el('h3', 'sec', g[0]));
+      g[2].forEach(function(u){
+        var i = n++, x = data.j[i] || {}, c = el('div', 'card proj'), s = el('select'), cat = el('input');
+        c.appendChild(el('div', '', (i + 1) + '. ' + u));
+        s.setAttribute('aria-label', 'Status item ' + (i + 1)); s.style.marginTop = '8px';
+        ['', 'Sesuai', 'Tidak sesuai', 'N/A'].forEach(function(v){ s.add(new Option(v || '-- Status --', v)); });
+        cat.placeholder = 'Temuan / tindak lanjut'; cat.style.marginTop = '8px';
+        s.value = x.s || ''; cat.value = x.c || ''; cat.hidden = s.value !== 'Tidak sesuai';
+        s.onchange = cat.oninput = function(){ data.j[i] = { s:s.value, c:cat.value }; cat.hidden = s.value !== 'Tidak sesuai'; taruh(kunci, data); gambarNilai(); };
+        c.appendChild(s); c.appendChild(cat); daftar.appendChild(c);
+      });
+    });
+    gambarNilai();
+  };
+  tgl.onchange = function(){ if(data){ data.tgl = tgl.value; taruh(kunci, data); } };
+}
 function alamat(id){
   if(id !== 'defect') return LINKS[id];
   return LINKS.defect + '?token=' + encodeURIComponent(sesi.token) + (sesi.user.role === 'SM' ? '&role=SM&sm=' + encodeURIComponent(sesi.user.nama) : '');
@@ -966,6 +1082,8 @@ function buka(id){
     var daftar = el('div'); isi.appendChild(daftar); muatPost(daftar, true);
   } else if(id === 'master'){
     masterDaftar(isi);
+  } else if(id === 'toolkit'){
+    toolkit(isi);
   } else if(id === 'reset'){
     var fr = el('form', 'card'); fr.style.maxWidth = '360px';
     fr.appendChild(el('small', '', 'Untuk yang lupa PIN. PIN baru tampil sekali di sini, PIN lama langsung tidak berlaku.'));
