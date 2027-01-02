@@ -894,8 +894,10 @@ function masterForm(isi, r, x){
   pilih('tipe', 'Tipe project', MP_TIPE);
   pilih('sm', 'Site Manager', r.sms.map(function(s){ return s.nama; }));
   pilih('pm', 'Project Manager', r.pms);
+  // Yang dipakai dan disimpan adalah singkatan, sama dengan form Weekly
+  (r.kontraktors || []).forEach(function(c){ if(c.singkat && x.kontraktor === c.nama) x.kontraktor = c.singkat; });
   pilih('kontraktor', 'Kontraktor', r.kontraktors
-    ? r.kontraktors.map(function(c){ return [c.nama, c.singkat ? c.nama + ' (' + c.singkat + ')' : c.nama]; })
+    ? r.kontraktors.map(function(c){ return c.singkat || c.nama; })
     : MP_KONTRAKTOR);
   teks('spkStart', 'SPK mulai', 'date'); teks('spkEnd', 'SPK selesai', 'date');
   teks('targetOpening', 'Target opening', 'date');
