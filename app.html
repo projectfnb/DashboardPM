@@ -521,7 +521,7 @@ function tugasOtomatis(projects, items, ho, daftar, defect, prefit){
     var k = kunciNama(d.namaProject), r = lapor[k];
     var h = d.spkStart ? Math.ceil((new Date(d.spkStart) - hariIniD) / 86400000) : 0;
     if(h > 0 && !prefit[k]) tambah(h <= 7 ? 1 : 3, (pm ? 'Ingatkan isi Pre-Fitout: ' : 'Isi Pre-Fitout: ') + d.namaProject + ' (SPK mulai H-' + h + ')', d.sm, 'prefit');
-    if(!ho[k]) tambah(3, 'Buat laporan Site Handover: ' + d.namaProject, d.sm, 'siteho');
+    if(!ho[k] && projekBaru(d)) tambah(3, 'Buat laporan Site Handover: ' + d.namaProject, d.sm, 'siteho');
     if((!d.spkStart || new Date(d.spkStart) <= hariIniD) && !(r && r.mingguIni))
       tambah(3, (pm ? 'Ingatkan isi Weekly Report: ' : 'Isi Weekly Report: ') + d.namaProject, d.sm, 'weekly');
   });
@@ -711,6 +711,8 @@ function tglInput(v){
   var t = new Date(v); if(isNaN(t)) return '';
   return t.getFullYear() + '-' + ('0' + (t.getMonth() + 1)).slice(-2) + '-' + ('0' + t.getDate()).slice(-2);
 }
+// Site Handover hanya untuk project 2027: SPK mulai 2027, atau belum ada SPK dan belum pernah dilaporkan
+function projekBaru(p){ return p.spkStart ? tglInput(p.spkStart) >= '2027-01-01' : !Number(p.mingguKe); }
 function isiSiteHO(f){
   var d = f.contentDocument, w = f.contentWindow, nama = d.getElementById('namaProyek');
   if(!nama) return;
@@ -725,7 +727,7 @@ function isiSiteHO(f){
     ['input','change'].forEach(function(j){ e.dispatchEvent(new w.Event(j, { bubbles:true })); });
   }
   daftarProjek().then(function(l){
-    var list = l.filter(function(p){ return !p.aktualOpening; });
+    var list = l.filter(function(p){ return !p.aktualOpening && projekBaru(p); });
     pilih.options[0].text = list.length ? '-- Pilih project --' : 'Belum ada project, ketik manual di bawah';
     list.forEach(function(p, i){ pilih.add(new w.Option(p.namaProject + (sesi.user.role === 'PM' ? ' · ' + p.sm : ''), i)); });
     pilih.add(new w.Option('Lainnya (ketik manual)', 'x'));
