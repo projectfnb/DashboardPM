@@ -821,6 +821,10 @@ function buka(id){
   }
 }
 // Master Project (PM & Master)
+// Cadangan kalau server belum mengirim daftar dari sheet
+var MP_BRAND = [['chatime','Chatime'],['gindaco','Gindaco'],['gogocurry','Go Go Curry'],['88seoul','88Seoul'],['mollytea','Molly Tea'],['mstand','MStand']];
+var MP_TIPE = ['New Store','Relayout','Relokasi','Touch Up','Touch Up + Hotdak','Bongkaran Bare'];
+var MP_KONTRAKTOR = ['PT. Hutama Yasa Kreasi','PT. Inkrea','PT. Cakra Bangun Sukses','PT. Mitra Bangun Asri'];
 // Kolom yang dipakai form Weekly, wajib lengkap kecuali project Batal
 var MP_WAJIB = { nama:'Nama project', brand:'Brand', tipe:'Tipe project', pm:'PM', sm:'SM', kontraktor:'Kontraktor',
   spkStart:'SPK mulai', spkEnd:'SPK selesai', targetOpening:'Target opening' };
@@ -830,6 +834,8 @@ function masterDaftar(isi, pesan){
   isi.innerHTML = ''; isi.appendChild(el('small', '', 'Memuat Master Project…'));
   masterKirim({op:'list'}).then(function(r){
     isi.innerHTML = '';
+    if(r.brands && r.brands.length) MP_BRAND = r.brands;
+    if(r.tipes && r.tipes.length) MP_TIPE = r.tipes;
     if(!r.ok || !r.items){ isi.appendChild(el('small', 'merah', r.message || 'Master Project belum aktif di server.')); return; }
     var atas = el('div'); atas.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px';
     var tambah = el('button', 'btn', '+ Tambah project');
@@ -842,7 +848,7 @@ function masterDaftar(isi, pesan){
       return x.status === 'Opening' || (!!x.aktualOpening && x.aktualOpening <= h); }
     function gambar(){
       var q = cari.value.toLowerCase(); daftar.innerHTML = '';
-      var ada = r.items.filter(function(x){ return !sudahOpening(x) && (x.nama + ' ' + x.brand + ' ' + x.sm + ' ' + x.pm).toLowerCase().indexOf(q) >= 0; })
+      var ada = r.items.filter(function(x){ return x.status !== 'Batal' && !sudahOpening(x) && (x.nama + ' ' + x.brand + ' ' + x.sm + ' ' + x.pm).toLowerCase().indexOf(q) >= 0; })
         .sort(function(a, b){ return a.nama.localeCompare(b.nama); });
       var belum = ada.filter(function(x){ return mpKurang(x).length; }).length;
       daftar.appendChild(el('small', '', ada.length + ' project' + (belum ? ' · ' + belum + ' belum lengkap' : ' · semua lengkap')));
@@ -850,7 +856,7 @@ function masterDaftar(isi, pesan){
       ada.forEach(function(x){
         var k = el('div', 'card'); k.style.cssText = 'margin:8px 0;cursor:pointer;display:block';
         k.appendChild(el('strong', '', x.nama));
-        var s = el('small', '', [x.brand, x.sm || 'SM belum diisi', 'Opening ' + (x.aktualOpening || x.targetOpening || '-'), x.status].filter(Boolean).join(' · '));
+        var s = el('small', '', [(MP_BRAND.filter(function(b){ return b[0] === x.brand; })[0] || [0, x.brand])[1], x.sm || 'SM belum diisi', 'Target opening ' + (x.targetOpening || '-')].filter(Boolean).join(' · '));
         s.style.display = 'block'; k.appendChild(s);
         var kurang = mpKurang(x);
         if(kurang.length){ var w = el('small', 'merah', 'Belum diisi: ' + kurang.join(', ')); w.style.display = 'block'; k.appendChild(w); }
@@ -878,28 +884,29 @@ function masterForm(isi, r, x){
   }
   function pilih(id, label, isian){
     var e = el('select'); e.add(new Option('-- Pilih --', ''));
-    if(x[id] && isian.indexOf(x[id]) < 0) isian = isian.concat([x[id]]);
-    isian.forEach(function(v){ e.add(new Option(v, v)); }); e.value = x[id] || '';
+    var pasang = isian.map(function(v){ return Array.isArray(v) ? v : [v, v]; });
+    if(x[id] && !pasang.some(function(v){ return v[0] === x[id]; })) pasang.push([x[id], x[id]]);
+    pasang.forEach(function(v){ e.add(new Option(v[1], v[0])); }); e.value = x[id] || '';
     return baris(id, label, e);
   }
   teks('nama', 'Nama project');
-  teks('brand', 'Brand', 'text', true);
-  teks('tipe', 'Tipe project', 'text', true);
+  pilih('brand', 'Brand', MP_BRAND);
+  pilih('tipe', 'Tipe project', MP_TIPE);
   pilih('sm', 'Site Manager', r.sms.map(function(s){ return s.nama; }));
   pilih('pm', 'Project Manager', r.pms);
-  teks('kontraktor', 'Kontraktor', 'text', true);
+  pilih('kontraktor', 'Kontraktor', r.kontraktors
+    ? r.kontraktors.map(function(c){ return [c.nama, c.singkat ? c.nama + ' (' + c.singkat + ')' : c.nama]; })
+    : MP_KONTRAKTOR);
   teks('spkStart', 'SPK mulai', 'date'); teks('spkEnd', 'SPK selesai', 'date');
-  teks('targetOpening', 'Target opening', 'date'); teks('aktualOpening', 'Aktual opening', 'date');
-  pilih('status', 'Status', r.status);
+  teks('targetOpening', 'Target opening', 'date');
   k.sm.onchange = function(){ var s = r.sms.filter(function(s){ return s.nama === k.sm.value; })[0]; if(s && s.pm) k.pm.value = s.pm; };
-  function aturWajib(){ Object.keys(MP_WAJIB).forEach(function(n){ k[n].required = n === 'nama' || k.status.value !== 'Batal'; }); }
-  k.status.onchange = aturWajib; aturWajib();
+  Object.keys(MP_WAJIB).forEach(function(n){ k[n].required = true; });
   var simpanBtn = el('button', 'btn wide', 'Simpan'), batal = el('button', 'btn', 'Kembali'), p = el('p', 'msg');
   batal.type = 'button'; batal.onclick = function(){ masterDaftar(isi); };
   [simpanBtn, batal, p].forEach(function(e){ f.appendChild(e); });
   f.onsubmit = function(e){
     e.preventDefault();
-    var data = { id: x.id || '' };
+    var data = { id: x.id || '', status: x.status || 'Aktif', aktualOpening: x.aktualOpening || '' };
     Object.keys(k).forEach(function(n){ data[n] = k[n].value; });
     simpanBtn.disabled = true; p.textContent = 'Menyimpan…'; p.style.color = '';
     masterKirim({op:'simpan', data:data}).then(function(h){
@@ -907,6 +914,19 @@ function masterForm(isi, r, x){
       simpanBtn.disabled = false; p.style.color = 'var(--red)'; p.textContent = h.message || 'Belum tersimpan.';
     }).catch(function(){ simpanBtn.disabled = false; p.textContent = 'Koneksi gagal.'; });
   };
+  if(x.id){
+    var hapus = el('button', 'btn', 'Batalkan project'); hapus.type = 'button';
+    hapus.onclick = function(){
+      if(!confirm('Batalkan ' + x.nama + '? Project ini hilang dari daftar.')) return;
+      var data = {}; for(var n in x) data[n] = x[n]; data.status = 'Batal';
+      hapus.disabled = true; p.textContent = 'Memproses…';
+      masterKirim({op:'simpan', data:data}).then(function(h){
+        if(h.ok && !h.user) return masterDaftar(isi, x.nama + ' dibatalkan.');
+        hapus.disabled = false; p.textContent = h.message || 'Belum tersimpan.';
+      }).catch(function(){ hapus.disabled = false; p.textContent = 'Koneksi gagal.'; });
+    };
+    f.insertBefore(hapus, p);
+  }
   isi.appendChild(f);
 }
 $('burger').onclick = function(){ $('side').classList.toggle('tutup'); };
