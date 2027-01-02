@@ -729,7 +729,7 @@ function isiSiteHO(f){
   var pilih = d.createElement('select'); pilih.id = 'pilihProyek'; pilih.add(new w.Option('Memuat daftar project…', ''));
   wadah.appendChild(label); wadah.appendChild(pilih);
   nama.parentNode.parentNode.insertBefore(wadah, nama.parentNode);
-  var INDUK = ['namaProyek','brand','kontraktor','tglSPKMulai','tglSPKSelesai','tglOpening','picFBI'];
+  var INDUK = ['namaProyek','brand','kontraktor','tglSPKMulai','tglSPKSelesai','tglOpening','picFBI','tglHO'];
   nama.parentNode.style.display = 'none';
   INDUK.forEach(function(id){
     var e = d.getElementById(id); if(!e) return;
@@ -750,7 +750,7 @@ function isiSiteHO(f){
       set('namaProyek', p.namaProject); set('brand', brand);
       set('kontraktor', p.namaProject ? p.kontraktor || 'Belum ada penunjukan kontraktor' : '');
       set('lokasi', String(p.namaProject || '').replace(new RegExp('^\\s*(' + String(brand || '').replace(/[^a-z0-9 ]/gi, '') + '|' + String(p.brand || '').replace(/[^a-z0-9 ]/gi, '') + ')\\s+', 'i'), ''));
-      set('tglSPKMulai', tglInput(p.spkStart)); set('tglSPKSelesai', tglInput(p.spkEnd)); set('tglOpening', tglInput(p.targetOpening || p.opening));
+      set('tglSPKMulai', tglInput(p.spkStart)); set('tglHO', tglInput(p.spkStart)); /* serah terima = hari SPK mulai */ set('tglSPKSelesai', tglInput(p.spkEnd)); set('tglOpening', tglInput(p.targetOpening || p.opening));
       var pic = d.getElementById('picFBI');
       if(!pic) return;
       var o = p.sm && [].filter.call(pic.options, function(x){ return x.value && kunciSM(x.value) === kunciSM(p.sm); })[0];
