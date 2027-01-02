@@ -1135,6 +1135,16 @@ function tglRapi(v, pakaiJam) {
   return d.toLocaleString('id-ID', o);
 }
 
+// Tutup buku: yang tampil hanya report dibuat mulai 2027. Report lama bisa dibuka lewat tombol arsip.
+var MULAI_HISTORI = 2027, lihatArsip = false, dataHistori = null;
+function tahunReport(v) {
+  var s = String(v || ''), m = s.match(/^\d{1,2}\/\d{1,2}\/(\d{4})/);
+  if (m) return +m[1];
+  var d = new Date(s);
+  return s && !isNaN(d.getTime()) ? +d.toLocaleString('en-US', { year: 'numeric', timeZone: 'Asia/Jakarta' }) : MULAI_HISTORI;
+}
+function gantiArsip() { lihatArsip = !lihatArsip; renderHistori(dataHistori); }
+
 function renderHistori(data) {
   var el = document.getElementById('histori-list');
   if (!el) return;
@@ -1150,9 +1160,16 @@ function renderHistori(data) {
   }
 
   var headers = data[0];
-  var rows = data.slice(1).reverse(); // terbaru di atas
+  dataHistori = data;
+  var kolWaktu = headers.indexOf('Timestamp');
+  var semua = data.slice(1).reverse(); // terbaru di atas
+  var lama = semua.filter(function(row) { return tahunReport(row[kolWaktu]) < MULAI_HISTORI; });
+  var rows = lihatArsip ? lama : semua.filter(function(row) { return lama.indexOf(row) < 0; });
+  var tombol = lama.length ? '<button onclick="gantiArsip()" style="background:#1e3450;border:1px solid #2e4460;border-radius:6px;color:#7bafd4;font-size:11px;padding:7px 14px;margin-bottom:8px;cursor:pointer;font-family:Plus Jakarta Sans,sans-serif">' +
+    (lihatArsip ? '← Kembali ke 2027' : 'Lihat arsip 2026 (' + lama.length + ')') + '</button>' : '';
 
-  var html = '<div style="font-size:11px;color:#4a6080;margin-bottom:8px;text-align:right">' + rows.length + ' report tersimpan</div>';
+  var html = tombol + '<div style="font-size:11px;color:#4a6080;margin-bottom:8px;text-align:right">' + rows.length + (lihatArsip ? ' report arsip' : ' report tersimpan') + '</div>';
+  if (!rows.length) html += '<div style="text-align:center;padding:24px;color:#7bafd4;font-size:12px">Belum ada report 2027.</div>';
 
   rows.forEach(function(row) {
     var r = {};
